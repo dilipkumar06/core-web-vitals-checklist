@@ -95,6 +95,13 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:.87rem;
   :root, :root[data-theme="dark"] { --bg:#fff; --surface:#fff; --text:#000; --muted:#333; --line:#999; --accent:#000; }
   .report { border:0; padding:0; }
 }
-.help { max-width:1040px; margin:0 auto; padding:4px 16px 12px; border-top:1px solid var(--line); }
-@media print { .help { display:none; } }
 @media (max-width: 520px) { .scroll.fit th, .scroll.fit td { padding:6px 4px; font-size:.76rem; overflow-wrap:normal; } }
+header nav li.hire a { border:1px solid var(--accent); color:var(--accent); border-radius:4px; padding:2px 10px; font-weight:600; }
+.assist { border:1px solid var(--line); border-radius:6px; padding:4px 16px 8px; margin:32px 0 0; }
+.assist h2 { margin-top:10px; }
+.enquiry { display:flex; flex-direction:column; gap:12px; max-width:560px; }
+.enquiry input, .enquiry select { width:100%; }
+.photo { border-radius:50%; }
+footer nav ul { margin:6px 0; }
+@media print { .cta, .assist, #more-tools { display:none !important; } }
+@media (max-width: 420px) { header { gap:6px; padding:10px; } .logo { font-size:.88rem; gap:6px; } header > button { padding:7px 8px; } }

@@ -8,6 +8,7 @@ import { FAQ, changelogHTML } from './content/text.mjs';
 import { METRICS, format } from '../assets/js/lib/metrics.js';
 import { BUDGET_FIELDS, CONNECTIONS } from '../assets/js/lib/budget.js';
 import { esc } from '../assets/js/lib/report.js';
+import * as brand from './content/branding.mjs';
 import { STATUSES, STATUS_LABEL } from '../assets/js/lib/store.js';
 
 // Change SITE_URL when you use a custom domain.
@@ -20,7 +21,7 @@ const pages = [];
 
 const NAV = [['pages/analyzer.html', 'Analyzer'], ['pages/checklist.html', 'Checklist'], ['pages/platforms.html', 'Platforms'],
   ['pages/compare.html', 'Compare'], ['pages/budget.html', 'Budget'], ['pages/reports.html', 'Reports'], ['pages/docs.html', 'Docs']];
-const FOOT = [['pages/faq.html', 'FAQ'], ['pages/changelog.html', 'Changelog'], ['pages/about.html', 'About'], ['pages/contribute.html', 'Contribute'], ['pages/privacy.html', 'Privacy']];
+const FOOT = [['pages/faq.html', 'FAQ'], ['pages/changelog.html', 'Changelog'], ['pages/about.html', 'About'], ['pages/contribute.html', 'Contribute']];
 
 function page(path, { title, description, body, script, jsonld, noindex }) {
   const depth = path.split('/').length - 1;
@@ -55,7 +56,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 <header>
 <a class="logo" href="${up || './'}"><img src="${up}assets/icons/favicon.svg" alt="" width="20" height="20"> Core Web Vitals Toolkit</a>
 <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Main"><ul>${links(NAV)}</ul></nav>
+<nav id="nav" aria-label="Main"><ul>${links(NAV)}${brand.headerItem(up, path)}</ul></nav>
 <button id="theme" type="button">Theme</button>
 </header>
 <main id="main">
@@ -63,13 +64,9 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 <noscript><p class="notice">The interactive tools need JavaScript. The reference content is readable without it.</p></noscript>
 ${body}
 </main>
-<aside class="help" aria-labelledby="help-h">
-<h2 id="help-h">Need help?</h2>
-<p><strong>Free:</strong> stuck using this toolkit? <a href="${REPO}/issues">Open an issue</a> and describe what happened. I'll help you there.</p>
-<p><strong>Done for you:</strong> Slow pages or failing Core Web Vitals? I can audit and fix LCP, INP and CLS. I've worked in SEO since 2020. <a href="https://www.linkedin.com/in/dilipkumar06/" rel="noopener">Message me on LinkedIn</a> with your website address, and I'll suggest a package and quote.</p>
-</aside>
 <footer>
-<nav aria-label="Footer"><ul>${links(FOOT)}<li><a href="${REPO}">Source on GitHub</a></li></ul></nav>
+${brand.footer({ up, app: 'Core Web Vitals Toolkit', about: 'Free checklist and tools for website performance.', repo: REPO, docs: 'pages/docs.html' })}
+<nav aria-label="Footer"><ul>${links(FOOT)}</ul></nav>
 <p>Free and open source under the MIT licence. Not affiliated with Google.</p>
 </footer>
 </body>
@@ -101,7 +98,7 @@ out('data/recommendations/audit-map.json', JSON.stringify(auditMap, null, 2));
 page('index.html', {
   title: 'Core Web Vitals Toolkit: free checklist and performance tools',
   description: 'Free, open-source Core Web Vitals checklist and website performance optimization toolkit for SEO professionals and web developers.',
-  jsonld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Core Web Vitals Toolkit', url: SITE_URL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+  jsonld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Core Web Vitals Toolkit', url: SITE_URL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: brand.person },
   body: `<h1>Find and fix Core Web Vitals problems</h1>
 <p class="lead">Test a page with PageSpeed Insights, work through ${checks.length} checks and keep a record of what changed. No account, no tracking; your data stays in this browser.</p>
 <form class="row" action="pages/analyzer.html" method="get">
@@ -118,7 +115,9 @@ ${thresholds()}
 <dt><a href="pages/compare.html">Compare results</a></dt><dd>Before and after values and trends for results you saved.</dd>
 <dt><a href="pages/budget.html">Performance budget</a></dt><dd>Set limits for weight and requests and compare them with measurements.</dd>
 <dt><a href="pages/reports.html">Reports</a></dt><dd>PDF, CSV, JSON, Markdown, HTML or print.</dd>
-</dl>`,
+</dl>
+${brand.assistance(REPO, 'Slow pages or failing Core Web Vitals are a good place to start.')}
+${brand.explore('cwv')}`,
 });
 
 const catOpts = opts(CATEGORIES.map(([id, name]) => [id, name]));
@@ -184,7 +183,10 @@ ${field('Import PageSpeed JSON', '<input type="file" id="import-psi" accept=".js
 <div class="row">${field('Or load a CSV (first column)', '<input type="file" id="csv-file" accept=".csv,.txt,text/csv">')}${strategy('bulk-strategy')}<button type="submit">Run</button></div></form>
 <p id="bulk-note"></p>
 <div class="row">${field('Show', `<select id="bulk-filter">${opts([['', 'All'], ['done', 'Done'], ['failed', 'Request failed'], ['cancelled', 'Cancelled'], ['passed', 'Passed assessment'], ['failed-cwv', 'Failed assessment'], ['insufficient', 'No field data']])}</select>`)}<button type="button" id="bulk-retry" disabled>Retry unfinished</button><button type="button" id="bulk-export" disabled>Export CSV</button></div>
-<div id="bulk-table" aria-live="polite"></div>`,
+<div id="bulk-table" aria-live="polite"></div>
+${brand.contextual('#results', 'Need help improving your Core Web Vitals?', 'Get professional website performance optimization assistance')}
+${brand.contextual('#manual-result', 'Need help improving your Core Web Vitals?', 'Get professional website performance optimization assistance')}
+${brand.contextual('#bulk-table', 'Need help improving your Core Web Vitals?', 'Get professional website performance optimization assistance')}`,
 });
 
 page('pages/compare.html', {
@@ -199,7 +201,8 @@ page('pages/compare.html', {
 <form id="trend-form" class="row">${field('Page and device', '<select name="series"></select>')}
 ${field('Metric', `<select name="metric">${opts(['lcp', 'inp', 'cls', 'fcp', 'ttfb', 'tbt', 'si'].map((k) => [k, METRICS[k].label]))}</select>`)}
 ${field('Data', `<select name="source">${opts([['lab', 'Lab'], ['field', 'Field (URL)'], ['originField', 'Field (origin)']])}</select>`)}</form>
-<div id="chart"></div>`,
+<div id="chart"></div>
+${brand.contextual('#comparison', 'Need help improving your Core Web Vitals?', 'Get professional website performance optimization assistance')}`,
 });
 
 page('pages/budget.html', {
@@ -224,9 +227,11 @@ page('pages/reports.html', {
 <div class="row">${field('Saved result', '<select name="result"><option value="">None (checklist only)</option></select>')}
 ${field('Include checklist', `<select name="device">${opts([['mobile', 'Mobile'], ['desktop', 'Desktop'], ['', 'No']])}</select>`)}
 ${field('Prepared by (optional)', '<input name="brand" maxlength="80">')}${field('Contact or note (optional)', '<input name="note" maxlength="300">')}</div>
+<label class="inline"><input type="checkbox" id="credit" name="credit" checked> Add toolkit attribution and a help link</label>
 <div class="row">${[['pdf', 'PDF'], ['csv', 'CSV'], ['json', 'JSON'], ['md', 'Markdown'], ['html', 'HTML'], ['print', 'Print']].map(([f, l]) => `<button type="button" data-format="${f}">${l}</button>`).join('')}</div>
 </form>
-<h2>Preview</h2><div id="preview" class="report"></div>`,
+<h2>Preview</h2><div id="preview" class="report"></div>
+${brand.contextual('#preview', 'Need help improving your Core Web Vitals?', 'Get professional website performance optimization assistance')}`,
 });
 
 page('pages/platforms.html', {
@@ -286,7 +291,9 @@ page('pages/about.html', {
   body: `<h1>About</h1>
 <p>A free toolkit for SEO professionals, developers, agencies and site owners who need to find what slows a page, fix it and show the result. It began as a short checklist and is maintained by <a href="https://github.com/dilipkumar06">Dilip Kumar</a>.</p>
 <h2>What it does not do</h2>
-<ul><li>It does not promise rankings or savings.</li><li>It does not run its own tests on a server; measurements come from Google's API or your own tools.</li><li>It does not collect anything about you.</li></ul>`,
+<ul><li>It does not promise rankings or savings.</li><li>It does not run its own tests on a server; measurements come from Google's API or your own tools.</li><li>It does not collect anything about you.</li></ul>
+${brand.authorSection()}`,
+  jsonld: { '@context': 'https://schema.org', ...brand.person },
 });
 page('pages/contribute.html', {
   title: 'Contribute to the Core Web Vitals Toolkit', description: 'Report a problem, suggest a check or send a pull request.',
@@ -298,8 +305,16 @@ page('pages/contribute.html', {
 page('pages/privacy.html', {
   title: 'Privacy: Core Web Vitals Toolkit', description: 'What the toolkit stores and what it sends.',
   body: `<h1>Privacy</h1>
-<ul><li>No accounts, cookies, analytics or advertising.</li><li>Projects, notes, results and an optional API key stay in your browser's local storage.</li><li>When you run a test, the URL and your optional key go to Google's PageSpeed Insights API, under Google's terms and privacy policy.</li><li>The site is hosted on GitHub Pages, which logs visitor requests as described in GitHub's privacy statement.</li></ul>
+<ul><li>No accounts, cookies, analytics or third-party advertising. The pages mention the author's paid services; nothing tracks whether you click.</li><li>The project enquiry page stores and sends nothing. It writes a message for you to copy.</li><li>Projects, notes, results and an optional API key stay in your browser's local storage.</li><li>When you run a test, the URL and your optional key go to Google's PageSpeed Insights API, under Google's terms and privacy policy.</li><li>The site is hosted on GitHub Pages, which logs visitor requests as described in GitHub's privacy statement.</li></ul>
 <p>To delete everything, clear this site's data in your browser.</p>`,
+});
+page('pages/services.html', {
+  title: 'Professional SEO services by Dilip Kumar', description: 'Technical SEO, WordPress, speed, structured data, audit and migration services from the maintainer of the Core Web Vitals Toolkit.',
+  body: brand.servicesBody(),
+});
+page('pages/enquiry.html', {
+  title: 'Project enquiry: Core Web Vitals Toolkit', description: 'Prepare a project enquiry for SEO or website optimization work and send it on LinkedIn.', script: 'pages/enquiry.js',
+  body: brand.enquiryBody(),
 });
 page('404.html', { title: 'Page not found', description: 'The page you asked for does not exist.', noindex: true, body: '<h1>Page not found</h1><p><a href="./">Go to the home page</a> or <a href="pages/checklist.html">open the checklist</a>.</p>' });
 
