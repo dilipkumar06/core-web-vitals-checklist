@@ -184,9 +184,9 @@ ${field('Import PageSpeed JSON', '<input type="file" id="import-psi" accept=".js
 <p id="bulk-note"></p>
 <div class="row">${field('Show', `<select id="bulk-filter">${opts([['', 'All'], ['done', 'Done'], ['failed', 'Request failed'], ['cancelled', 'Cancelled'], ['passed', 'Passed assessment'], ['failed-cwv', 'Failed assessment'], ['insufficient', 'No field data']])}</select>`)}<button type="button" id="bulk-retry" disabled>Retry unfinished</button><button type="button" id="bulk-export" disabled>Export CSV</button></div>
 <div id="bulk-table" aria-live="polite"></div>
-${brand.contextual('#results', 'Need help improving your Core Web Vitals?', 'Get professional website performance optimization assistance')}
-${brand.contextual('#manual-result', 'Need help improving your Core Web Vitals?', 'Get professional website performance optimization assistance')}
-${brand.contextual('#bulk-table', 'Need help improving your Core Web Vitals?', 'Get professional website performance optimization assistance')}`,
+${brand.contextual('#results', 'Need help improving your website performance?', 'Get professional assistance with Core Web Vitals and website speed optimization')}
+${brand.contextual('#manual-result', 'Need help improving your website performance?', 'Get professional assistance with Core Web Vitals and website speed optimization')}
+${brand.contextual('#bulk-table', 'Need help improving your website performance?', 'Get professional assistance with Core Web Vitals and website speed optimization')}`,
 });
 
 page('pages/compare.html', {
@@ -202,7 +202,7 @@ page('pages/compare.html', {
 ${field('Metric', `<select name="metric">${opts(['lcp', 'inp', 'cls', 'fcp', 'ttfb', 'tbt', 'si'].map((k) => [k, METRICS[k].label]))}</select>`)}
 ${field('Data', `<select name="source">${opts([['lab', 'Lab'], ['field', 'Field (URL)'], ['originField', 'Field (origin)']])}</select>`)}</form>
 <div id="chart"></div>
-${brand.contextual('#comparison', 'Need help improving your Core Web Vitals?', 'Get professional website performance optimization assistance')}`,
+${brand.contextual('#comparison', 'Need help improving your website performance?', 'Get professional assistance with Core Web Vitals and website speed optimization')}`,
 });
 
 page('pages/budget.html', {
@@ -231,7 +231,7 @@ ${field('Prepared by (optional)', '<input name="brand" maxlength="80">')}${field
 <div class="row">${[['pdf', 'PDF'], ['csv', 'CSV'], ['json', 'JSON'], ['md', 'Markdown'], ['html', 'HTML'], ['print', 'Print']].map(([f, l]) => `<button type="button" data-format="${f}">${l}</button>`).join('')}</div>
 </form>
 <h2>Preview</h2><div id="preview" class="report"></div>
-${brand.contextual('#preview', 'Need help improving your Core Web Vitals?', 'Get professional website performance optimization assistance')}`,
+${brand.contextual('#preview', 'Need help improving your website performance?', 'Get professional assistance with Core Web Vitals and website speed optimization')}`,
 });
 
 page('pages/platforms.html', {

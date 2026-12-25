@@ -7,7 +7,14 @@ export const AUTHOR = {
   linkedin: 'https://www.linkedin.com/in/dilipkumar06/',
   github: 'https://github.com/dilipkumar06/',
   photo: '', // Optional: path under assets/images/, for example 'assets/images/author.jpg'.
+  // Optional. Anything left empty is not shown.
+  businessName: '',
+  website: '',
+  email: '',
+  social: [], // [['Label', 'https://...']]
 };
+
+export const ECOSYSTEM = { name: 'Dilip Kumar SEO Tools', tagline: 'Free, open-source tools for better website performance and search visibility.' };
 
 export const CREDIT = 'Generated using the open-source SEO Toolkit by Dilip Kumar.';
 
@@ -34,6 +41,6 @@ export const TOOLS = [
     repo: 'https://github.com/dilipkumar06/core-web-vitals-checklist', live: 'https://dilipkumar06.github.io/core-web-vitals-checklist/' },
   { id: 'schema', name: 'Schema Markup Toolkit', text: 'Generate and validate JSON-LD structured data.',
     repo: 'https://github.com/dilipkumar06/schema-markup-templates', live: 'https://dilipkumar06.github.io/schema-markup-templates/' },
-  { id: 'wp', name: 'WordPress SEO Checklist', text: 'The order to set up SEO on a WordPress site.',
+  { id: 'wp', name: 'WordPress SEO Toolkit', text: 'WordPress and WooCommerce checklist, page, sitemap and robots.txt analyzers.',
     repo: 'https://github.com/dilipkumar06/wordpress-seo-checklist', live: '' },
 ];

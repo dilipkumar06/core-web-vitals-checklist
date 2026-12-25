@@ -1,18 +1,22 @@
 // Page sections about the author and paid services. Details come from assets/js/lib/author.js.
-import { AUTHOR, SERVICES, TOOLS } from '../../assets/js/lib/author.js';
+import { AUTHOR, SERVICES, TOOLS, ECOSYSTEM } from '../../assets/js/lib/author.js';
 import { esc } from '../../assets/js/lib/report.js';
 
 const ext = (href, text, track, cls = '') => `<a href="${esc(href)}" rel="noopener"${cls ? ` class="${cls}"` : ''}${track ? ` data-cta="${track}"` : ''}>${text}</a>`;
+
+const extra = () => [AUTHOR.website && ext(AUTHOR.website, 'Website'), AUTHOR.email && `<a href="mailto:${esc(AUTHOR.email)}">${esc(AUTHOR.email)}</a>`, ...AUTHOR.social.map(([label, href]) => ext(href, esc(label)))].filter(Boolean);
+const extraList = () => (extra().length ? `<p>${extra().join(' · ')}</p>` : '');
 
 export const person = { '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.title, sameAs: [AUTHOR.linkedin, AUTHOR.github] };
 
 export const headerItem = (up, path) => `<li class="hire"><a href="${up}pages/services.html" data-cta="header"${path === 'pages/services.html' ? ' aria-current="page"' : ''}>Hire an SEO Expert</a></li>`;
 
 // Shown only once the element named in `after` holds a result (see assets/js/lib/cta.js).
-export const contextual = (after, text, link) => `<p class="notice cta" data-after="${after}" hidden>${text} <a href="services.html" data-cta="contextual">${link}</a>. The results above are yours either way.</p>`;
+export const contextual = (after, text, link) => `<p class="notice cta" data-after="${after}" hidden><strong>${text}</strong> ${link}. <a href="enquiry.html" data-cta="contextual">Discuss Your Project</a> · ${ext(AUTHOR.linkedin, 'Connect on LinkedIn', 'linkedin')}</p>`;
 
 export const explore = (current) => `<section id="more-tools" aria-labelledby="more-h">
 <h2 id="more-h">Explore More Free SEO Tools</h2>
+<p>${esc(ECOSYSTEM.name)}: ${esc(ECOSYSTEM.tagline)}</p>
 <dl class="tools">${TOOLS.map((t) => `<dt>${esc(t.name)}${t.id === current ? ' (you are here)' : ''}</dt><dd>${esc(t.text)}<br>${t.live && t.id !== current ? `${ext(t.live, 'Open the app', 'cross-tool')} · ` : ''}${ext(t.repo, 'GitHub repository', 'cross-tool')}</dd>`).join('')}</dl>
 </section>`;
 
@@ -23,7 +27,7 @@ export const assistance = (repo, context) => `<section class="assist" aria-label
 <p class="muted">Stuck using this free toolkit? ${ext(`${repo}/issues`, 'Open an issue')} instead.</p>
 </section>`;
 
-export const footer = ({ up, app, about, repo, docs }) => `<p><strong>${esc(app)}</strong>. ${esc(about)} Developed and maintained by <a href="${up}pages/about.html#author">${esc(AUTHOR.name)}</a>.</p>
+export const footer = ({ up, app, about, repo, docs }) => `<p><strong>${esc(app)}</strong>, part of ${esc(ECOSYSTEM.name)}. ${esc(about)} Developed and maintained by <a href="${up}pages/about.html#author">${esc(AUTHOR.name)}</a>${AUTHOR.businessName ? `, ${esc(AUTHOR.businessName)}` : ''}.</p>
 <nav aria-label="Toolkit"><ul>
 <li><a href="${up || './'}#more-tools">Free SEO tools</a></li>
 <li><a href="${up}${docs}">Documentation</a></li>
@@ -31,15 +35,17 @@ export const footer = ({ up, app, about, repo, docs }) => `<p><strong>${esc(app)
 <li><a href="${up}pages/services.html" data-cta="footer">Professional services</a></li>
 <li>${ext(AUTHOR.linkedin, 'LinkedIn', 'linkedin')}</li>
 <li><a href="${up}pages/privacy.html">Privacy policy</a></li>
-<li>${ext(`${repo}/blob/main/LICENSE`, 'MIT licence')}</li>
+<li>${ext(`${repo}/blob/main/LICENSE`, 'MIT License')}</li>
 </ul></nav>`;
 
 export const authorSection = () => `<section id="author" aria-labelledby="author-h">
 <h2 id="author-h">About the author</h2>
 ${AUTHOR.photo ? `<img class="photo" src="../${esc(AUTHOR.photo)}" alt="${esc(AUTHOR.name)}" width="96" height="96">` : ''}
 <p><strong>${esc(AUTHOR.name)}</strong><br>${esc(AUTHOR.title)} · ${esc(AUTHOR.experience)}</p>
-<p>I work mainly on technical and on-page SEO, including WordPress sites, site speed, structured data, audits and website migrations.</p>
+<p>Specializing in technical SEO, WordPress, WooCommerce, Core Web Vitals and structured data implementation.</p>
 <p>${ext(AUTHOR.linkedin, 'LinkedIn profile', 'linkedin')} · ${ext(AUTHOR.github, 'GitHub profile')} · <a href="services.html" data-cta="author">Professional services</a></p>
+${extraList()}
+<p><a class="button" href="enquiry.html" data-cta="author">Discuss Your Project</a></p>
 <h3>Open-source projects</h3>
 <ul>${TOOLS.map((t) => `<li>${ext(t.repo, esc(t.name))}: ${esc(t.text)}</li>`).join('')}</ul>
 </section>`;
@@ -58,6 +64,10 @@ export const servicesBody = () => `<h1>Professional SEO services</h1>
 <p>Technical SEO, on-page SEO, WordPress and e-commerce sites, performance and structured data.</p>
 <h2>Services</h2>
 <dl class="tools">${SERVICES.map(([name, text]) => `<dt><a href="enquiry.html?service=${encodeURIComponent(name)}">${esc(name)}</a></dt><dd>${esc(text)}</dd>`).join('')}</dl>
+<h2>Problems I am usually asked about</h2>
+<ul><li>Pages that are not indexed, or the wrong version showing in search.</li><li>Slow pages or failing Core Web Vitals.</li><li>WordPress or WooCommerce settings creating duplicate or thin pages.</li><li>Missing or broken structured data.</li><li>Traffic at risk during a redesign or move.</li></ul>
+<h2>What you receive</h2>
+<ul><li>A written list of findings with evidence, ordered by priority.</li><li>The changes made, or clear instructions if your developer makes them.</li><li>How to check each change yourself.</li></ul>
 <h2>What to send</h2>
 <ul><li>Your website address.</li><li>The problem or goal, in a few lines.</li><li>The platform, such as WordPress or Shopify, if you know it.</li><li>Any deadline or budget you have in mind.</li></ul>
 <h2>How a project runs</h2>
@@ -65,7 +75,8 @@ export const servicesBody = () => `<h1>Professional SEO services</h1>
 <h2>Questions</h2>
 ${FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
 <h2>Contact</h2>
-<p>Use the <a href="enquiry.html">project enquiry form</a> or message me on ${ext(AUTHOR.linkedin, 'LinkedIn', 'linkedin')}.</p>`;
+<p>Use the <a href="enquiry.html">project enquiry form</a> or message me on ${ext(AUTHOR.linkedin, 'LinkedIn', 'linkedin')}.</p>
+${extraList()}`;
 
 const field = (label, control) => `<label>${label}${control}</label>`;
 const select = (name, list) => `<select name="${name}">${list.map((v) => `<option>${esc(v)}</option>`).join('')}</select>`;
