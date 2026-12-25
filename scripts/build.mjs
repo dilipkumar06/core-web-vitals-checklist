@@ -63,6 +63,11 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 <noscript><p class="notice">The interactive tools need JavaScript. The reference content is readable without it.</p></noscript>
 ${body}
 </main>
+<aside class="help" aria-labelledby="help-h">
+<h2 id="help-h">Need help?</h2>
+<p><strong>Free:</strong> stuck using this toolkit? <a href="${REPO}/issues">Open an issue</a> and describe what happened. I'll help you there.</p>
+<p><strong>Done for you:</strong> Slow pages or failing Core Web Vitals? I can audit and fix LCP, INP and CLS. I've worked in SEO since 2020. <a href="https://www.linkedin.com/in/dilipkumar01/" rel="noopener">Message me on LinkedIn</a> with your website address, and I'll suggest a package and quote.</p>
+</aside>
 <footer>
 <nav aria-label="Footer"><ul>${links(FOOT)}<li><a href="${REPO}">Source on GitHub</a></li></ul></nav>
 <p>Free and open source under the MIT licence. Not affiliated with Google.</p>
