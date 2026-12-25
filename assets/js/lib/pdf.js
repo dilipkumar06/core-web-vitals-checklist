@@ -45,6 +45,7 @@ export function toPDF(report) {
   y -= 10;
   para('Limitations', { size: 13, bold: true, gap: 6 });
   report.notes.forEach((n) => para(`- ${n}`));
+  if (report.credit) { y -= 8; para(report.credit.text); para(report.credit.url); }
   pages.push(ops);
 
   const objects = ['<< /Type /Catalog /Pages 2 0 R >>', '',

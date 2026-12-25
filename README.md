@@ -8,6 +8,8 @@ Site: https://dilipkumar06.github.io/core-web-vitals-checklist/
 
 ![Home page](assets/images/screenshot-home.png)
 
+[Documentation](https://dilipkumar06.github.io/core-web-vitals-checklist/pages/docs.html) · [Contributing](CONTRIBUTING.md)
+
 ## Features
 
 - 145 checks across LCP, INP, CLS, server response, images, CSS and JavaScript, fonts, caching, WordPress, WooCommerce and testing
@@ -109,12 +111,19 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [PRIVACY.
 - [PageSpeed Insights API](https://developers.google.com/speed/docs/insights/v5/get-started)
 - [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview)
 
-## Need help?
-
-**Free:** stuck using this toolkit? [Open an issue](https://github.com/dilipkumar06/core-web-vitals-checklist/issues) and describe what happened. I'll help you there.
-
-**Done for you:** Slow pages or failing Core Web Vitals? I can audit and fix LCP, INP and CLS. I've worked in SEO since 2020. [Message me on LinkedIn](https://www.linkedin.com/in/dilipkumar06/) with your website address, and I'll suggest a package and quote.
-
 ## License
 
 [MIT](LICENSE)
+
+## Author and services
+
+**Dilip Kumar**, SEO & Website Optimization Specialist, 6+ years in SEO. [LinkedIn](https://www.linkedin.com/in/dilipkumar06/) · [GitHub](https://github.com/dilipkumar06/)
+
+Need help improving your Core Web Vitals? I take on website performance optimization work. Services include technical and on-page SEO, WordPress, WooCommerce and e-commerce SEO, Core Web Vitals and speed optimization, structured data, SEO audits, crawling and indexing, website migration, local SEO, consulting and ongoing maintenance.
+
+[Discuss your project on LinkedIn](https://www.linkedin.com/in/dilipkumar06/) or read about the [services](https://dilipkumar06.github.io/core-web-vitals-checklist/pages/services.html). Stuck using this toolkit? [Open an issue](https://github.com/dilipkumar06/core-web-vitals-checklist/issues); that is free.
+
+## Related open-source projects
+
+- [Schema Markup Toolkit](https://github.com/dilipkumar06/schema-markup-templates) ([live app](https://dilipkumar06.github.io/schema-markup-templates/))
+- [WordPress SEO Checklist](https://github.com/dilipkumar06/wordpress-seo-checklist)

@@ -1,3 +1,4 @@
+import './lib/cta.js';
 import * as store from './lib/store.js';
 import { METRICS, RATING, classify, format } from './lib/metrics.js';
 

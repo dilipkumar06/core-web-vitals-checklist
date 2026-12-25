@@ -48,7 +48,7 @@ export function sanitize(data) {
   if (!Object.keys(state.projects).length) state.projects = blank().projects;
   state.current = Object.hasOwn(state.projects, data.current) ? data.current : Object.keys(state.projects)[0];
   state.history = (Array.isArray(data.history) ? data.history : []).filter((h) => isObject(h) && typeof h.url === 'string').slice(-200).map(cleanResult);
-  state.brand = { name: text(data.brand?.name, 80), note: text(data.brand?.note, 300) };
+  state.brand = { name: text(data.brand?.name, 80), note: text(data.brand?.note, 300), credit: data.brand?.credit !== false };
   return state;
 }
 
