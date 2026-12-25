@@ -2,7 +2,7 @@
 
 Free, open-source Core Web Vitals checklist and website performance optimization toolkit for SEO professionals and web developers.
 
-Need this done for you? [Message me on LinkedIn](https://www.linkedin.com/in/dilipkumar01/).
+Need this done for you? [Message me on LinkedIn](https://www.linkedin.com/in/dilipkumar06/).
 
 Site: https://dilipkumar06.github.io/core-web-vitals-checklist/
 
@@ -113,7 +113,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [PRIVACY.
 
 **Free:** stuck using this toolkit? [Open an issue](https://github.com/dilipkumar06/core-web-vitals-checklist/issues) and describe what happened. I'll help you there.
 
-**Done for you:** Slow pages or failing Core Web Vitals? I can audit and fix LCP, INP and CLS. I've worked in SEO since 2020. [Message me on LinkedIn](https://www.linkedin.com/in/dilipkumar01/) with your website address, and I'll suggest a package and quote.
+**Done for you:** Slow pages or failing Core Web Vitals? I can audit and fix LCP, INP and CLS. I've worked in SEO since 2020. [Message me on LinkedIn](https://www.linkedin.com/in/dilipkumar06/) with your website address, and I'll suggest a package and quote.
 
 ## License
 
