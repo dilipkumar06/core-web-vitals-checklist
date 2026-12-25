@@ -1,0 +1,459 @@
+[
+ {
+  "id": "LCP-01",
+  "title": "Identify the LCP element on each key template",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Find which element is measured as LCP on home, listing, product and article pages.",
+  "why": "Every LCP fix depends on knowing which element is slow.",
+  "metric": "LCP",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Run PageSpeed Insights or record a load in the DevTools Performance panel and read the LCP marker.",
+  "fix": "Note the element per template and aim later fixes at it.",
+  "verify": "Each template has a recorded LCP element and value.",
+  "code": "new PerformanceObserver(list => {\n  for (const e of list.getEntries()) console.log(e.startTime, e.element);\n}).observe({ type: 'largest-contentful-paint', buffered: true });",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [
+   "lcp-breakdown-insight",
+   "largest-contentful-paint-element"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-02",
+  "title": "Break LCP into its four subparts",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Split LCP into TTFB, resource load delay, resource load duration and element render delay.",
+  "why": "The largest subpart shows where time is really lost.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Use the LCP breakdown in PageSpeed Insights or DevTools.",
+  "fix": "Work on the largest delay first; the two delay subparts should be near zero.",
+  "verify": "The targeted subpart drops in a repeat test.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [
+   "lcp-breakdown-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-03",
+  "title": "Make the LCP resource discoverable in the HTML",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "The LCP image URL should appear in the initial HTML as src or srcset.",
+  "why": "Images added by scripts or CSS are found late.",
+  "metric": "LCP",
+  "priority": "Critical",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "View page source and search for the LCP image URL.",
+  "fix": "Use an img element in server HTML, or preload the image if it must stay in CSS.",
+  "verify": "The request starts early in the network waterfall.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [
+   "lcp-discovery-insight",
+   "prioritize-lcp-image"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-04",
+  "title": "Do not lazy load the LCP image",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Remove loading=\"lazy\" and script-based lazy loading from the LCP image.",
+  "why": "Lazy loading delays the request until layout.",
+  "metric": "LCP",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Inspect the LCP element for loading=\"lazy\" or data-src.",
+  "fix": "Remove the attribute and exclude the image from lazy-load plugins.",
+  "verify": "The image is requested with the first batch of resources.",
+  "code": "<img src=\"hero.webp\" width=\"1200\" height=\"600\" alt=\"...\" fetchpriority=\"high\">",
+  "reference": "https://web.dev/articles/browser-level-image-lazy-loading",
+  "audits": [
+   "lcp-lazy-loaded",
+   "lcp-discovery-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-05",
+  "title": "Set high fetch priority on the LCP image",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Add fetchpriority=\"high\" to the single most important image.",
+  "why": "Browsers start images at low priority by default.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check the Priority column for the image request in DevTools.",
+  "fix": "Add fetchpriority=\"high\" to that image only.",
+  "verify": "The request shows High priority and starts sooner.",
+  "code": "<img src=\"hero.webp\" alt=\"...\" fetchpriority=\"high\">",
+  "reference": "https://web.dev/articles/fetch-priority",
+  "audits": [
+   "lcp-discovery-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-06",
+  "title": "Preload late-discovered LCP images",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Preload an LCP image that is referenced from CSS or injected by script.",
+  "why": "A preload moves discovery to the start of the load.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for a long resource load delay with the image referenced outside HTML.",
+  "fix": "Add a preload with matching imagesrcset and imagesizes.",
+  "verify": "Load delay falls and the image downloads once only.",
+  "code": "<link rel=\"preload\" as=\"image\" href=\"hero.webp\" fetchpriority=\"high\">",
+  "reference": "https://web.dev/articles/preload-critical-assets",
+  "audits": [
+   "lcp-discovery-insight",
+   "prioritize-lcp-image"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-07",
+  "title": "Avoid CSS background images for the hero",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Use an img or picture element rather than background-image for meaningful hero art.",
+  "why": "CSS images wait for the stylesheet before they can be requested.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check computed styles of the LCP element for background-image.",
+  "fix": "Replace with a positioned img using object-fit: cover.",
+  "verify": "The LCP element is an img found by the preload scanner.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [
+   "lcp-discovery-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-08",
+  "title": "Keep the hero out of carousels and sliders",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Sliders often render the first slide with script and load hidden slides too.",
+  "why": "Script-built heroes delay rendering.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Watch for the LCP element appearing only after the slider script runs.",
+  "fix": "Use a static hero, or render the first slide in HTML and lazy load the rest.",
+  "verify": "LCP render delay drops.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "LCP-09",
+  "title": "Do not hide the LCP element with entrance animations",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Elements that start at opacity 0 count only once they become visible.",
+  "why": "Fade-in effects add their delay straight to LCP.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for animation classes on headings and hero images.",
+  "fix": "Remove entrance animations above the fold.",
+  "verify": "LCP time moves close to First Contentful Paint.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "LCP-10",
+  "title": "Avoid client-side rendering for main content",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Server render or statically generate the content that becomes LCP.",
+  "why": "Waiting for JavaScript to build the page adds download and execution time.",
+  "metric": "LCP",
+  "priority": "Critical",
+  "difficulty": "Hard",
+  "platforms": [
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html"
+  ],
+  "identify": "Disable JavaScript and check whether the main content still appears.",
+  "fix": "Use server rendering or static generation for landing and content pages.",
+  "verify": "Main content is present in the HTML response.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "LCP-11",
+  "title": "Remove render-blocking stylesheets above the fold needs",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Trim the CSS that must download before anything can paint.",
+  "why": "Blocking CSS delays every paint including LCP.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Review the render-blocking audit.",
+  "fix": "Inline small critical CSS and load non-critical files without blocking.",
+  "verify": "Render-blocking time falls with no flash of unstyled content.",
+  "code": "",
+  "reference": "https://web.dev/articles/extract-critical-css",
+  "audits": [
+   "render-blocking-insight",
+   "render-blocking-resources"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-12",
+  "title": "Defer parser-blocking scripts in the head",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Scripts without defer or async stop HTML parsing.",
+  "why": "Parsing pauses delay discovery and rendering.",
+  "metric": "LCP",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Search the head for script tags lacking defer, async or type=\"module\".",
+  "fix": "Add defer to scripts that are not needed for first paint.",
+  "verify": "The scripts no longer appear as render blocking.",
+  "code": "<script src=\"app.js\" defer></script>",
+  "reference": "https://web.dev/articles/critical-rendering-path",
+  "audits": [
+   "render-blocking-insight",
+   "render-blocking-resources"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-13",
+  "title": "Avoid CSS @import chains",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "@import makes the browser discover stylesheets one after another.",
+  "why": "Sequential requests lengthen the critical path.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Search CSS files for @import.",
+  "fix": "Use link elements or bundle the files.",
+  "verify": "Stylesheets download in parallel.",
+  "code": "",
+  "reference": "https://web.dev/articles/critical-rendering-path",
+  "audits": [
+   "network-dependency-tree-insight",
+   "critical-request-chains"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-14",
+  "title": "Preconnect to the origin serving the LCP resource",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Warm up the connection when the LCP asset comes from another host.",
+  "why": "DNS, TCP and TLS setup can cost hundreds of milliseconds.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check the LCP request for a long initial connection.",
+  "fix": "Add rel=\"preconnect\", or serve the asset from the page origin.",
+  "verify": "Connection time on the request disappears.",
+  "code": "<link rel=\"preconnect\" href=\"https://cdn.example.com\">",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [
+   "uses-rel-preconnect",
+   "network-dependency-tree-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-15",
+  "title": "Self-host critical assets where practical",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Serve the hero image and critical CSS from your own origin or CDN.",
+  "why": "Each extra origin adds connection cost.",
+  "metric": "LCP",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "List origins used before LCP.",
+  "fix": "Move critical files to the main origin.",
+  "verify": "Fewer origins appear before the LCP marker.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "LCP-16",
+  "title": "Make sure text LCP is not blocked by web fonts",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "A text LCP element stays invisible while a blocking font loads.",
+  "why": "Invisible text delays the measured paint.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check whether the LCP element is text using a web font.",
+  "fix": "Set font-display: swap or optional and preload the key font.",
+  "verify": "Text paints with the fallback or preloaded font immediately.",
+  "code": "",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [
+   "font-display-insight",
+   "font-display"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-17",
+  "title": "Remove client-side A/B test hiding",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Anti-flicker snippets hide the page until a test script loads.",
+  "why": "The hidden time is added to LCP.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for snippets that set body opacity to 0.",
+  "fix": "Run experiments server side or remove the hiding snippet.",
+  "verify": "First paint and LCP happen without the artificial wait.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "LCP-18",
+  "title": "Keep the LCP image out of consent and popup walls",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Large overlays can become the LCP element or block the real one.",
+  "why": "A late popup can push LCP much later.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check whether the LCP element is a banner or modal.",
+  "fix": "Keep banners compact and load them without covering main content.",
+  "verify": "The LCP element is page content.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "LCP-19",
+  "title": "Use a poster image for hero video",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Give above-the-fold videos an optimised poster.",
+  "why": "Without a poster the first frame must download before painting.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Inspect hero video elements for a poster attribute.",
+  "fix": "Add a compressed poster and consider preload=\"none\" for non-autoplay video.",
+  "verify": "The poster paints early and LCP improves.",
+  "code": "<video poster=\"poster.webp\" width=\"1200\" height=\"600\" preload=\"none\" controls></video>",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "LCP-20",
+  "title": "Prerender likely next pages with care",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Speculation rules can prepare a likely next navigation.",
+  "why": "A prerendered page can show its LCP almost instantly.",
+  "metric": "LCP",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Find high-probability journeys in analytics.",
+  "fix": "Add conservative speculation rules and exclude actions such as logout or add to cart.",
+  "verify": "Navigations show activation in DevTools and no side effects.",
+  "code": "<script type=\"speculationrules\">\n{\"prerender\":[{\"where\":{\"href_matches\":\"/guides/*\"},\"eagerness\":\"moderate\"}]}\n</script>",
+  "reference": "https://developer.chrome.com/docs/web-platform/prerender-pages",
+  "audits": [],
+  "verification": "Manual"
+ }
+]

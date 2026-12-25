@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://www.googleapis.com; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Custom HTML, CSS and JavaScript: Core Web Vitals guide</title>
+<meta name="description" content="Custom HTML, CSS and JavaScript performance optimisation: methods, limitations and a filtered Core Web Vitals checklist.">
+<link rel="canonical" href="https://dilipkumar06.github.io/core-web-vitals-checklist/pages/platforms/html.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Custom HTML, CSS and JavaScript: Core Web Vitals guide">
+<meta property="og:description" content="Custom HTML, CSS and JavaScript performance optimisation: methods, limitations and a filtered Core Web Vitals checklist.">
+<meta property="og:url" content="https://dilipkumar06.github.io/core-web-vitals-checklist/pages/platforms/html.html">
+<meta property="og:image" content="https://dilipkumar06.github.io/core-web-vitals-checklist/assets/images/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/app.css">
+<script src="../../assets/js/theme.js"></script>
+<script type="module" src="../../assets/js/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="logo" href="../../"><img src="../../assets/icons/favicon.svg" alt="" width="20" height="20"> Core Web Vitals Toolkit</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="../../pages/analyzer.html">Analyzer</a></li><li><a href="../../pages/checklist.html">Checklist</a></li><li><a href="../../pages/platforms.html">Platforms</a></li><li><a href="../../pages/compare.html">Compare</a></li><li><a href="../../pages/budget.html">Budget</a></li><li><a href="../../pages/reports.html">Reports</a></li><li><a href="../../pages/docs.html">Docs</a></li></ul></nav>
+<button id="theme" type="button">Theme</button>
+</header>
+<main id="main">
+<div id="status" role="status" aria-live="polite"></div>
+<noscript><p class="notice">The interactive tools need JavaScript. The reference content is readable without it.</p></noscript>
+<p><a href="../platforms.html">Platform guides</a></p><h1>Custom HTML, CSS and JavaScript</h1><p class="lead">You control everything, so set good defaults once.</p>
+<h2>What to do</h2><ul><li>Put content in the HTML and defer scripts.</li><li>Give images dimensions, srcset and lazy loading below the fold.</li><li>Set cache headers for hashed assets.</li><li>Add a performance budget to the build.</li></ul><h2>Example</h2><pre tabindex="0"><code>&lt;link rel=&quot;preload&quot; as=&quot;image&quot; href=&quot;hero.webp&quot;&gt;
+&lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;</code></pre>
+<h2>Limitations</h2><ul><li>Static hosts such as GitHub Pages set their own cache headers.</li></ul>
+
+<p><a class="button" href="../checklist.html?platform=html">Open the checklist filtered for Custom HTML, CSS and JavaScript</a></p>
+<p>Documentation: <a href="https://web.dev/learn/performance" rel="noopener">web.dev/learn/performance</a></p>
+</main>
+<footer>
+<nav aria-label="Footer"><ul><li><a href="../../pages/faq.html">FAQ</a></li><li><a href="../../pages/changelog.html">Changelog</a></li><li><a href="../../pages/about.html">About</a></li><li><a href="../../pages/contribute.html">Contribute</a></li><li><a href="../../pages/privacy.html">Privacy</a></li><li><a href="https://github.com/dilipkumar06/core-web-vitals-checklist">Source on GitHub</a></li></ul></nav>
+<p>Free and open source under the MIT licence. Not affiliated with Google.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,390 @@
+[
+ {
+  "id": "CODE-01",
+  "title": "Minify CSS",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Remove whitespace and comments from production CSS.",
+  "why": "Smaller files download and parse faster.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Run the minify CSS audit.",
+  "fix": "Minify in the build or with the CDN.",
+  "verify": "Audit passes.",
+  "code": "",
+  "reference": "https://web.dev/articles/reduce-network-payloads-using-text-compression",
+  "audits": [
+   "unminified-css"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-02",
+  "title": "Minify JavaScript",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Ship minified scripts in production.",
+  "why": "It reduces bytes and parse time.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Run the minify JavaScript audit.",
+  "fix": "Use your bundler production mode.",
+  "verify": "Audit passes.",
+  "code": "",
+  "reference": "https://web.dev/articles/reduce-network-payloads-using-text-compression",
+  "audits": [
+   "unminified-javascript"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-03",
+  "title": "Compress text assets",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Compress CSS, JavaScript, SVG and JSON.",
+  "why": "Text compresses very well.",
+  "metric": "LCP, INP",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Check content-encoding per asset.",
+  "fix": "Enable Brotli or gzip.",
+  "verify": "Transfer size is far below resource size.",
+  "code": "",
+  "reference": "https://web.dev/articles/reduce-network-payloads-using-text-compression",
+  "audits": [
+   "uses-text-compression",
+   "document-latency-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-04",
+  "title": "Remove unused CSS",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Cut rules that pages never use.",
+  "why": "Unused rules delay rendering.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Use the Coverage tool.",
+  "fix": "Split CSS by template and remove dead frameworks, testing all states.",
+  "verify": "Unused bytes fall with no visual change.",
+  "code": "",
+  "reference": "https://web.dev/articles/extract-critical-css",
+  "audits": [
+   "unused-css-rules"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-05",
+  "title": "Inline critical CSS",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Put the few rules needed for the first view in the head.",
+  "why": "First paint no longer waits for a large file.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check render-blocking CSS size.",
+  "fix": "Generate critical CSS per template and load the rest later.",
+  "verify": "First Contentful Paint improves without flashes.",
+  "code": "",
+  "reference": "https://web.dev/articles/extract-critical-css",
+  "audits": [
+   "render-blocking-insight",
+   "render-blocking-resources"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-06",
+  "title": "Split bundles by route",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Load only the code the current page needs.",
+  "why": "One large bundle delays loading and input.",
+  "metric": "LCP, INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html"
+  ],
+  "identify": "Analyse the bundle.",
+  "fix": "Use dynamic import for routes and heavy widgets.",
+  "verify": "Initial script size falls.",
+  "code": "button.onclick = async () => (await import(\"./editor.js\")).open();",
+  "reference": "https://web.dev/articles/reduce-javascript-payloads-with-code-splitting",
+  "audits": [
+   "unused-javascript"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-07",
+  "title": "Tree shake and replace heavy libraries",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Import only what you use and prefer platform features.",
+  "why": "Large libraries cost more than the feature is worth.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Inspect the bundle report.",
+  "fix": "Use ES module imports or native APIs.",
+  "verify": "Bundle size decreases.",
+  "code": "",
+  "reference": "https://web.dev/articles/reduce-javascript-payloads-with-code-splitting",
+  "audits": [
+   "unused-javascript"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-08",
+  "title": "Defer non-critical stylesheets",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Load print and below-the-fold styles without blocking.",
+  "why": "Only needed CSS should block rendering.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "List stylesheets in the head.",
+  "fix": "Use media attributes or load later.",
+  "verify": "Fewer render-blocking requests.",
+  "code": "<link rel=\"stylesheet\" href=\"print.css\" media=\"print\">",
+  "reference": "https://web.dev/articles/critical-rendering-path",
+  "audits": [
+   "render-blocking-insight",
+   "render-blocking-resources"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-09",
+  "title": "Use async for independent scripts",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Load analytics and similar scripts without ordering guarantees.",
+  "why": "They then do not hold up parsing.",
+  "metric": "LCP, INP",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Find independent scripts loaded synchronously.",
+  "fix": "Add async; keep defer for dependent code.",
+  "verify": "No ordering errors and no blocking.",
+  "code": "",
+  "reference": "https://web.dev/articles/critical-rendering-path",
+  "audits": [
+   "render-blocking-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-10",
+  "title": "Avoid document.write",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Replace scripts injected with document.write.",
+  "why": "It blocks parsing, especially on slow networks.",
+  "metric": "LCP, INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check the console and audit.",
+  "fix": "Insert script elements or update the vendor snippet.",
+  "verify": "No document.write calls remain.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript",
+  "audits": [
+   "no-document-write"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-11",
+  "title": "Reduce critical request chains",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Avoid resources that are only found after other resources.",
+  "why": "Deep chains multiply latency.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Read the network dependency tree.",
+  "fix": "Flatten, inline or preload the key items.",
+  "verify": "Chain depth and duration fall.",
+  "code": "",
+  "reference": "https://web.dev/articles/preload-critical-assets",
+  "audits": [
+   "network-dependency-tree-insight",
+   "critical-request-chains"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-12",
+  "title": "Limit preloads to what is critical",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Too many preloads compete with each other.",
+  "why": "Bandwidth is taken from the LCP resource.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Count preload links and check console warnings.",
+  "fix": "Keep only the few late-found critical files.",
+  "verify": "No unused preload warnings.",
+  "code": "",
+  "reference": "https://web.dev/articles/preload-critical-assets",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CODE-13",
+  "title": "Set performance budgets in the build",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Fail or warn when bundles grow past a limit.",
+  "why": "Regressions are caught before release.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Check whether any size limit exists.",
+  "fix": "Add bundler limits or Lighthouse CI assertions.",
+  "verify": "An oversized build fails the check.",
+  "code": "",
+  "reference": "https://github.com/GoogleChrome/lighthouse-ci",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CODE-14",
+  "title": "Remove source maps and debug code from delivery paths",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Ship production builds without development helpers.",
+  "why": "Development builds are much larger and slower.",
+  "metric": "LCP, INP",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Search bundles for development warnings or inline maps.",
+  "fix": "Build in production mode with external maps.",
+  "verify": "Production mode is confirmed.",
+  "code": "",
+  "reference": "https://web.dev/articles/reduce-javascript-payloads-with-code-splitting",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CODE-15",
+  "title": "Review consent and personalisation scripts",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Keep scripts that must run early as small as possible.",
+  "why": "Early blocking code delays the whole page.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for synchronous consent or testing tags.",
+  "fix": "Use the vendor async option or a lighter approach that stays compliant.",
+  "verify": "Blocking time drops and consent still works.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript",
+  "audits": [
+   "render-blocking-insight",
+   "third-parties-insight"
+  ],
+  "verification": "Automated hint available"
+ }
+]

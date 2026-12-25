@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://www.googleapis.com; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Core Web Vitals Toolkit: free checklist and performance tools</title>
+<meta name="description" content="Free, open-source Core Web Vitals checklist and website performance optimization toolkit for SEO professionals and web developers.">
+<link rel="canonical" href="https://dilipkumar06.github.io/core-web-vitals-checklist/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Core Web Vitals Toolkit: free checklist and performance tools">
+<meta property="og:description" content="Free, open-source Core Web Vitals checklist and website performance optimization toolkit for SEO professionals and web developers.">
+<meta property="og:url" content="https://dilipkumar06.github.io/core-web-vitals-checklist/">
+<meta property="og:image" content="https://dilipkumar06.github.io/core-web-vitals-checklist/assets/images/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+<script src="assets/js/theme.js"></script>
+<script type="module" src="assets/js/common.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Core Web Vitals Toolkit","url":"https://dilipkumar06.github.io/core-web-vitals-checklist/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="logo" href="./"><img src="assets/icons/favicon.svg" alt="" width="20" height="20"> Core Web Vitals Toolkit</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="pages/analyzer.html">Analyzer</a></li><li><a href="pages/checklist.html">Checklist</a></li><li><a href="pages/platforms.html">Platforms</a></li><li><a href="pages/compare.html">Compare</a></li><li><a href="pages/budget.html">Budget</a></li><li><a href="pages/reports.html">Reports</a></li><li><a href="pages/docs.html">Docs</a></li></ul></nav>
+<button id="theme" type="button">Theme</button>
+</header>
+<main id="main">
+<div id="status" role="status" aria-live="polite"></div>
+<noscript><p class="notice">The interactive tools need JavaScript. The reference content is readable without it.</p></noscript>
+<h1>Find and fix Core Web Vitals problems</h1>
+<p class="lead">Test a page with PageSpeed Insights, work through 145 checks and keep a record of what changed. No account, no tracking; your data stays in this browser.</p>
+<form class="row" action="pages/analyzer.html" method="get">
+<label>Page address<input name="url" type="text" inputmode="url" placeholder="https://example.com" required></label>
+<button type="submit">Open in analyzer</button>
+</form>
+<div class="scroll" tabindex="0"><table><caption>Core Web Vitals thresholds, judged at the 75th percentile of page visits</caption><thead><tr><th scope="col">Metric</th><th scope="col">Measures</th><th scope="col">Good</th><th scope="col">Needs improvement</th><th scope="col">Poor</th></tr></thead><tbody><tr><td><abbr title="Largest Contentful Paint">LCP</abbr></td><td>Loading</td><td>2.5 s or less</td><td>over 2.5 s up to 4 s</td><td>over 4 s</td></tr><tr><td><abbr title="Interaction to Next Paint">INP</abbr></td><td>Responsiveness</td><td>200 ms or less</td><td>over 200 ms up to 500 ms</td><td>over 500 ms</td></tr><tr><td><abbr title="Cumulative Layout Shift">CLS</abbr></td><td>Visual stability</td><td>0.1 or less</td><td>over 0.1 up to 0.25</td><td>over 0.25</td></tr></tbody></table></div>
+<p>Google assesses these from real visits, collected over 28 days. A lab test helps you debug but is not the assessment. <a href="pages/docs.html#data">How field and lab data differ</a>.</p>
+<h2>Tools</h2>
+<dl class="tools">
+<dt><a href="pages/analyzer.html">Analyzer and bulk testing</a></dt><dd>Field data, lab data and findings for one URL or a list of up to 25.</dd>
+<dt><a href="pages/checklist.html">Interactive checklist</a></dt><dd>Separate mobile and desktop progress for each website, with notes and export.</dd>
+<dt><a href="pages/platforms.html">Platform guides</a></dt><dd>13 platforms, including WordPress, WooCommerce, Shopify and Next.js.</dd>
+<dt><a href="pages/compare.html">Compare results</a></dt><dd>Before and after values and trends for results you saved.</dd>
+<dt><a href="pages/budget.html">Performance budget</a></dt><dd>Set limits for weight and requests and compare them with measurements.</dd>
+<dt><a href="pages/reports.html">Reports</a></dt><dd>PDF, CSV, JSON, Markdown, HTML or print.</dd>
+</dl>
+</main>
+<footer>
+<nav aria-label="Footer"><ul><li><a href="pages/faq.html">FAQ</a></li><li><a href="pages/changelog.html">Changelog</a></li><li><a href="pages/about.html">About</a></li><li><a href="pages/contribute.html">Contribute</a></li><li><a href="pages/privacy.html">Privacy</a></li><li><a href="https://github.com/dilipkumar06/core-web-vitals-checklist">Source on GitHub</a></li></ul></nav>
+<p>Free and open source under the MIT licence. Not affiliated with Google.</p>
+</footer>
+</body>
+</html>

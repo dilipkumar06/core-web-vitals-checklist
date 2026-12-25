@@ -1,0 +1,229 @@
+[
+ {
+  "id": "IMG-01",
+  "title": "Resize images to their display size",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Do not send a 3000 px file for a 600 px slot.",
+  "why": "Excess pixels waste bytes and decode time.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Run the image delivery audit.",
+  "fix": "Export sizes that match layouts, allowing for high-density screens.",
+  "verify": "Image transfer size falls.",
+  "code": "",
+  "reference": "https://web.dev/articles/serve-responsive-images",
+  "audits": [
+   "image-delivery-insight",
+   "uses-responsive-images"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "IMG-02",
+  "title": "Serve responsive images with srcset",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Offer several widths and describe the slot with sizes.",
+  "why": "Small screens then download smaller files.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check which file a phone viewport requests.",
+  "fix": "Add srcset and an accurate sizes value.",
+  "verify": "Narrow screens request the small file.",
+  "code": "<img src=\"a-800.webp\" srcset=\"a-400.webp 400w, a-800.webp 800w\" sizes=\"(max-width:600px) 100vw, 800px\" width=\"800\" height=\"450\" alt=\"...\">",
+  "reference": "https://web.dev/articles/serve-responsive-images",
+  "audits": [
+   "image-delivery-insight",
+   "uses-responsive-images"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "IMG-03",
+  "title": "Use WebP or AVIF",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Serve modern formats for photos and graphics.",
+  "why": "They are usually much smaller than JPEG or PNG at similar quality.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check image types in the network list.",
+  "fix": "Convert files or let the CDN negotiate format.",
+  "verify": "Responses use image/webp or image/avif and look correct.",
+  "code": "<picture><source srcset=\"a.avif\" type=\"image/avif\"><img src=\"a.jpg\" alt=\"...\" width=\"800\" height=\"450\"></picture>",
+  "reference": "https://web.dev/articles/choose-the-right-image-format",
+  "audits": [
+   "image-delivery-insight",
+   "modern-image-formats"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "IMG-04",
+  "title": "Compress images to a sensible quality",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Lower quality until just before visible loss.",
+  "why": "Default exports are often far larger than needed.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Compare file size with dimensions.",
+  "fix": "Compress in the build or on upload.",
+  "verify": "Files shrink with no visible damage.",
+  "code": "",
+  "reference": "https://web.dev/articles/choose-the-right-image-format",
+  "audits": [
+   "image-delivery-insight",
+   "uses-optimized-images"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "IMG-05",
+  "title": "Lazy load below-the-fold images",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Delay off-screen images with native lazy loading.",
+  "why": "Early bandwidth goes to visible content.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "List images requested before scrolling.",
+  "fix": "Add loading=\"lazy\" below the fold only.",
+  "verify": "Off-screen images load on scroll.",
+  "code": "<img src=\"b.webp\" loading=\"lazy\" width=\"400\" height=\"300\" alt=\"...\">",
+  "reference": "https://web.dev/articles/browser-level-image-lazy-loading",
+  "audits": [
+   "offscreen-images"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "IMG-06",
+  "title": "Replace animated GIFs with video",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Use muted looping video for animation.",
+  "why": "GIF files are very large.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Search for .gif requests.",
+  "fix": "Convert to MP4 or WebM.",
+  "verify": "Animation transfer size falls sharply.",
+  "code": "<video autoplay muted loop playsinline width=\"480\" height=\"270\" src=\"demo.webm\"></video>",
+  "reference": "https://web.dev/articles/choose-the-right-image-format",
+  "audits": [
+   "image-delivery-insight",
+   "efficient-animated-content"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "IMG-07",
+  "title": "Use SVG or CSS for simple graphics",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Draw logos and shapes with vectors.",
+  "why": "Vectors stay sharp at small sizes.",
+  "metric": "LCP",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Find raster logos and icons.",
+  "fix": "Replace with optimised SVG.",
+  "verify": "Requests are smaller and crisp.",
+  "code": "",
+  "reference": "https://web.dev/articles/choose-the-right-image-format",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "IMG-08",
+  "title": "Strip unneeded image metadata",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Remove camera data and embedded previews.",
+  "why": "Metadata adds bytes and may expose location.",
+  "metric": "LCP",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Inspect file properties.",
+  "fix": "Strip metadata during export or upload.",
+  "verify": "Files contain only required data.",
+  "code": "",
+  "reference": "https://web.dev/articles/choose-the-right-image-format",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "IMG-09",
+  "title": "Use an image CDN or build pipeline",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Automate resizing and format choice.",
+  "why": "Manual processing is easily skipped.",
+  "metric": "LCP",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check whether new uploads are optimised.",
+  "fix": "Add build-time processing or an image service.",
+  "verify": "New images pass the delivery audit.",
+  "code": "",
+  "reference": "https://web.dev/articles/content-delivery-networks",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "IMG-10",
+  "title": "Add decoding and dimension hints to galleries",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Keep large off-screen galleries from blocking rendering.",
+  "why": "Decoding many images at once costs main-thread time.",
+  "metric": "LCP",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Profile gallery pages.",
+  "fix": "Lazy load, paginate and use decoding=\"async\".",
+  "verify": "Fewer long tasks on gallery pages.",
+  "code": "<img src=\"g.webp\" loading=\"lazy\" decoding=\"async\" width=\"300\" height=\"200\" alt=\"...\">",
+  "reference": "https://web.dev/articles/serve-responsive-images",
+  "audits": [],
+  "verification": "Manual"
+ }
+]

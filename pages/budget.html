@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://www.googleapis.com; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Performance budget calculator</title>
+<meta name="description" content="Set page weight, JavaScript, CSS, image, font and request budgets and compare them with measured values.">
+<link rel="canonical" href="https://dilipkumar06.github.io/core-web-vitals-checklist/pages/budget.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Performance budget calculator">
+<meta property="og:description" content="Set page weight, JavaScript, CSS, image, font and request budgets and compare them with measured values.">
+<meta property="og:url" content="https://dilipkumar06.github.io/core-web-vitals-checklist/pages/budget.html">
+<meta property="og:image" content="https://dilipkumar06.github.io/core-web-vitals-checklist/assets/images/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="../assets/js/theme.js"></script>
+<script type="module" src="../assets/js/pages/budget.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="logo" href="../"><img src="../assets/icons/favicon.svg" alt="" width="20" height="20"> Core Web Vitals Toolkit</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="../pages/analyzer.html">Analyzer</a></li><li><a href="../pages/checklist.html">Checklist</a></li><li><a href="../pages/platforms.html">Platforms</a></li><li><a href="../pages/compare.html">Compare</a></li><li><a href="../pages/budget.html" aria-current="page">Budget</a></li><li><a href="../pages/reports.html">Reports</a></li><li><a href="../pages/docs.html">Docs</a></li></ul></nav>
+<button id="theme" type="button">Theme</button>
+</header>
+<main id="main">
+<div id="status" role="status" aria-live="polite"></div>
+<noscript><p class="notice">The interactive tools need JavaScript. The reference content is readable without it.</p></noscript>
+<h1>Performance budget</h1>
+<p>Budgets are your own targets; the starting values are examples, not a Google rule.</p>
+<form id="budget-form">
+<div class="scroll" tabindex="0"><table><caption>Budgets and measured values</caption><thead><tr><th scope="col">Resource</th><th scope="col">Budget</th><th scope="col">Measured</th></tr></thead><tbody>
+<tr><th scope="row">Total page weight (KB)</th><td><input type="number" min="0" name="budget-total" value="1600" aria-label="Total page weight budget"></td><td><input type="number" min="0" name="actual-total" aria-label="Total page weight measured"></td></tr>
+<tr><th scope="row">JavaScript (KB)</th><td><input type="number" min="0" name="budget-script" value="300" aria-label="JavaScript budget"></td><td><input type="number" min="0" name="actual-script" aria-label="JavaScript measured"></td></tr>
+<tr><th scope="row">CSS (KB)</th><td><input type="number" min="0" name="budget-stylesheet" value="100" aria-label="CSS budget"></td><td><input type="number" min="0" name="actual-stylesheet" aria-label="CSS measured"></td></tr>
+<tr><th scope="row">Images (KB)</th><td><input type="number" min="0" name="budget-image" value="900" aria-label="Images budget"></td><td><input type="number" min="0" name="actual-image" aria-label="Images measured"></td></tr>
+<tr><th scope="row">Fonts (KB)</th><td><input type="number" min="0" name="budget-font" value="150" aria-label="Fonts budget"></td><td><input type="number" min="0" name="actual-font" aria-label="Fonts measured"></td></tr>
+<tr><th scope="row">Third-party resources (KB)</th><td><input type="number" min="0" name="budget-third-party" value="300" aria-label="Third-party resources budget"></td><td><input type="number" min="0" name="actual-third-party" aria-label="Third-party resources measured"></td></tr>
+<tr><th scope="row">Requests</th><td><input type="number" min="0" name="budget-requests" value="60" aria-label="Requests budget"></td><td><input type="number" min="0" name="actual-requests" aria-label="Requests measured"></td></tr>
+</tbody></table></div>
+<div class="row"><label>Connection<select name="connection"><option value="0">Slow 4G (1.6 Mbps, 150 ms)</option><option value="1">Fast 4G (9 Mbps, 85 ms)</option><option value="2">Cable (20 Mbps, 30 ms)</option><option value="3">Fibre (100 Mbps, 10 ms)</option></select></label><button type="button" id="prefill">Fill from latest result</button></div>
+</form>
+<div id="budget-result" aria-live="polite"></div>
+</main>
+<footer>
+<nav aria-label="Footer"><ul><li><a href="../pages/faq.html">FAQ</a></li><li><a href="../pages/changelog.html">Changelog</a></li><li><a href="../pages/about.html">About</a></li><li><a href="../pages/contribute.html">Contribute</a></li><li><a href="../pages/privacy.html">Privacy</a></li><li><a href="https://github.com/dilipkumar06/core-web-vitals-checklist">Source on GitHub</a></li></ul></nav>
+<p>Free and open source under the MIT licence. Not affiliated with Google.</p>
+</footer>
+</body>
+</html>

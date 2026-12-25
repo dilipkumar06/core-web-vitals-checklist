@@ -1,0 +1,3439 @@
+[
+ {
+  "id": "LCP-01",
+  "title": "Identify the LCP element on each key template",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Find which element is measured as LCP on home, listing, product and article pages.",
+  "why": "Every LCP fix depends on knowing which element is slow.",
+  "metric": "LCP",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Run PageSpeed Insights or record a load in the DevTools Performance panel and read the LCP marker.",
+  "fix": "Note the element per template and aim later fixes at it.",
+  "verify": "Each template has a recorded LCP element and value.",
+  "code": "new PerformanceObserver(list => {\n  for (const e of list.getEntries()) console.log(e.startTime, e.element);\n}).observe({ type: 'largest-contentful-paint', buffered: true });",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [
+   "lcp-breakdown-insight",
+   "largest-contentful-paint-element"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-02",
+  "title": "Break LCP into its four subparts",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Split LCP into TTFB, resource load delay, resource load duration and element render delay.",
+  "why": "The largest subpart shows where time is really lost.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Use the LCP breakdown in PageSpeed Insights or DevTools.",
+  "fix": "Work on the largest delay first; the two delay subparts should be near zero.",
+  "verify": "The targeted subpart drops in a repeat test.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [
+   "lcp-breakdown-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-03",
+  "title": "Make the LCP resource discoverable in the HTML",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "The LCP image URL should appear in the initial HTML as src or srcset.",
+  "why": "Images added by scripts or CSS are found late.",
+  "metric": "LCP",
+  "priority": "Critical",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "View page source and search for the LCP image URL.",
+  "fix": "Use an img element in server HTML, or preload the image if it must stay in CSS.",
+  "verify": "The request starts early in the network waterfall.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [
+   "lcp-discovery-insight",
+   "prioritize-lcp-image"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-04",
+  "title": "Do not lazy load the LCP image",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Remove loading=\"lazy\" and script-based lazy loading from the LCP image.",
+  "why": "Lazy loading delays the request until layout.",
+  "metric": "LCP",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Inspect the LCP element for loading=\"lazy\" or data-src.",
+  "fix": "Remove the attribute and exclude the image from lazy-load plugins.",
+  "verify": "The image is requested with the first batch of resources.",
+  "code": "<img src=\"hero.webp\" width=\"1200\" height=\"600\" alt=\"...\" fetchpriority=\"high\">",
+  "reference": "https://web.dev/articles/browser-level-image-lazy-loading",
+  "audits": [
+   "lcp-lazy-loaded",
+   "lcp-discovery-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-05",
+  "title": "Set high fetch priority on the LCP image",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Add fetchpriority=\"high\" to the single most important image.",
+  "why": "Browsers start images at low priority by default.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check the Priority column for the image request in DevTools.",
+  "fix": "Add fetchpriority=\"high\" to that image only.",
+  "verify": "The request shows High priority and starts sooner.",
+  "code": "<img src=\"hero.webp\" alt=\"...\" fetchpriority=\"high\">",
+  "reference": "https://web.dev/articles/fetch-priority",
+  "audits": [
+   "lcp-discovery-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-06",
+  "title": "Preload late-discovered LCP images",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Preload an LCP image that is referenced from CSS or injected by script.",
+  "why": "A preload moves discovery to the start of the load.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for a long resource load delay with the image referenced outside HTML.",
+  "fix": "Add a preload with matching imagesrcset and imagesizes.",
+  "verify": "Load delay falls and the image downloads once only.",
+  "code": "<link rel=\"preload\" as=\"image\" href=\"hero.webp\" fetchpriority=\"high\">",
+  "reference": "https://web.dev/articles/preload-critical-assets",
+  "audits": [
+   "lcp-discovery-insight",
+   "prioritize-lcp-image"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-07",
+  "title": "Avoid CSS background images for the hero",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Use an img or picture element rather than background-image for meaningful hero art.",
+  "why": "CSS images wait for the stylesheet before they can be requested.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check computed styles of the LCP element for background-image.",
+  "fix": "Replace with a positioned img using object-fit: cover.",
+  "verify": "The LCP element is an img found by the preload scanner.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [
+   "lcp-discovery-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-08",
+  "title": "Keep the hero out of carousels and sliders",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Sliders often render the first slide with script and load hidden slides too.",
+  "why": "Script-built heroes delay rendering.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Watch for the LCP element appearing only after the slider script runs.",
+  "fix": "Use a static hero, or render the first slide in HTML and lazy load the rest.",
+  "verify": "LCP render delay drops.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "LCP-09",
+  "title": "Do not hide the LCP element with entrance animations",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Elements that start at opacity 0 count only once they become visible.",
+  "why": "Fade-in effects add their delay straight to LCP.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for animation classes on headings and hero images.",
+  "fix": "Remove entrance animations above the fold.",
+  "verify": "LCP time moves close to First Contentful Paint.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "LCP-10",
+  "title": "Avoid client-side rendering for main content",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Server render or statically generate the content that becomes LCP.",
+  "why": "Waiting for JavaScript to build the page adds download and execution time.",
+  "metric": "LCP",
+  "priority": "Critical",
+  "difficulty": "Hard",
+  "platforms": [
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html"
+  ],
+  "identify": "Disable JavaScript and check whether the main content still appears.",
+  "fix": "Use server rendering or static generation for landing and content pages.",
+  "verify": "Main content is present in the HTML response.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "LCP-11",
+  "title": "Remove render-blocking stylesheets above the fold needs",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Trim the CSS that must download before anything can paint.",
+  "why": "Blocking CSS delays every paint including LCP.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Review the render-blocking audit.",
+  "fix": "Inline small critical CSS and load non-critical files without blocking.",
+  "verify": "Render-blocking time falls with no flash of unstyled content.",
+  "code": "",
+  "reference": "https://web.dev/articles/extract-critical-css",
+  "audits": [
+   "render-blocking-insight",
+   "render-blocking-resources"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-12",
+  "title": "Defer parser-blocking scripts in the head",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Scripts without defer or async stop HTML parsing.",
+  "why": "Parsing pauses delay discovery and rendering.",
+  "metric": "LCP",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Search the head for script tags lacking defer, async or type=\"module\".",
+  "fix": "Add defer to scripts that are not needed for first paint.",
+  "verify": "The scripts no longer appear as render blocking.",
+  "code": "<script src=\"app.js\" defer></script>",
+  "reference": "https://web.dev/articles/critical-rendering-path",
+  "audits": [
+   "render-blocking-insight",
+   "render-blocking-resources"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-13",
+  "title": "Avoid CSS @import chains",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "@import makes the browser discover stylesheets one after another.",
+  "why": "Sequential requests lengthen the critical path.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Search CSS files for @import.",
+  "fix": "Use link elements or bundle the files.",
+  "verify": "Stylesheets download in parallel.",
+  "code": "",
+  "reference": "https://web.dev/articles/critical-rendering-path",
+  "audits": [
+   "network-dependency-tree-insight",
+   "critical-request-chains"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-14",
+  "title": "Preconnect to the origin serving the LCP resource",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Warm up the connection when the LCP asset comes from another host.",
+  "why": "DNS, TCP and TLS setup can cost hundreds of milliseconds.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check the LCP request for a long initial connection.",
+  "fix": "Add rel=\"preconnect\", or serve the asset from the page origin.",
+  "verify": "Connection time on the request disappears.",
+  "code": "<link rel=\"preconnect\" href=\"https://cdn.example.com\">",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [
+   "uses-rel-preconnect",
+   "network-dependency-tree-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-15",
+  "title": "Self-host critical assets where practical",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Serve the hero image and critical CSS from your own origin or CDN.",
+  "why": "Each extra origin adds connection cost.",
+  "metric": "LCP",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "List origins used before LCP.",
+  "fix": "Move critical files to the main origin.",
+  "verify": "Fewer origins appear before the LCP marker.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "LCP-16",
+  "title": "Make sure text LCP is not blocked by web fonts",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "A text LCP element stays invisible while a blocking font loads.",
+  "why": "Invisible text delays the measured paint.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check whether the LCP element is text using a web font.",
+  "fix": "Set font-display: swap or optional and preload the key font.",
+  "verify": "Text paints with the fallback or preloaded font immediately.",
+  "code": "",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [
+   "font-display-insight",
+   "font-display"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "LCP-17",
+  "title": "Remove client-side A/B test hiding",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Anti-flicker snippets hide the page until a test script loads.",
+  "why": "The hidden time is added to LCP.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for snippets that set body opacity to 0.",
+  "fix": "Run experiments server side or remove the hiding snippet.",
+  "verify": "First paint and LCP happen without the artificial wait.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "LCP-18",
+  "title": "Keep the LCP image out of consent and popup walls",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Large overlays can become the LCP element or block the real one.",
+  "why": "A late popup can push LCP much later.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check whether the LCP element is a banner or modal.",
+  "fix": "Keep banners compact and load them without covering main content.",
+  "verify": "The LCP element is page content.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "LCP-19",
+  "title": "Use a poster image for hero video",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Give above-the-fold videos an optimised poster.",
+  "why": "Without a poster the first frame must download before painting.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Inspect hero video elements for a poster attribute.",
+  "fix": "Add a compressed poster and consider preload=\"none\" for non-autoplay video.",
+  "verify": "The poster paints early and LCP improves.",
+  "code": "<video poster=\"poster.webp\" width=\"1200\" height=\"600\" preload=\"none\" controls></video>",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "LCP-20",
+  "title": "Prerender likely next pages with care",
+  "category": "lcp",
+  "categoryName": "Largest Contentful Paint",
+  "description": "Speculation rules can prepare a likely next navigation.",
+  "why": "A prerendered page can show its LCP almost instantly.",
+  "metric": "LCP",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Find high-probability journeys in analytics.",
+  "fix": "Add conservative speculation rules and exclude actions such as logout or add to cart.",
+  "verify": "Navigations show activation in DevTools and no side effects.",
+  "code": "<script type=\"speculationrules\">\n{\"prerender\":[{\"where\":{\"href_matches\":\"/guides/*\"},\"eagerness\":\"moderate\"}]}\n</script>",
+  "reference": "https://developer.chrome.com/docs/web-platform/prerender-pages",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-01",
+  "title": "Find slow interactions in field data",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Collect which elements and interaction types produce high INP.",
+  "why": "Lab tools cannot guess what real visitors click.",
+  "metric": "INP",
+  "priority": "Critical",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Use the web-vitals attribution build or CrUX for the overall value.",
+  "fix": "Record the slowest targets and fix those first.",
+  "verify": "INP falls for the recorded targets.",
+  "code": "import { onINP } from 'web-vitals/attribution';\nonINP(({ value, attribution }) => console.log(value, attribution.interactionTarget));",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-02",
+  "title": "Break up long tasks",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Split JavaScript tasks longer than 50 ms.",
+  "why": "A busy main thread cannot respond to input.",
+  "metric": "INP",
+  "priority": "Critical",
+  "difficulty": "Hard",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for long tasks in the Performance panel.",
+  "fix": "Yield between chunks of work.",
+  "verify": "Long task count and duration fall.",
+  "code": "async function process(items) {\n  for (const item of items) {\n    handle(item);\n    await (globalThis.scheduler?.yield?.() ?? new Promise(r => setTimeout(r)));\n  }\n}",
+  "reference": "https://web.dev/articles/optimize-long-tasks",
+  "audits": [
+   "long-tasks",
+   "forced-reflow-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-03",
+  "title": "Yield before non-visual work in handlers",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Update the interface first, then run logging or saving.",
+  "why": "Visitors feel the time until the next paint.",
+  "metric": "INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Profile the handler and see what runs before paint.",
+  "fix": "Do visual updates, then schedule the rest.",
+  "verify": "Processing duration of the interaction drops.",
+  "code": "button.addEventListener(\"click\", () => {\n  showSpinner();\n  requestAnimationFrame(() => setTimeout(saveAnalytics));\n});",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-04",
+  "title": "Reduce input delay during page load",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Cut script work competing with early interactions.",
+  "why": "Taps during loading wait for tasks to finish.",
+  "metric": "INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Record a load and interact early.",
+  "fix": "Defer non-essential script and split startup work.",
+  "verify": "Input delay in the interaction breakdown falls.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-input-delay",
+  "audits": [
+   "bootup-time",
+   "mainthread-work-breakdown"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-05",
+  "title": "Remove unused JavaScript",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Stop shipping code the page does not run.",
+  "why": "Parsing and compiling unused code blocks the main thread.",
+  "metric": "INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Use the Coverage tool or the unused JavaScript audit.",
+  "fix": "Tree shake, split by route and remove dead libraries.",
+  "verify": "Transferred and executed script both fall.",
+  "code": "",
+  "reference": "https://web.dev/articles/reduce-javascript-payloads-with-code-splitting",
+  "audits": [
+   "unused-javascript"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-06",
+  "title": "Limit third-party scripts",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Audit tags, widgets and pixels and remove those without a clear owner.",
+  "why": "Third parties often cause the longest tasks.",
+  "metric": "INP",
+  "priority": "Critical",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check the third parties audit and block them one at a time in DevTools.",
+  "fix": "Remove, delay or replace heavy vendors.",
+  "verify": "Main-thread time from other origins falls.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript",
+  "audits": [
+   "third-parties-insight",
+   "third-party-summary"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-07",
+  "title": "Audit tag manager containers",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Review every tag, trigger and custom HTML in the container.",
+  "why": "Containers accumulate scripts that run on each click.",
+  "metric": "INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Preview the container and list tags firing on interactions.",
+  "fix": "Delete old tags and limit triggers to needed pages.",
+  "verify": "Fewer tags fire per interaction.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript",
+  "audits": [
+   "third-parties-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-08",
+  "title": "Load chat and support widgets on demand",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Show a light button and load the widget when clicked.",
+  "why": "Widgets run large bundles for visitors who never use them.",
+  "metric": "INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Find chat scripts in the network list.",
+  "fix": "Use a facade that loads the vendor script on click.",
+  "verify": "No vendor script loads before interaction.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript",
+  "audits": [
+   "third-parties-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-09",
+  "title": "Keep the DOM small",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Reduce deeply nested and repeated markup.",
+  "why": "Style and layout work grows with DOM size.",
+  "metric": "INP",
+  "priority": "High",
+  "difficulty": "Hard",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check the DOM size audit.",
+  "fix": "Simplify templates and paginate long lists.",
+  "verify": "Node count and rendering time fall.",
+  "code": "",
+  "reference": "https://web.dev/articles/dom-size-and-interactivity",
+  "audits": [
+   "dom-size-insight",
+   "dom-size"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-10",
+  "title": "Use content-visibility for long off-screen sections",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Let the browser skip rendering work for off-screen blocks.",
+  "why": "Less rendering work leaves more time for input.",
+  "metric": "INP",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Find long pages with expensive rendering.",
+  "fix": "Apply content-visibility: auto with contain-intrinsic-size.",
+  "verify": "Rendering time drops without scroll jumps.",
+  "code": ".section { content-visibility: auto; contain-intrinsic-size: auto 600px; }",
+  "reference": "https://web.dev/articles/dom-size-and-interactivity",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-11",
+  "title": "Avoid forced synchronous layout",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Do not read layout values after writing styles in the same task.",
+  "why": "It forces the browser to recalculate layout repeatedly.",
+  "metric": "INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for forced reflow warnings in a performance recording.",
+  "fix": "Batch reads before writes.",
+  "verify": "Warnings disappear and handler time falls.",
+  "code": "const widths = items.map(el => el.offsetWidth); // read\nitems.forEach((el, i) => el.style.height = widths[i] + \"px\"); // write",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [
+   "forced-reflow-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-12",
+  "title": "Debounce work triggered by typing",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Delay search and validation until typing pauses.",
+  "why": "Running expensive work on every key makes input lag.",
+  "metric": "INP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Type quickly in search boxes while profiling.",
+  "fix": "Debounce requests and keep the field update immediate.",
+  "verify": "Keystrokes paint promptly.",
+  "code": "let t;\ninput.addEventListener(\"input\", () => { clearTimeout(t); t = setTimeout(search, 200); });",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-13",
+  "title": "Mark scroll and touch listeners passive",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Tell the browser a listener will not cancel scrolling.",
+  "why": "Scrolling does not have to wait for the handler.",
+  "metric": "INP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Run the passive listener audit.",
+  "fix": "Add { passive: true } where preventDefault is not used.",
+  "verify": "The audit passes and scrolling is smooth.",
+  "code": "el.addEventListener(\"touchstart\", onTouch, { passive: true });",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [
+   "uses-passive-event-listeners"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-14",
+  "title": "Move heavy computation to a web worker",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Run parsing, filtering or calculation off the main thread.",
+  "why": "The main thread stays free for input.",
+  "metric": "INP",
+  "priority": "Medium",
+  "difficulty": "Hard",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Profile for long pure-computation tasks.",
+  "fix": "Post data to a worker and render the result.",
+  "verify": "Long tasks on the main thread disappear.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-long-tasks",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-15",
+  "title": "Reduce hydration cost",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Hydrate less of the page and later where possible.",
+  "why": "Hydration creates long tasks that delay early input.",
+  "metric": "INP",
+  "priority": "High",
+  "difficulty": "Hard",
+  "platforms": [
+   "nextjs",
+   "react",
+   "vue",
+   "angular"
+  ],
+  "identify": "Profile the load for framework startup tasks.",
+  "fix": "Use server components, islands or lazy hydration supported by your framework version.",
+  "verify": "Startup task length and input delay fall.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-input-delay",
+  "audits": [
+   "bootup-time",
+   "mainthread-work-breakdown"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-16",
+  "title": "Prevent unnecessary component re-renders",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Stop one state change from re-rendering large trees.",
+  "why": "Extra rendering lengthens every interaction.",
+  "metric": "INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "nextjs",
+   "react",
+   "vue",
+   "angular"
+  ],
+  "identify": "Use the framework profiler during an interaction.",
+  "fix": "Keep state local, memoise where measured, and virtualise lists.",
+  "verify": "Render duration in the profiler falls.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-17",
+  "title": "Give instant feedback for slow actions",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Show a pressed or loading state before waiting for the network.",
+  "why": "A visible response confirms the action.",
+  "metric": "INP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Click actions on a throttled connection.",
+  "fix": "Update the control immediately and then await the request.",
+  "verify": "The next paint follows the click quickly.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-18",
+  "title": "Avoid blocking browser dialogs in interaction paths",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Replace alert and confirm in frequent flows.",
+  "why": "Synchronous dialogs freeze the page.",
+  "metric": "INP",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Search the code for alert( and confirm(.",
+  "fix": "Use the dialog element or inline confirmation.",
+  "verify": "No synchronous dialog appears in common flows.",
+  "code": "<dialog id=\"confirm\"><form method=\"dialog\"><button>OK</button></form></dialog>",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-19",
+  "title": "Animate with transform and opacity",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Avoid animating properties that trigger layout.",
+  "why": "Layout animation competes with input handling.",
+  "metric": "INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Run the non-composited animations audit.",
+  "fix": "Animate transform and opacity instead of top, left, width or height.",
+  "verify": "The audit passes.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [
+   "non-composited-animations"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-20",
+  "title": "Do not ship duplicate or unnecessary legacy code",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Remove duplicated libraries and transforms for browsers you do not support.",
+  "why": "Extra code adds main-thread time.",
+  "metric": "INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check duplicated and legacy JavaScript audits.",
+  "fix": "Update the build targets and dedupe dependencies.",
+  "verify": "Bundle size and execution time fall.",
+  "code": "",
+  "reference": "https://web.dev/articles/reduce-javascript-payloads-with-code-splitting",
+  "audits": [
+   "duplicated-javascript-insight",
+   "legacy-javascript-insight",
+   "duplicated-javascript",
+   "legacy-javascript"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CLS-01",
+  "title": "Find which elements shift",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Record the elements that move and when.",
+  "why": "Fixes differ for load-time and later shifts.",
+  "metric": "CLS",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Use the Layout Shift track in DevTools or the culprits audit.",
+  "fix": "List each shifting element and its cause.",
+  "verify": "Every large shift has a recorded cause.",
+  "code": "new PerformanceObserver(l => l.getEntries().filter(e => !e.hadRecentInput)\n  .forEach(e => console.log(e.value, e.sources))).observe({ type: 'layout-shift', buffered: true });",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [
+   "cls-culprits-insight",
+   "layout-shifts"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CLS-02",
+  "title": "Set width and height on images",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Give every image intrinsic dimensions.",
+  "why": "The browser can reserve space before the file arrives.",
+  "metric": "CLS",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Run the unsized images audit.",
+  "fix": "Add width and height and keep CSS height: auto.",
+  "verify": "No shift when images load.",
+  "code": "<img src=\"a.webp\" width=\"800\" height=\"450\" alt=\"...\">",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [
+   "unsized-images",
+   "cls-culprits-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CLS-03",
+  "title": "Reserve space for video and iframes",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Set dimensions or an aspect ratio for embeds.",
+  "why": "Late sizing pushes content down.",
+  "metric": "CLS",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Watch embeds load on a throttled connection.",
+  "fix": "Use aspect-ratio on a wrapper.",
+  "verify": "Embeds appear without moving text.",
+  "code": "iframe { width: 100%; aspect-ratio: 16 / 9; }",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [
+   "cls-culprits-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CLS-04",
+  "title": "Reserve space for advertising slots",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Give ad containers a minimum height.",
+  "why": "Ads that resize are a common cause of large shifts.",
+  "metric": "CLS",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Record loads with ads enabled.",
+  "fix": "Set min-height for the most common size and avoid collapsing empty slots.",
+  "verify": "Shifts around ad slots stop.",
+  "code": ".ad-slot { min-height: 250px; }",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CLS-05",
+  "title": "Show cookie banners without pushing content",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Overlay consent banners instead of inserting them at the top.",
+  "why": "Inserted banners move the whole page.",
+  "metric": "CLS",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Load in a private window.",
+  "fix": "Use a fixed position at the bottom.",
+  "verify": "No shift when the banner appears.",
+  "code": ".consent { position: fixed; inset: auto 0 0 0; }",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CLS-06",
+  "title": "Do not insert content above existing content",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Avoid late notices, promos and related blocks above what is being read.",
+  "why": "Content moving without input counts against CLS.",
+  "metric": "CLS",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for elements injected after load.",
+  "fix": "Reserve their space or place them below, or insert only after a user action.",
+  "verify": "No unexpected movement.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [
+   "cls-culprits-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CLS-07",
+  "title": "Match fallback font metrics",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Adjust the fallback font so the swap barely changes layout.",
+  "why": "A font swap can reflow whole paragraphs.",
+  "metric": "CLS",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Compare text before and after the web font loads.",
+  "fix": "Use size-adjust and ascent-override on a fallback face.",
+  "verify": "Lines do not rewrap on swap.",
+  "code": "@font-face { font-family: \"Fallback\"; src: local(\"Arial\"); size-adjust: 104%; ascent-override: 92%; }",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [
+   "cls-culprits-insight",
+   "font-display-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CLS-08",
+  "title": "Animate movement with transform",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Do not animate top, left, margin or height for visual movement.",
+  "why": "Layout animations register as shifts.",
+  "metric": "CLS",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Run the non-composited animations audit.",
+  "fix": "Use transform: translate or scale.",
+  "verify": "Animations no longer create layout shift entries.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [
+   "non-composited-animations"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CLS-09",
+  "title": "Reserve space for client-rendered components",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Give skeletons the same size as the final content.",
+  "why": "Late data changes the height of the page.",
+  "metric": "CLS",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html"
+  ],
+  "identify": "Watch loading states on a slow connection.",
+  "fix": "Set stable minimum heights on containers.",
+  "verify": "Content replaces the skeleton without movement.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CLS-10",
+  "title": "Keep sticky headers from resizing the page",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Changing header height on scroll should not move content.",
+  "why": "Resizing headers shift everything below.",
+  "metric": "CLS",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Scroll slowly and watch the content.",
+  "fix": "Use transform for the shrink effect or keep a placeholder.",
+  "verify": "No shift entries while scrolling.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CLS-11",
+  "title": "Reserve space for product galleries",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Fix the gallery area before its script runs.",
+  "why": "Galleries often jump from a stacked list to a slider.",
+  "metric": "CLS",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "woo",
+   "shopify",
+   "magento"
+  ],
+  "identify": "Load a product page on a throttled connection.",
+  "fix": "Set an aspect ratio and hide inactive slides in CSS.",
+  "verify": "The gallery does not jump.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CLS-12",
+  "title": "Load critical CSS before content renders",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Layout styles must be present at first paint.",
+  "why": "Late stylesheets restyle visible content.",
+  "metric": "CLS",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for a flash of unstyled or re-laid content.",
+  "fix": "Include layout rules in critical CSS or a blocking stylesheet.",
+  "verify": "No restyle shift on load.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CLS-13",
+  "title": "Check shifts after the initial load",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Scroll and use the page while measuring.",
+  "why": "CLS covers the whole visit, not only loading.",
+  "metric": "CLS",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Compare field CLS with lab CLS; field is often higher.",
+  "fix": "Fix shifts from infinite scroll, lazy blocks and tabs.",
+  "verify": "Field CLS moves toward the lab value.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CLS-14",
+  "title": "Keep single-page route changes stable",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Keep space while the next view loads after a click.",
+  "why": "Shifts more than 500 ms after input are counted.",
+  "metric": "CLS",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "nextjs",
+   "react",
+   "vue",
+   "angular"
+  ],
+  "identify": "Navigate between views on a slow connection.",
+  "fix": "Keep the previous view or a same-size skeleton until ready.",
+  "verify": "No shift after navigation.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CLS-15",
+  "title": "Keep pages eligible for back/forward cache",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Let the browser restore pages instantly on back navigation.",
+  "why": "A restored page avoids reload shifts and waits.",
+  "metric": "CLS",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Use the Back/forward cache test in DevTools.",
+  "fix": "Remove unload listeners and close blocking connections.",
+  "verify": "The test reports a successful restore.",
+  "code": "",
+  "reference": "https://web.dev/articles/bfcache",
+  "audits": [
+   "bf-cache"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "TTFB-01",
+  "title": "Measure TTFB from real visitors",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Check field TTFB as well as lab results.",
+  "why": "Server delay comes before every other loading step.",
+  "metric": "TTFB",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Read TTFB in PageSpeed Insights field data.",
+  "fix": "Target about 0.8 s or less at the 75th percentile as a guide.",
+  "verify": "Field TTFB trends down.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-ttfb",
+  "audits": [
+   "document-latency-insight",
+   "server-response-time"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "TTFB-02",
+  "title": "Serve cached HTML for anonymous visitors",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Return stored pages instead of rebuilding them on each request.",
+  "why": "Page generation is often the largest part of TTFB.",
+  "metric": "TTFB",
+  "priority": "Critical",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Check cache headers such as x-cache or cf-cache-status.",
+  "fix": "Enable full-page caching with correct purge rules.",
+  "verify": "Repeat requests report a cache hit.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-ttfb",
+  "audits": [
+   "document-latency-insight",
+   "server-response-time"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "TTFB-03",
+  "title": "Remove redirect chains",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Link straight to the final URL.",
+  "why": "Each redirect adds a round trip before HTML.",
+  "metric": "TTFB",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Trace the URL, including http, www and trailing slash forms.",
+  "fix": "Collapse to one hop and update internal links.",
+  "verify": "Navigation reaches the page with at most one redirect.",
+  "code": "curl -sIL http://example.com | grep -iE \"^(HTTP|location)\"",
+  "reference": "https://web.dev/articles/optimize-ttfb",
+  "audits": [
+   "redirects",
+   "document-latency-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "TTFB-04",
+  "title": "Compress HTML responses",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Use Brotli or gzip for documents.",
+  "why": "Smaller documents arrive sooner.",
+  "metric": "TTFB",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Check the content-encoding response header.",
+  "fix": "Enable compression on the server or CDN.",
+  "verify": "The header shows br or gzip.",
+  "code": "",
+  "reference": "https://web.dev/articles/reduce-network-payloads-using-text-compression",
+  "audits": [
+   "document-latency-insight",
+   "uses-text-compression"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "TTFB-05",
+  "title": "Optimise slow database queries",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Find queries that dominate page generation.",
+  "why": "Uncached pages wait for the database.",
+  "metric": "TTFB",
+  "priority": "High",
+  "difficulty": "Hard",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "php"
+  ],
+  "identify": "Use a query monitor or slow query log.",
+  "fix": "Add indexes, cache results and remove repeated queries.",
+  "verify": "Generation time for the same page falls.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-ttfb",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TTFB-06",
+  "title": "Use a supported runtime version",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Run PHP or another runtime that still receives updates.",
+  "why": "Newer releases are usually faster and safer.",
+  "metric": "TTFB",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "php"
+  ],
+  "identify": "Check the version in hosting settings.",
+  "fix": "Test on staging, then upgrade.",
+  "verify": "Errors are absent and generation time is measured before and after.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TTFB-07",
+  "title": "Enable opcode caching",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Keep compiled PHP in memory.",
+  "why": "Scripts need not be compiled on every request.",
+  "metric": "TTFB",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "php"
+  ],
+  "identify": "Check OPcache status in PHP information.",
+  "fix": "Enable OPcache with enough memory.",
+  "verify": "Cache hit rate is high.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TTFB-08",
+  "title": "Send HTML early where possible",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Stream the document or use Early Hints.",
+  "why": "The browser can start fetching assets while the server still works.",
+  "metric": "TTFB",
+  "priority": "Medium",
+  "difficulty": "Hard",
+  "platforms": [
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "php",
+   "html"
+  ],
+  "identify": "Look for long waits before any byte arrives.",
+  "fix": "Stream the head first or send 103 Early Hints if your host supports it.",
+  "verify": "First bytes and asset requests start sooner.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-ttfb",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TTFB-09",
+  "title": "Use HTTP/2 or HTTP/3",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Serve over a modern protocol.",
+  "why": "Multiplexing reduces request queuing.",
+  "metric": "TTFB",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Show the Protocol column in DevTools.",
+  "fix": "Enable it on the host or CDN.",
+  "verify": "Requests report h2 or h3.",
+  "code": "",
+  "reference": "https://web.dev/articles/content-delivery-networks",
+  "audits": [
+   "modern-http-insight",
+   "uses-http2"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "TTFB-10",
+  "title": "Place servers near the audience",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Choose a region or edge close to most visitors.",
+  "why": "Distance adds latency to every round trip.",
+  "metric": "TTFB",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Compare TTFB by country in field data.",
+  "fix": "Move the origin or cache at the edge.",
+  "verify": "TTFB for main markets falls.",
+  "code": "",
+  "reference": "https://web.dev/articles/content-delivery-networks",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "IMG-01",
+  "title": "Resize images to their display size",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Do not send a 3000 px file for a 600 px slot.",
+  "why": "Excess pixels waste bytes and decode time.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Run the image delivery audit.",
+  "fix": "Export sizes that match layouts, allowing for high-density screens.",
+  "verify": "Image transfer size falls.",
+  "code": "",
+  "reference": "https://web.dev/articles/serve-responsive-images",
+  "audits": [
+   "image-delivery-insight",
+   "uses-responsive-images"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "IMG-02",
+  "title": "Serve responsive images with srcset",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Offer several widths and describe the slot with sizes.",
+  "why": "Small screens then download smaller files.",
+  "metric": "LCP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check which file a phone viewport requests.",
+  "fix": "Add srcset and an accurate sizes value.",
+  "verify": "Narrow screens request the small file.",
+  "code": "<img src=\"a-800.webp\" srcset=\"a-400.webp 400w, a-800.webp 800w\" sizes=\"(max-width:600px) 100vw, 800px\" width=\"800\" height=\"450\" alt=\"...\">",
+  "reference": "https://web.dev/articles/serve-responsive-images",
+  "audits": [
+   "image-delivery-insight",
+   "uses-responsive-images"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "IMG-03",
+  "title": "Use WebP or AVIF",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Serve modern formats for photos and graphics.",
+  "why": "They are usually much smaller than JPEG or PNG at similar quality.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check image types in the network list.",
+  "fix": "Convert files or let the CDN negotiate format.",
+  "verify": "Responses use image/webp or image/avif and look correct.",
+  "code": "<picture><source srcset=\"a.avif\" type=\"image/avif\"><img src=\"a.jpg\" alt=\"...\" width=\"800\" height=\"450\"></picture>",
+  "reference": "https://web.dev/articles/choose-the-right-image-format",
+  "audits": [
+   "image-delivery-insight",
+   "modern-image-formats"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "IMG-04",
+  "title": "Compress images to a sensible quality",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Lower quality until just before visible loss.",
+  "why": "Default exports are often far larger than needed.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Compare file size with dimensions.",
+  "fix": "Compress in the build or on upload.",
+  "verify": "Files shrink with no visible damage.",
+  "code": "",
+  "reference": "https://web.dev/articles/choose-the-right-image-format",
+  "audits": [
+   "image-delivery-insight",
+   "uses-optimized-images"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "IMG-05",
+  "title": "Lazy load below-the-fold images",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Delay off-screen images with native lazy loading.",
+  "why": "Early bandwidth goes to visible content.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "List images requested before scrolling.",
+  "fix": "Add loading=\"lazy\" below the fold only.",
+  "verify": "Off-screen images load on scroll.",
+  "code": "<img src=\"b.webp\" loading=\"lazy\" width=\"400\" height=\"300\" alt=\"...\">",
+  "reference": "https://web.dev/articles/browser-level-image-lazy-loading",
+  "audits": [
+   "offscreen-images"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "IMG-06",
+  "title": "Replace animated GIFs with video",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Use muted looping video for animation.",
+  "why": "GIF files are very large.",
+  "metric": "LCP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Search for .gif requests.",
+  "fix": "Convert to MP4 or WebM.",
+  "verify": "Animation transfer size falls sharply.",
+  "code": "<video autoplay muted loop playsinline width=\"480\" height=\"270\" src=\"demo.webm\"></video>",
+  "reference": "https://web.dev/articles/choose-the-right-image-format",
+  "audits": [
+   "image-delivery-insight",
+   "efficient-animated-content"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "IMG-07",
+  "title": "Use SVG or CSS for simple graphics",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Draw logos and shapes with vectors.",
+  "why": "Vectors stay sharp at small sizes.",
+  "metric": "LCP",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Find raster logos and icons.",
+  "fix": "Replace with optimised SVG.",
+  "verify": "Requests are smaller and crisp.",
+  "code": "",
+  "reference": "https://web.dev/articles/choose-the-right-image-format",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "IMG-08",
+  "title": "Strip unneeded image metadata",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Remove camera data and embedded previews.",
+  "why": "Metadata adds bytes and may expose location.",
+  "metric": "LCP",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Inspect file properties.",
+  "fix": "Strip metadata during export or upload.",
+  "verify": "Files contain only required data.",
+  "code": "",
+  "reference": "https://web.dev/articles/choose-the-right-image-format",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "IMG-09",
+  "title": "Use an image CDN or build pipeline",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Automate resizing and format choice.",
+  "why": "Manual processing is easily skipped.",
+  "metric": "LCP",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check whether new uploads are optimised.",
+  "fix": "Add build-time processing or an image service.",
+  "verify": "New images pass the delivery audit.",
+  "code": "",
+  "reference": "https://web.dev/articles/content-delivery-networks",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "IMG-10",
+  "title": "Add decoding and dimension hints to galleries",
+  "category": "img",
+  "categoryName": "Image optimisation",
+  "description": "Keep large off-screen galleries from blocking rendering.",
+  "why": "Decoding many images at once costs main-thread time.",
+  "metric": "LCP",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Profile gallery pages.",
+  "fix": "Lazy load, paginate and use decoding=\"async\".",
+  "verify": "Fewer long tasks on gallery pages.",
+  "code": "<img src=\"g.webp\" loading=\"lazy\" decoding=\"async\" width=\"300\" height=\"200\" alt=\"...\">",
+  "reference": "https://web.dev/articles/serve-responsive-images",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CODE-01",
+  "title": "Minify CSS",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Remove whitespace and comments from production CSS.",
+  "why": "Smaller files download and parse faster.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Run the minify CSS audit.",
+  "fix": "Minify in the build or with the CDN.",
+  "verify": "Audit passes.",
+  "code": "",
+  "reference": "https://web.dev/articles/reduce-network-payloads-using-text-compression",
+  "audits": [
+   "unminified-css"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-02",
+  "title": "Minify JavaScript",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Ship minified scripts in production.",
+  "why": "It reduces bytes and parse time.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Run the minify JavaScript audit.",
+  "fix": "Use your bundler production mode.",
+  "verify": "Audit passes.",
+  "code": "",
+  "reference": "https://web.dev/articles/reduce-network-payloads-using-text-compression",
+  "audits": [
+   "unminified-javascript"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-03",
+  "title": "Compress text assets",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Compress CSS, JavaScript, SVG and JSON.",
+  "why": "Text compresses very well.",
+  "metric": "LCP, INP",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Check content-encoding per asset.",
+  "fix": "Enable Brotli or gzip.",
+  "verify": "Transfer size is far below resource size.",
+  "code": "",
+  "reference": "https://web.dev/articles/reduce-network-payloads-using-text-compression",
+  "audits": [
+   "uses-text-compression",
+   "document-latency-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-04",
+  "title": "Remove unused CSS",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Cut rules that pages never use.",
+  "why": "Unused rules delay rendering.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Use the Coverage tool.",
+  "fix": "Split CSS by template and remove dead frameworks, testing all states.",
+  "verify": "Unused bytes fall with no visual change.",
+  "code": "",
+  "reference": "https://web.dev/articles/extract-critical-css",
+  "audits": [
+   "unused-css-rules"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-05",
+  "title": "Inline critical CSS",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Put the few rules needed for the first view in the head.",
+  "why": "First paint no longer waits for a large file.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check render-blocking CSS size.",
+  "fix": "Generate critical CSS per template and load the rest later.",
+  "verify": "First Contentful Paint improves without flashes.",
+  "code": "",
+  "reference": "https://web.dev/articles/extract-critical-css",
+  "audits": [
+   "render-blocking-insight",
+   "render-blocking-resources"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-06",
+  "title": "Split bundles by route",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Load only the code the current page needs.",
+  "why": "One large bundle delays loading and input.",
+  "metric": "LCP, INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html"
+  ],
+  "identify": "Analyse the bundle.",
+  "fix": "Use dynamic import for routes and heavy widgets.",
+  "verify": "Initial script size falls.",
+  "code": "button.onclick = async () => (await import(\"./editor.js\")).open();",
+  "reference": "https://web.dev/articles/reduce-javascript-payloads-with-code-splitting",
+  "audits": [
+   "unused-javascript"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-07",
+  "title": "Tree shake and replace heavy libraries",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Import only what you use and prefer platform features.",
+  "why": "Large libraries cost more than the feature is worth.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Inspect the bundle report.",
+  "fix": "Use ES module imports or native APIs.",
+  "verify": "Bundle size decreases.",
+  "code": "",
+  "reference": "https://web.dev/articles/reduce-javascript-payloads-with-code-splitting",
+  "audits": [
+   "unused-javascript"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-08",
+  "title": "Defer non-critical stylesheets",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Load print and below-the-fold styles without blocking.",
+  "why": "Only needed CSS should block rendering.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "List stylesheets in the head.",
+  "fix": "Use media attributes or load later.",
+  "verify": "Fewer render-blocking requests.",
+  "code": "<link rel=\"stylesheet\" href=\"print.css\" media=\"print\">",
+  "reference": "https://web.dev/articles/critical-rendering-path",
+  "audits": [
+   "render-blocking-insight",
+   "render-blocking-resources"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-09",
+  "title": "Use async for independent scripts",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Load analytics and similar scripts without ordering guarantees.",
+  "why": "They then do not hold up parsing.",
+  "metric": "LCP, INP",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Find independent scripts loaded synchronously.",
+  "fix": "Add async; keep defer for dependent code.",
+  "verify": "No ordering errors and no blocking.",
+  "code": "",
+  "reference": "https://web.dev/articles/critical-rendering-path",
+  "audits": [
+   "render-blocking-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-10",
+  "title": "Avoid document.write",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Replace scripts injected with document.write.",
+  "why": "It blocks parsing, especially on slow networks.",
+  "metric": "LCP, INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check the console and audit.",
+  "fix": "Insert script elements or update the vendor snippet.",
+  "verify": "No document.write calls remain.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript",
+  "audits": [
+   "no-document-write"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-11",
+  "title": "Reduce critical request chains",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Avoid resources that are only found after other resources.",
+  "why": "Deep chains multiply latency.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Read the network dependency tree.",
+  "fix": "Flatten, inline or preload the key items.",
+  "verify": "Chain depth and duration fall.",
+  "code": "",
+  "reference": "https://web.dev/articles/preload-critical-assets",
+  "audits": [
+   "network-dependency-tree-insight",
+   "critical-request-chains"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CODE-12",
+  "title": "Limit preloads to what is critical",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Too many preloads compete with each other.",
+  "why": "Bandwidth is taken from the LCP resource.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Count preload links and check console warnings.",
+  "fix": "Keep only the few late-found critical files.",
+  "verify": "No unused preload warnings.",
+  "code": "",
+  "reference": "https://web.dev/articles/preload-critical-assets",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CODE-13",
+  "title": "Set performance budgets in the build",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Fail or warn when bundles grow past a limit.",
+  "why": "Regressions are caught before release.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Check whether any size limit exists.",
+  "fix": "Add bundler limits or Lighthouse CI assertions.",
+  "verify": "An oversized build fails the check.",
+  "code": "",
+  "reference": "https://github.com/GoogleChrome/lighthouse-ci",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CODE-14",
+  "title": "Remove source maps and debug code from delivery paths",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Ship production builds without development helpers.",
+  "why": "Development builds are much larger and slower.",
+  "metric": "LCP, INP",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Search bundles for development warnings or inline maps.",
+  "fix": "Build in production mode with external maps.",
+  "verify": "Production mode is confirmed.",
+  "code": "",
+  "reference": "https://web.dev/articles/reduce-javascript-payloads-with-code-splitting",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CODE-15",
+  "title": "Review consent and personalisation scripts",
+  "category": "code",
+  "categoryName": "CSS and JavaScript",
+  "description": "Keep scripts that must run early as small as possible.",
+  "why": "Early blocking code delays the whole page.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for synchronous consent or testing tags.",
+  "fix": "Use the vendor async option or a lighter approach that stays compliant.",
+  "verify": "Blocking time drops and consent still works.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript",
+  "audits": [
+   "render-blocking-insight",
+   "third-parties-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "FONT-01",
+  "title": "Set font-display on every web font",
+  "category": "font",
+  "categoryName": "Font optimisation",
+  "description": "Choose swap or optional so text is not invisible.",
+  "why": "Hidden text delays reading and LCP.",
+  "metric": "LCP, CLS",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Run the font display audit.",
+  "fix": "Add font-display to each @font-face.",
+  "verify": "Text is visible during font loading.",
+  "code": "@font-face { font-family: Site; src: url(site.woff2) format(\"woff2\"); font-display: swap; }",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [
+   "font-display-insight",
+   "font-display"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "FONT-02",
+  "title": "Preload only the critical font",
+  "category": "font",
+  "categoryName": "Font optimisation",
+  "description": "Preload the one or two files used above the fold.",
+  "why": "It shortens the font swap.",
+  "metric": "LCP, CLS",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "See which fonts the first view uses.",
+  "fix": "Preload with crossorigin.",
+  "verify": "The font is requested early and once.",
+  "code": "<link rel=\"preload\" href=\"/f/site.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "FONT-03",
+  "title": "Use WOFF2",
+  "category": "font",
+  "categoryName": "Font optimisation",
+  "description": "Serve fonts as WOFF2.",
+  "why": "It has the best compression for fonts.",
+  "metric": "LCP, CLS",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check font file extensions.",
+  "fix": "Convert TTF or OTF files.",
+  "verify": "Only WOFF2 is requested.",
+  "code": "",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "FONT-04",
+  "title": "Subset fonts",
+  "category": "font",
+  "categoryName": "Font optimisation",
+  "description": "Include only the scripts and characters you need.",
+  "why": "Full families carry unused glyphs.",
+  "metric": "LCP, CLS",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check font file sizes.",
+  "fix": "Create subsets with unicode-range while keeping supported languages.",
+  "verify": "Files are smaller and no glyphs are missing.",
+  "code": "",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "FONT-05",
+  "title": "Limit families and weights",
+  "category": "font",
+  "categoryName": "Font optimisation",
+  "description": "Use few fonts and weights, or a variable font when smaller.",
+  "why": "Each file costs a request and bytes.",
+  "metric": "LCP, CLS",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Count font requests.",
+  "fix": "Remove unused weights.",
+  "verify": "Fewer font files load.",
+  "code": "",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "FONT-06",
+  "title": "Consider system font stacks",
+  "category": "font",
+  "categoryName": "Font optimisation",
+  "description": "Use installed fonts where brand allows.",
+  "why": "No font download or swap at all.",
+  "metric": "LCP, CLS",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Ask whether a custom font adds value.",
+  "fix": "Apply a system stack.",
+  "verify": "No font requests for body text.",
+  "code": "body { font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; }",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "FONT-07",
+  "title": "Self-host fonts where licensing allows",
+  "category": "font",
+  "categoryName": "Font optimisation",
+  "description": "Serve fonts from your own origin.",
+  "why": "It removes extra connections.",
+  "metric": "LCP, CLS",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for third-party font hosts.",
+  "fix": "Host the files and keep licence terms.",
+  "verify": "No external font origin remains.",
+  "code": "",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "FONT-08",
+  "title": "Avoid icon fonts",
+  "category": "font",
+  "categoryName": "Font optimisation",
+  "description": "Replace icon fonts with inline SVG.",
+  "why": "Icon fonts load many unused glyphs and can flash.",
+  "metric": "LCP, CLS",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Search for icon font files.",
+  "fix": "Use only the SVG icons needed.",
+  "verify": "The icon font request is gone.",
+  "code": "",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CACHE-01",
+  "title": "Cache versioned assets for a long time",
+  "category": "cache",
+  "categoryName": "Caching and CDN",
+  "description": "Give hashed files a long max-age and immutable.",
+  "why": "Returning visitors reuse local copies.",
+  "metric": "TTFB, LCP",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Run the cache lifetime audit.",
+  "fix": "Set Cache-Control on fingerprinted files only.",
+  "verify": "Repeat visits load assets from cache.",
+  "code": "Cache-Control: public, max-age=31536000, immutable",
+  "reference": "https://web.dev/articles/http-cache",
+  "audits": [
+   "cache-insight",
+   "uses-long-cache-ttl"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CACHE-02",
+  "title": "Revalidate HTML",
+  "category": "cache",
+  "categoryName": "Caching and CDN",
+  "description": "Do not cache documents in browsers for long periods.",
+  "why": "Stale pages can point to missing assets.",
+  "metric": "TTFB, LCP",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Inspect the HTML Cache-Control header.",
+  "fix": "Use no-cache with ETag, or a short lifetime with edge caching.",
+  "verify": "Updates appear after deployment.",
+  "code": "Cache-Control: no-cache",
+  "reference": "https://web.dev/articles/http-cache",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CACHE-03",
+  "title": "Use a CDN for static assets",
+  "category": "cache",
+  "categoryName": "Caching and CDN",
+  "description": "Deliver files from locations near visitors.",
+  "why": "Shorter distance lowers latency.",
+  "metric": "TTFB, LCP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Check asset response headers for edge hits.",
+  "fix": "Put a CDN in front of static files.",
+  "verify": "Assets report edge cache hits.",
+  "code": "",
+  "reference": "https://web.dev/articles/content-delivery-networks",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CACHE-04",
+  "title": "Configure cache keys and query strings",
+  "category": "cache",
+  "categoryName": "Caching and CDN",
+  "description": "Ignore tracking parameters in the cache key.",
+  "why": "Campaign parameters otherwise cause misses.",
+  "metric": "TTFB, LCP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Request a page with utm parameters and check the header.",
+  "fix": "Exclude tracking parameters from the key.",
+  "verify": "Campaign URLs report a hit.",
+  "code": "",
+  "reference": "https://web.dev/articles/content-delivery-networks",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CACHE-05",
+  "title": "Exclude private pages from shared caches",
+  "category": "cache",
+  "categoryName": "Caching and CDN",
+  "description": "Never cache carts, checkouts or accounts publicly.",
+  "why": "Shared caching can expose one user data to another.",
+  "metric": "TTFB, LCP",
+  "priority": "Critical",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Request private pages and inspect cache headers.",
+  "fix": "Send private or no-store and add bypass rules for session cookies.",
+  "verify": "Private pages always miss the shared cache.",
+  "code": "Cache-Control: private, no-store",
+  "reference": "https://web.dev/articles/http-cache",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CACHE-06",
+  "title": "Purge caches on content change",
+  "category": "cache",
+  "categoryName": "Caching and CDN",
+  "description": "Refresh cached pages when content updates.",
+  "why": "It allows longer lifetimes safely.",
+  "metric": "TTFB, LCP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Edit a page and check how long the old copy stays.",
+  "fix": "Connect publishing to cache purge.",
+  "verify": "Updates appear promptly.",
+  "code": "",
+  "reference": "https://web.dev/articles/content-delivery-networks",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CACHE-07",
+  "title": "Use stale-while-revalidate where suitable",
+  "category": "cache",
+  "categoryName": "Caching and CDN",
+  "description": "Serve a slightly old copy while refreshing in the background.",
+  "why": "Visitors avoid waiting for regeneration.",
+  "metric": "TTFB, LCP",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Find pages with periodic slow responses.",
+  "fix": "Add the directive if your cache supports it.",
+  "verify": "Slow misses become rare.",
+  "code": "Cache-Control: max-age=60, stale-while-revalidate=600",
+  "reference": "https://web.dev/articles/http-cache",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CACHE-08",
+  "title": "Cache third-party data server side",
+  "category": "cache",
+  "categoryName": "Caching and CDN",
+  "description": "Store API results rather than calling on each page view.",
+  "why": "Slow services otherwise block page generation.",
+  "metric": "TTFB, LCP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Trace outbound calls during rendering.",
+  "fix": "Cache with a timeout and fallback.",
+  "verify": "Generation time is steady when the service is slow.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-ttfb",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CACHE-09",
+  "title": "Use a service worker carefully",
+  "category": "cache",
+  "categoryName": "Caching and CDN",
+  "description": "Cache the shell and assets for repeat visits.",
+  "why": "It can help repeat loads but can also add startup cost.",
+  "metric": "TTFB, LCP",
+  "priority": "Low",
+  "difficulty": "Hard",
+  "platforms": [
+   "html",
+   "nextjs",
+   "react",
+   "vue",
+   "angular"
+  ],
+  "identify": "Measure repeat visits with and without it.",
+  "fix": "Use a maintained library and navigation preload.",
+  "verify": "Repeat visits are faster and updates still arrive.",
+  "code": "",
+  "reference": "https://web.dev/articles/http-cache",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CACHE-10",
+  "title": "Monitor cache hit ratio",
+  "category": "cache",
+  "categoryName": "Caching and CDN",
+  "description": "Track how often requests are served from cache.",
+  "why": "A low ratio explains slow field results.",
+  "metric": "TTFB, LCP",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Read CDN analytics.",
+  "fix": "Fix bypass rules causing misses.",
+  "verify": "Hit ratio improves over time.",
+  "code": "",
+  "reference": "https://web.dev/articles/content-delivery-networks",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-01",
+  "title": "Record a baseline before changing WordPress",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Measure key templates and take a backup.",
+  "why": "Without a baseline you cannot tell whether a change helped.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "No earlier results are saved.",
+  "fix": "Save results for home, post, page and archive.",
+  "verify": "A baseline exists with date and device.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-02",
+  "title": "Use one page caching solution",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Enable host or plugin page caching, not several at once.",
+  "why": "Overlapping caches cause stale or broken pages.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "List active cache plugins and host features.",
+  "fix": "Keep one and configure exclusions.",
+  "verify": "Logged-out requests are cache hits.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/cache/",
+  "audits": [
+   "server-response-time",
+   "document-latency-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WP-03",
+  "title": "Add a persistent object cache when queries repeat",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Store database results in Redis or Memcached if the host offers it.",
+  "why": "It helps uncached and logged-in requests.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Check Site Health for the object cache note.",
+  "fix": "Enable the host supported drop-in.",
+  "verify": "Query time falls on dynamic pages.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/cache/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-04",
+  "title": "Audit plugins by their front-end cost",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Find plugins that add scripts, styles or queries to every page.",
+  "why": "Plugin count matters less than what each one loads.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Use Query Monitor and the network panel.",
+  "fix": "Remove or replace costly plugins and load assets only where used.",
+  "verify": "Fewer assets and queries per page.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-05",
+  "title": "Dequeue unused plugin assets per template",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Stop assets loading on pages that do not use the feature.",
+  "why": "Unused files slow every page.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Look for form or slider files on pages without them.",
+  "fix": "Dequeue conditionally and test.",
+  "verify": "Assets load only where needed.",
+  "code": "add_action('wp_enqueue_scripts', function () {\n  if (!is_page('contact')) { wp_dequeue_style('contact-form-7'); wp_dequeue_script('contact-form-7'); }\n}, 100);",
+  "reference": "https://developer.wordpress.org/reference/functions/wp_enqueue_script/",
+  "audits": [
+   "unused-javascript",
+   "unused-css-rules"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WP-06",
+  "title": "Register scripts with a loading strategy",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Use defer or async arguments available since WordPress 6.3.",
+  "why": "It removes blocking without editing markup.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Find blocking theme scripts in the head.",
+  "fix": "Pass a strategy when enqueuing.",
+  "verify": "Scripts carry defer and features still work.",
+  "code": "wp_enqueue_script('theme', $url, [], '1.0', ['strategy' => 'defer', 'in_footer' => true]);",
+  "reference": "https://developer.wordpress.org/reference/functions/wp_enqueue_script/",
+  "audits": [
+   "render-blocking-insight",
+   "render-blocking-resources"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WP-07",
+  "title": "Use a lightweight theme",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Choose a theme that ships little CSS and script by default.",
+  "why": "The theme sets the floor for every page.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "High",
+  "difficulty": "Hard",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Test a plain page with plugins off.",
+  "fix": "Remove unused features or move to a leaner theme on staging.",
+  "verify": "A blank page loads few assets.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-08",
+  "title": "Control page builder output",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Reduce nested containers, widgets and global assets.",
+  "why": "Builders can create very large DOM trees.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "High",
+  "difficulty": "Hard",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Check DOM size on builder pages.",
+  "fix": "Simplify layouts and enable the builder asset optimisations.",
+  "verify": "DOM size and CSS fall.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [
+   "dom-size-insight",
+   "dom-size"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WP-09",
+  "title": "Check that core lazy loading skips the LCP image",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Make sure the first content image is not lazy loaded.",
+  "why": "Some themes and plugins override core behaviour.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Inspect the hero image attributes.",
+  "fix": "Exclude it and set fetchpriority high.",
+  "verify": "The hero has no loading=\"lazy\".",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [
+   "lcp-lazy-loaded",
+   "lcp-discovery-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WP-10",
+  "title": "Generate correct image sizes",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Register sizes that match theme layouts.",
+  "why": "WordPress can then pick suitable files in srcset.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Compare displayed and file dimensions.",
+  "fix": "Define sizes and regenerate thumbnails.",
+  "verify": "Served files match slots.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [
+   "image-delivery-insight",
+   "uses-responsive-images"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WP-11",
+  "title": "Disable unused front-end extras",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Remove features such as emoji scripts if not needed.",
+  "why": "Small savings on every page add up.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Look for extra inline and external scripts.",
+  "fix": "Disable with a small snippet or plugin and test.",
+  "verify": "The extra requests disappear.",
+  "code": "remove_action('wp_head', 'print_emoji_detection_script', 7);\nremove_action('wp_print_styles', 'print_emoji_styles');",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-12",
+  "title": "Clean up expired data and revisions",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Remove old transients and excess revisions after a backup.",
+  "why": "Very large tables slow queries.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Check table sizes.",
+  "fix": "Clean on a schedule and limit revisions.",
+  "verify": "Database size falls.",
+  "code": "define('WP_POST_REVISIONS', 10);",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-13",
+  "title": "Run scheduled tasks from the server",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Trigger WP-Cron from system cron on busy sites.",
+  "why": "Visitor requests no longer carry scheduled work.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Look for slow requests that spawn cron.",
+  "fix": "Disable request-based cron only after adding a server job.",
+  "verify": "Scheduled tasks still run on time.",
+  "code": "define('DISABLE_WP_CRON', true);",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-14",
+  "title": "Reduce Heartbeat and admin-ajax load",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Limit frequent background requests.",
+  "why": "They use server capacity needed by visitors.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Check logs for admin-ajax volume.",
+  "fix": "Reduce frequency and replace front-end admin-ajax use where possible.",
+  "verify": "Server load from these calls falls.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-15",
+  "title": "Keep core, theme and plugins updated",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Apply updates after testing.",
+  "why": "Releases often include performance and security fixes.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Review the updates screen.",
+  "fix": "Update on staging, then live, with a backup.",
+  "verify": "Versions are current and pages work.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WOO-01",
+  "title": "Exclude cart, checkout and account pages from caching",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Keep personal store pages out of page caches.",
+  "why": "Cached carts can show another shopper their data.",
+  "metric": "LCP, INP",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "woo"
+  ],
+  "identify": "Check cache headers on those pages with items in the cart.",
+  "fix": "Add exclusions for the pages and WooCommerce cookies.",
+  "verify": "They never return a cache hit.",
+  "code": "",
+  "reference": "https://developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WOO-02",
+  "title": "Control cart fragment requests",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Stop cart update requests on pages that do not need them.",
+  "why": "They bypass the page cache and add script work.",
+  "metric": "LCP, INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "woo"
+  ],
+  "identify": "Look for wc-ajax=get_refreshed_fragments.",
+  "fix": "Disable where no live mini cart is shown and test the cart.",
+  "verify": "The request no longer fires on content pages.",
+  "code": "",
+  "reference": "https://developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WOO-03",
+  "title": "Load store assets only on store pages",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Keep WooCommerce scripts off unrelated pages.",
+  "why": "Blog and landing pages carry needless code.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "woo"
+  ],
+  "identify": "Check the network list on a blog post.",
+  "fix": "Dequeue conditionally with is_woocommerce, is_cart and is_checkout.",
+  "verify": "Content pages load no store assets and the store still works.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/reference/functions/wp_enqueue_script/",
+  "audits": [
+   "unused-javascript",
+   "unused-css-rules"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WOO-04",
+  "title": "Optimise the product main image",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Treat the first product image as the LCP element.",
+  "why": "It decides LCP on product pages.",
+  "metric": "LCP, INP",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "woo",
+   "shopify",
+   "magento"
+  ],
+  "identify": "Identify the LCP element on a product page.",
+  "fix": "Size it correctly, do not lazy load it and give it high priority.",
+  "verify": "Product page LCP falls.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [
+   "lcp-discovery-insight",
+   "image-delivery-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WOO-05",
+  "title": "Limit products per archive page",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Show a sensible number of items with pagination.",
+  "why": "Huge grids inflate DOM and image requests.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "woo",
+   "shopify",
+   "magento"
+  ],
+  "identify": "Count items and requests on category pages.",
+  "fix": "Reduce the page size and lazy load later rows.",
+  "verify": "Fewer requests and nodes.",
+  "code": "",
+  "reference": "https://web.dev/articles/dom-size-and-interactivity",
+  "audits": [
+   "dom-size-insight",
+   "dom-size"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WOO-06",
+  "title": "Make variation selection responsive",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Keep attribute changes quick on products with many variations.",
+  "why": "Heavy handlers hurt INP at the moment of buying.",
+  "metric": "LCP, INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "woo"
+  ],
+  "identify": "Profile a variation click.",
+  "fix": "Trim extensions hooked to variation events and large variation data.",
+  "verify": "Interaction time falls.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WOO-07",
+  "title": "Make add to cart respond at once",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Show feedback before the request completes.",
+  "why": "A frozen button invites repeat clicks.",
+  "metric": "LCP, INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "woo",
+   "shopify",
+   "magento"
+  ],
+  "identify": "Add to cart on a slow connection.",
+  "fix": "Update button state immediately and defer tracking.",
+  "verify": "Paint follows the click quickly.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WOO-08",
+  "title": "Simplify layered navigation filters",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Keep filtering queries and rendering light.",
+  "why": "Filters can be slow and uncached.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "woo",
+   "magento"
+  ],
+  "identify": "Measure filtered URLs.",
+  "fix": "Use indexed lookups and limit options.",
+  "verify": "Filtered pages respond faster.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-ttfb",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WOO-09",
+  "title": "Use high-performance order storage",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Use the dedicated order tables available in current WooCommerce.",
+  "why": "It improves order queries and checkout under load.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "woo"
+  ],
+  "identify": "Check the order data storage setting.",
+  "fix": "Migrate after confirming extension compatibility on staging.",
+  "verify": "Orders work and admin queries are quicker.",
+  "code": "",
+  "reference": "https://developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WOO-10",
+  "title": "Audit payment and marketing scripts on checkout",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Load gateway and tracking code only where required.",
+  "why": "Checkout interactions compete with third parties.",
+  "metric": "LCP, INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "woo",
+   "shopify",
+   "magento"
+  ],
+  "identify": "List third parties on checkout.",
+  "fix": "Remove unneeded tags and limit payment scripts to payment steps.",
+  "verify": "Fewer long tasks at checkout and payments still work.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript",
+  "audits": [
+   "third-parties-insight",
+   "third-party-summary"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WOO-11",
+  "title": "Prevent layout shift from store notices",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Reserve room or overlay sale and cart notices.",
+  "why": "Notices inserted on load push products down.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "woo"
+  ],
+  "identify": "Load archive and product pages in a new session.",
+  "fix": "Position notices so content does not move.",
+  "verify": "No shift from notices.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [
+   "cls-culprits-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WOO-12",
+  "title": "Test the whole purchase path after optimisation",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Verify cart, coupons, shipping, payment and emails.",
+  "why": "Aggressive deferring and caching often break checkout.",
+  "metric": "LCP, INP",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "woo",
+   "shopify",
+   "magento"
+  ],
+  "identify": "No test order is made after changes.",
+  "fix": "Run test orders with gateway sandbox mode.",
+  "verify": "All steps succeed on mobile and desktop.",
+  "code": "",
+  "reference": "https://developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-01",
+  "title": "Review field data before lab data",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Start from what real visitors experienced.",
+  "why": "Core Web Vitals are assessed on field data.",
+  "metric": "LCP, INP, CLS",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Open PageSpeed Insights and read the field section.",
+  "fix": "Prioritise metrics that fail at the 75th percentile.",
+  "verify": "Priorities match field results.",
+  "code": "",
+  "reference": "https://web.dev/articles/lab-and-field-data-differences",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-02",
+  "title": "Check both mobile and desktop",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Assess each form factor separately.",
+  "why": "Passing on desktop does not mean passing on phones.",
+  "metric": "LCP, INP, CLS",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Only one device type has been tested.",
+  "fix": "Test and record both.",
+  "verify": "Both have dated results.",
+  "code": "",
+  "reference": "https://web.dev/articles/vitals",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-03",
+  "title": "Note whether data is URL or origin level",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Origin data covers the whole site when a page lacks enough traffic.",
+  "why": "Origin values can hide a slow template.",
+  "metric": "LCP, INP, CLS",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Read the label above the field data.",
+  "fix": "Record the scope and use lab tests for low-traffic pages.",
+  "verify": "Reports state the scope.",
+  "code": "",
+  "reference": "https://developer.chrome.com/docs/crux",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-04",
+  "title": "Watch Search Console Core Web Vitals",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Monitor URL groups reported as poor or needing improvement.",
+  "why": "It shows which templates affect the site.",
+  "metric": "LCP, INP, CLS",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Open the Core Web Vitals report.",
+  "fix": "Fix by group and start validation afterwards.",
+  "verify": "Groups move to good over following weeks.",
+  "code": "",
+  "reference": "https://developers.google.com/search/docs/appearance/core-web-vitals",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-05",
+  "title": "Collect your own real user monitoring",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Send web-vitals values with page type to your analytics.",
+  "why": "You get faster and more detailed feedback than CrUX.",
+  "metric": "LCP, INP, CLS",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Only aggregated public data is available.",
+  "fix": "Add the web-vitals library with consent where required.",
+  "verify": "Values arrive with page and device context.",
+  "code": "",
+  "reference": "https://github.com/GoogleChrome/web-vitals",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-06",
+  "title": "Allow for the 28-day window",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Expect field values to change gradually after a fix.",
+  "why": "CrUX in PageSpeed Insights covers a rolling 28 days.",
+  "metric": "LCP, INP, CLS",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "A fix looks ineffective right away.",
+  "fix": "Compare lab results now and field results after several weeks.",
+  "verify": "Field trend reflects the change.",
+  "code": "",
+  "reference": "https://developer.chrome.com/docs/crux",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-07",
+  "title": "Run lab tests several times",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Use the median of repeated runs.",
+  "why": "Single runs vary with network and server.",
+  "metric": "LCP, INP, CLS",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Scores differ between identical tests.",
+  "fix": "Run at least three times under the same settings.",
+  "verify": "The median is recorded.",
+  "code": "",
+  "reference": "https://developer.chrome.com/docs/lighthouse/overview",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-08",
+  "title": "Do not treat TBT as INP",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Use Total Blocking Time only as a lab hint for responsiveness.",
+  "why": "INP needs real interactions and can differ from TBT.",
+  "metric": "LCP, INP, CLS",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Reports show TBT where INP is expected.",
+  "fix": "Label both correctly and measure INP from users.",
+  "verify": "Reports keep the two separate.",
+  "code": "",
+  "reference": "https://web.dev/articles/lab-and-field-data-differences",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-09",
+  "title": "Automate regression checks",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Run Lighthouse CI on your own builds.",
+  "why": "Problems are caught before release.",
+  "metric": "LCP, INP, CLS",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "No automated performance check runs.",
+  "fix": "Add assertions for key pages.",
+  "verify": "A regression fails the pipeline.",
+  "code": "",
+  "reference": "https://github.com/GoogleChrome/lighthouse-ci",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-10",
+  "title": "Re-test after every release",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Measure key templates after deployments, plugin updates and new tags.",
+  "why": "Performance regresses silently.",
+  "metric": "LCP, INP, CLS",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "No post-release check is recorded.",
+  "fix": "Add a check to the release routine.",
+  "verify": "Each release has saved results.",
+  "code": "",
+  "reference": "https://developer.chrome.com/docs/devtools/performance/overview",
+  "audits": [],
+  "verification": "Manual"
+ }
+]

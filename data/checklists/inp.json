@@ -1,0 +1,460 @@
+[
+ {
+  "id": "INP-01",
+  "title": "Find slow interactions in field data",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Collect which elements and interaction types produce high INP.",
+  "why": "Lab tools cannot guess what real visitors click.",
+  "metric": "INP",
+  "priority": "Critical",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Use the web-vitals attribution build or CrUX for the overall value.",
+  "fix": "Record the slowest targets and fix those first.",
+  "verify": "INP falls for the recorded targets.",
+  "code": "import { onINP } from 'web-vitals/attribution';\nonINP(({ value, attribution }) => console.log(value, attribution.interactionTarget));",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-02",
+  "title": "Break up long tasks",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Split JavaScript tasks longer than 50 ms.",
+  "why": "A busy main thread cannot respond to input.",
+  "metric": "INP",
+  "priority": "Critical",
+  "difficulty": "Hard",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for long tasks in the Performance panel.",
+  "fix": "Yield between chunks of work.",
+  "verify": "Long task count and duration fall.",
+  "code": "async function process(items) {\n  for (const item of items) {\n    handle(item);\n    await (globalThis.scheduler?.yield?.() ?? new Promise(r => setTimeout(r)));\n  }\n}",
+  "reference": "https://web.dev/articles/optimize-long-tasks",
+  "audits": [
+   "long-tasks",
+   "forced-reflow-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-03",
+  "title": "Yield before non-visual work in handlers",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Update the interface first, then run logging or saving.",
+  "why": "Visitors feel the time until the next paint.",
+  "metric": "INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Profile the handler and see what runs before paint.",
+  "fix": "Do visual updates, then schedule the rest.",
+  "verify": "Processing duration of the interaction drops.",
+  "code": "button.addEventListener(\"click\", () => {\n  showSpinner();\n  requestAnimationFrame(() => setTimeout(saveAnalytics));\n});",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-04",
+  "title": "Reduce input delay during page load",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Cut script work competing with early interactions.",
+  "why": "Taps during loading wait for tasks to finish.",
+  "metric": "INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Record a load and interact early.",
+  "fix": "Defer non-essential script and split startup work.",
+  "verify": "Input delay in the interaction breakdown falls.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-input-delay",
+  "audits": [
+   "bootup-time",
+   "mainthread-work-breakdown"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-05",
+  "title": "Remove unused JavaScript",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Stop shipping code the page does not run.",
+  "why": "Parsing and compiling unused code blocks the main thread.",
+  "metric": "INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Use the Coverage tool or the unused JavaScript audit.",
+  "fix": "Tree shake, split by route and remove dead libraries.",
+  "verify": "Transferred and executed script both fall.",
+  "code": "",
+  "reference": "https://web.dev/articles/reduce-javascript-payloads-with-code-splitting",
+  "audits": [
+   "unused-javascript"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-06",
+  "title": "Limit third-party scripts",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Audit tags, widgets and pixels and remove those without a clear owner.",
+  "why": "Third parties often cause the longest tasks.",
+  "metric": "INP",
+  "priority": "Critical",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check the third parties audit and block them one at a time in DevTools.",
+  "fix": "Remove, delay or replace heavy vendors.",
+  "verify": "Main-thread time from other origins falls.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript",
+  "audits": [
+   "third-parties-insight",
+   "third-party-summary"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-07",
+  "title": "Audit tag manager containers",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Review every tag, trigger and custom HTML in the container.",
+  "why": "Containers accumulate scripts that run on each click.",
+  "metric": "INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Preview the container and list tags firing on interactions.",
+  "fix": "Delete old tags and limit triggers to needed pages.",
+  "verify": "Fewer tags fire per interaction.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript",
+  "audits": [
+   "third-parties-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-08",
+  "title": "Load chat and support widgets on demand",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Show a light button and load the widget when clicked.",
+  "why": "Widgets run large bundles for visitors who never use them.",
+  "metric": "INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Find chat scripts in the network list.",
+  "fix": "Use a facade that loads the vendor script on click.",
+  "verify": "No vendor script loads before interaction.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript",
+  "audits": [
+   "third-parties-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-09",
+  "title": "Keep the DOM small",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Reduce deeply nested and repeated markup.",
+  "why": "Style and layout work grows with DOM size.",
+  "metric": "INP",
+  "priority": "High",
+  "difficulty": "Hard",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check the DOM size audit.",
+  "fix": "Simplify templates and paginate long lists.",
+  "verify": "Node count and rendering time fall.",
+  "code": "",
+  "reference": "https://web.dev/articles/dom-size-and-interactivity",
+  "audits": [
+   "dom-size-insight",
+   "dom-size"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-10",
+  "title": "Use content-visibility for long off-screen sections",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Let the browser skip rendering work for off-screen blocks.",
+  "why": "Less rendering work leaves more time for input.",
+  "metric": "INP",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Find long pages with expensive rendering.",
+  "fix": "Apply content-visibility: auto with contain-intrinsic-size.",
+  "verify": "Rendering time drops without scroll jumps.",
+  "code": ".section { content-visibility: auto; contain-intrinsic-size: auto 600px; }",
+  "reference": "https://web.dev/articles/dom-size-and-interactivity",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-11",
+  "title": "Avoid forced synchronous layout",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Do not read layout values after writing styles in the same task.",
+  "why": "It forces the browser to recalculate layout repeatedly.",
+  "metric": "INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for forced reflow warnings in a performance recording.",
+  "fix": "Batch reads before writes.",
+  "verify": "Warnings disappear and handler time falls.",
+  "code": "const widths = items.map(el => el.offsetWidth); // read\nitems.forEach((el, i) => el.style.height = widths[i] + \"px\"); // write",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [
+   "forced-reflow-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-12",
+  "title": "Debounce work triggered by typing",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Delay search and validation until typing pauses.",
+  "why": "Running expensive work on every key makes input lag.",
+  "metric": "INP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Type quickly in search boxes while profiling.",
+  "fix": "Debounce requests and keep the field update immediate.",
+  "verify": "Keystrokes paint promptly.",
+  "code": "let t;\ninput.addEventListener(\"input\", () => { clearTimeout(t); t = setTimeout(search, 200); });",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-13",
+  "title": "Mark scroll and touch listeners passive",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Tell the browser a listener will not cancel scrolling.",
+  "why": "Scrolling does not have to wait for the handler.",
+  "metric": "INP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Run the passive listener audit.",
+  "fix": "Add { passive: true } where preventDefault is not used.",
+  "verify": "The audit passes and scrolling is smooth.",
+  "code": "el.addEventListener(\"touchstart\", onTouch, { passive: true });",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [
+   "uses-passive-event-listeners"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-14",
+  "title": "Move heavy computation to a web worker",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Run parsing, filtering or calculation off the main thread.",
+  "why": "The main thread stays free for input.",
+  "metric": "INP",
+  "priority": "Medium",
+  "difficulty": "Hard",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Profile for long pure-computation tasks.",
+  "fix": "Post data to a worker and render the result.",
+  "verify": "Long tasks on the main thread disappear.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-long-tasks",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-15",
+  "title": "Reduce hydration cost",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Hydrate less of the page and later where possible.",
+  "why": "Hydration creates long tasks that delay early input.",
+  "metric": "INP",
+  "priority": "High",
+  "difficulty": "Hard",
+  "platforms": [
+   "nextjs",
+   "react",
+   "vue",
+   "angular"
+  ],
+  "identify": "Profile the load for framework startup tasks.",
+  "fix": "Use server components, islands or lazy hydration supported by your framework version.",
+  "verify": "Startup task length and input delay fall.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-input-delay",
+  "audits": [
+   "bootup-time",
+   "mainthread-work-breakdown"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-16",
+  "title": "Prevent unnecessary component re-renders",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Stop one state change from re-rendering large trees.",
+  "why": "Extra rendering lengthens every interaction.",
+  "metric": "INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "nextjs",
+   "react",
+   "vue",
+   "angular"
+  ],
+  "identify": "Use the framework profiler during an interaction.",
+  "fix": "Keep state local, memoise where measured, and virtualise lists.",
+  "verify": "Render duration in the profiler falls.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-17",
+  "title": "Give instant feedback for slow actions",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Show a pressed or loading state before waiting for the network.",
+  "why": "A visible response confirms the action.",
+  "metric": "INP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Click actions on a throttled connection.",
+  "fix": "Update the control immediately and then await the request.",
+  "verify": "The next paint follows the click quickly.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-18",
+  "title": "Avoid blocking browser dialogs in interaction paths",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Replace alert and confirm in frequent flows.",
+  "why": "Synchronous dialogs freeze the page.",
+  "metric": "INP",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Search the code for alert( and confirm(.",
+  "fix": "Use the dialog element or inline confirmation.",
+  "verify": "No synchronous dialog appears in common flows.",
+  "code": "<dialog id=\"confirm\"><form method=\"dialog\"><button>OK</button></form></dialog>",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "INP-19",
+  "title": "Animate with transform and opacity",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Avoid animating properties that trigger layout.",
+  "why": "Layout animation competes with input handling.",
+  "metric": "INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Run the non-composited animations audit.",
+  "fix": "Animate transform and opacity instead of top, left, width or height.",
+  "verify": "The audit passes.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [
+   "non-composited-animations"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "INP-20",
+  "title": "Do not ship duplicate or unnecessary legacy code",
+  "category": "inp",
+  "categoryName": "Interaction to Next Paint",
+  "description": "Remove duplicated libraries and transforms for browsers you do not support.",
+  "why": "Extra code adds main-thread time.",
+  "metric": "INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check duplicated and legacy JavaScript audits.",
+  "fix": "Update the build targets and dedupe dependencies.",
+  "verify": "Bundle size and execution time fall.",
+  "code": "",
+  "reference": "https://web.dev/articles/reduce-javascript-payloads-with-code-splitting",
+  "audits": [
+   "duplicated-javascript-insight",
+   "legacy-javascript-insight",
+   "duplicated-javascript",
+   "legacy-javascript"
+  ],
+  "verification": "Automated hint available"
+ }
+]

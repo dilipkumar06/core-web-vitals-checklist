@@ -1,0 +1,212 @@
+[
+ {
+  "id": "TEST-01",
+  "title": "Review field data before lab data",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Start from what real visitors experienced.",
+  "why": "Core Web Vitals are assessed on field data.",
+  "metric": "LCP, INP, CLS",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Open PageSpeed Insights and read the field section.",
+  "fix": "Prioritise metrics that fail at the 75th percentile.",
+  "verify": "Priorities match field results.",
+  "code": "",
+  "reference": "https://web.dev/articles/lab-and-field-data-differences",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-02",
+  "title": "Check both mobile and desktop",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Assess each form factor separately.",
+  "why": "Passing on desktop does not mean passing on phones.",
+  "metric": "LCP, INP, CLS",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Only one device type has been tested.",
+  "fix": "Test and record both.",
+  "verify": "Both have dated results.",
+  "code": "",
+  "reference": "https://web.dev/articles/vitals",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-03",
+  "title": "Note whether data is URL or origin level",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Origin data covers the whole site when a page lacks enough traffic.",
+  "why": "Origin values can hide a slow template.",
+  "metric": "LCP, INP, CLS",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Read the label above the field data.",
+  "fix": "Record the scope and use lab tests for low-traffic pages.",
+  "verify": "Reports state the scope.",
+  "code": "",
+  "reference": "https://developer.chrome.com/docs/crux",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-04",
+  "title": "Watch Search Console Core Web Vitals",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Monitor URL groups reported as poor or needing improvement.",
+  "why": "It shows which templates affect the site.",
+  "metric": "LCP, INP, CLS",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Open the Core Web Vitals report.",
+  "fix": "Fix by group and start validation afterwards.",
+  "verify": "Groups move to good over following weeks.",
+  "code": "",
+  "reference": "https://developers.google.com/search/docs/appearance/core-web-vitals",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-05",
+  "title": "Collect your own real user monitoring",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Send web-vitals values with page type to your analytics.",
+  "why": "You get faster and more detailed feedback than CrUX.",
+  "metric": "LCP, INP, CLS",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Only aggregated public data is available.",
+  "fix": "Add the web-vitals library with consent where required.",
+  "verify": "Values arrive with page and device context.",
+  "code": "",
+  "reference": "https://github.com/GoogleChrome/web-vitals",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-06",
+  "title": "Allow for the 28-day window",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Expect field values to change gradually after a fix.",
+  "why": "CrUX in PageSpeed Insights covers a rolling 28 days.",
+  "metric": "LCP, INP, CLS",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "A fix looks ineffective right away.",
+  "fix": "Compare lab results now and field results after several weeks.",
+  "verify": "Field trend reflects the change.",
+  "code": "",
+  "reference": "https://developer.chrome.com/docs/crux",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-07",
+  "title": "Run lab tests several times",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Use the median of repeated runs.",
+  "why": "Single runs vary with network and server.",
+  "metric": "LCP, INP, CLS",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Scores differ between identical tests.",
+  "fix": "Run at least three times under the same settings.",
+  "verify": "The median is recorded.",
+  "code": "",
+  "reference": "https://developer.chrome.com/docs/lighthouse/overview",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-08",
+  "title": "Do not treat TBT as INP",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Use Total Blocking Time only as a lab hint for responsiveness.",
+  "why": "INP needs real interactions and can differ from TBT.",
+  "metric": "LCP, INP, CLS",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Reports show TBT where INP is expected.",
+  "fix": "Label both correctly and measure INP from users.",
+  "verify": "Reports keep the two separate.",
+  "code": "",
+  "reference": "https://web.dev/articles/lab-and-field-data-differences",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-09",
+  "title": "Automate regression checks",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Run Lighthouse CI on your own builds.",
+  "why": "Problems are caught before release.",
+  "metric": "LCP, INP, CLS",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "No automated performance check runs.",
+  "fix": "Add assertions for key pages.",
+  "verify": "A regression fails the pipeline.",
+  "code": "",
+  "reference": "https://github.com/GoogleChrome/lighthouse-ci",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TEST-10",
+  "title": "Re-test after every release",
+  "category": "test",
+  "categoryName": "Testing and monitoring",
+  "description": "Measure key templates after deployments, plugin updates and new tags.",
+  "why": "Performance regresses silently.",
+  "metric": "LCP, INP, CLS",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "No post-release check is recorded.",
+  "fix": "Add a check to the release routine.",
+  "verify": "Each release has saved results.",
+  "code": "",
+  "reference": "https://developer.chrome.com/docs/devtools/performance/overview",
+  "audits": [],
+  "verification": "Manual"
+ }
+]

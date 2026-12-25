@@ -1,0 +1,343 @@
+[
+ {
+  "id": "CLS-01",
+  "title": "Find which elements shift",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Record the elements that move and when.",
+  "why": "Fixes differ for load-time and later shifts.",
+  "metric": "CLS",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Use the Layout Shift track in DevTools or the culprits audit.",
+  "fix": "List each shifting element and its cause.",
+  "verify": "Every large shift has a recorded cause.",
+  "code": "new PerformanceObserver(l => l.getEntries().filter(e => !e.hadRecentInput)\n  .forEach(e => console.log(e.value, e.sources))).observe({ type: 'layout-shift', buffered: true });",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [
+   "cls-culprits-insight",
+   "layout-shifts"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CLS-02",
+  "title": "Set width and height on images",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Give every image intrinsic dimensions.",
+  "why": "The browser can reserve space before the file arrives.",
+  "metric": "CLS",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Run the unsized images audit.",
+  "fix": "Add width and height and keep CSS height: auto.",
+  "verify": "No shift when images load.",
+  "code": "<img src=\"a.webp\" width=\"800\" height=\"450\" alt=\"...\">",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [
+   "unsized-images",
+   "cls-culprits-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CLS-03",
+  "title": "Reserve space for video and iframes",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Set dimensions or an aspect ratio for embeds.",
+  "why": "Late sizing pushes content down.",
+  "metric": "CLS",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Watch embeds load on a throttled connection.",
+  "fix": "Use aspect-ratio on a wrapper.",
+  "verify": "Embeds appear without moving text.",
+  "code": "iframe { width: 100%; aspect-ratio: 16 / 9; }",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [
+   "cls-culprits-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CLS-04",
+  "title": "Reserve space for advertising slots",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Give ad containers a minimum height.",
+  "why": "Ads that resize are a common cause of large shifts.",
+  "metric": "CLS",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Record loads with ads enabled.",
+  "fix": "Set min-height for the most common size and avoid collapsing empty slots.",
+  "verify": "Shifts around ad slots stop.",
+  "code": ".ad-slot { min-height: 250px; }",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CLS-05",
+  "title": "Show cookie banners without pushing content",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Overlay consent banners instead of inserting them at the top.",
+  "why": "Inserted banners move the whole page.",
+  "metric": "CLS",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Load in a private window.",
+  "fix": "Use a fixed position at the bottom.",
+  "verify": "No shift when the banner appears.",
+  "code": ".consent { position: fixed; inset: auto 0 0 0; }",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CLS-06",
+  "title": "Do not insert content above existing content",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Avoid late notices, promos and related blocks above what is being read.",
+  "why": "Content moving without input counts against CLS.",
+  "metric": "CLS",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for elements injected after load.",
+  "fix": "Reserve their space or place them below, or insert only after a user action.",
+  "verify": "No unexpected movement.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [
+   "cls-culprits-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CLS-07",
+  "title": "Match fallback font metrics",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Adjust the fallback font so the swap barely changes layout.",
+  "why": "A font swap can reflow whole paragraphs.",
+  "metric": "CLS",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Compare text before and after the web font loads.",
+  "fix": "Use size-adjust and ascent-override on a fallback face.",
+  "verify": "Lines do not rewrap on swap.",
+  "code": "@font-face { font-family: \"Fallback\"; src: local(\"Arial\"); size-adjust: 104%; ascent-override: 92%; }",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [
+   "cls-culprits-insight",
+   "font-display-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CLS-08",
+  "title": "Animate movement with transform",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Do not animate top, left, margin or height for visual movement.",
+  "why": "Layout animations register as shifts.",
+  "metric": "CLS",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Run the non-composited animations audit.",
+  "fix": "Use transform: translate or scale.",
+  "verify": "Animations no longer create layout shift entries.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [
+   "non-composited-animations"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "CLS-09",
+  "title": "Reserve space for client-rendered components",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Give skeletons the same size as the final content.",
+  "why": "Late data changes the height of the page.",
+  "metric": "CLS",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html"
+  ],
+  "identify": "Watch loading states on a slow connection.",
+  "fix": "Set stable minimum heights on containers.",
+  "verify": "Content replaces the skeleton without movement.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CLS-10",
+  "title": "Keep sticky headers from resizing the page",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Changing header height on scroll should not move content.",
+  "why": "Resizing headers shift everything below.",
+  "metric": "CLS",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Scroll slowly and watch the content.",
+  "fix": "Use transform for the shrink effect or keep a placeholder.",
+  "verify": "No shift entries while scrolling.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CLS-11",
+  "title": "Reserve space for product galleries",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Fix the gallery area before its script runs.",
+  "why": "Galleries often jump from a stacked list to a slider.",
+  "metric": "CLS",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "woo",
+   "shopify",
+   "magento"
+  ],
+  "identify": "Load a product page on a throttled connection.",
+  "fix": "Set an aspect ratio and hide inactive slides in CSS.",
+  "verify": "The gallery does not jump.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CLS-12",
+  "title": "Load critical CSS before content renders",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Layout styles must be present at first paint.",
+  "why": "Late stylesheets restyle visible content.",
+  "metric": "CLS",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for a flash of unstyled or re-laid content.",
+  "fix": "Include layout rules in critical CSS or a blocking stylesheet.",
+  "verify": "No restyle shift on load.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CLS-13",
+  "title": "Check shifts after the initial load",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Scroll and use the page while measuring.",
+  "why": "CLS covers the whole visit, not only loading.",
+  "metric": "CLS",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Compare field CLS with lab CLS; field is often higher.",
+  "fix": "Fix shifts from infinite scroll, lazy blocks and tabs.",
+  "verify": "Field CLS moves toward the lab value.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CLS-14",
+  "title": "Keep single-page route changes stable",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Keep space while the next view loads after a click.",
+  "why": "Shifts more than 500 ms after input are counted.",
+  "metric": "CLS",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "nextjs",
+   "react",
+   "vue",
+   "angular"
+  ],
+  "identify": "Navigate between views on a slow connection.",
+  "fix": "Keep the previous view or a same-size skeleton until ready.",
+  "verify": "No shift after navigation.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "CLS-15",
+  "title": "Keep pages eligible for back/forward cache",
+  "category": "cls",
+  "categoryName": "Cumulative Layout Shift",
+  "description": "Let the browser restore pages instantly on back navigation.",
+  "why": "A restored page avoids reload shifts and waits.",
+  "metric": "CLS",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Use the Back/forward cache test in DevTools.",
+  "fix": "Remove unload listeners and close blocking connections.",
+  "verify": "The test reports a successful restore.",
+  "code": "",
+  "reference": "https://web.dev/articles/bfcache",
+  "audits": [
+   "bf-cache"
+  ],
+  "verification": "Automated hint available"
+ }
+]

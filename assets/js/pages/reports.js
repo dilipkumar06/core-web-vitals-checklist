@@ -1,0 +1,50 @@
+import { $, el, state, persist, download, announce } from '../common.js';
+import * as report from '../lib/report.js';
+import { toPDF } from '../lib/pdf.js';
+import { recommend } from '../lib/recommend.js';
+import { progress } from '../lib/store.js';
+
+const checks = await (await fetch('../data/checklists/all.json')).json();
+const form = $('#report-form');
+const history = state().history;
+form.elements.result.append(...history.map((h, i) => el('option', { value: i }, `${h.url} | ${h.strategy} | ${new Date(h.date).toLocaleString()}`)).reverse());
+if (history.length) form.elements.result.value = history.length - 1;
+form.elements.brand.value = state().brand.name ?? '';
+form.elements.note.value = state().brand.note ?? '';
+
+function current() {
+  const i = form.elements.result.value;
+  const result = i === '' ? null : history[Number(i)];
+  const previous = result && history.filter((h) => h.url === result.url && h.strategy === result.strategy && h.date < result.date).sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+  const device = form.elements.device.value;
+  const project = state().projects[state().current];
+  return report.build({
+    result, previous,
+    recommendations: result && recommend(result, checks),
+    checklist: device ? { ...progress(checks, project.items[device]), device: `${device} (${project.name})` } : null,
+    brand: { name: form.elements.brand.value.trim(), note: form.elements.note.value.trim() },
+  });
+}
+
+function preview() {
+  // bodyHTML escapes every value it receives.
+  $('#preview').innerHTML = report.bodyHTML(current());
+  state().brand = { name: form.elements.brand.value, note: form.elements.note.value };
+  persist();
+}
+
+const FORMATS = {
+  pdf: [toPDF, 'application/pdf'], csv: [report.toCSV, 'text/csv'], json: [report.toJSON, 'application/json'],
+  md: [report.toMarkdown, 'text/markdown'], html: [report.toHTML, 'text/html'],
+};
+form.addEventListener('input', preview);
+form.addEventListener('submit', (e) => e.preventDefault());
+form.addEventListener('click', (e) => {
+  const format = e.target.dataset.format;
+  if (!format) return;
+  if (format === 'print') return print();
+  const [make, type] = FORMATS[format];
+  download(`core-web-vitals-report.${format}`, make(current()), type);
+  announce(`${format.toUpperCase()} report created.`);
+});
+preview();

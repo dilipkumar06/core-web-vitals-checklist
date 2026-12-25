@@ -1,0 +1,173 @@
+[
+ {
+  "id": "FONT-01",
+  "title": "Set font-display on every web font",
+  "category": "font",
+  "categoryName": "Font optimisation",
+  "description": "Choose swap or optional so text is not invisible.",
+  "why": "Hidden text delays reading and LCP.",
+  "metric": "LCP, CLS",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Run the font display audit.",
+  "fix": "Add font-display to each @font-face.",
+  "verify": "Text is visible during font loading.",
+  "code": "@font-face { font-family: Site; src: url(site.woff2) format(\"woff2\"); font-display: swap; }",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [
+   "font-display-insight",
+   "font-display"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "FONT-02",
+  "title": "Preload only the critical font",
+  "category": "font",
+  "categoryName": "Font optimisation",
+  "description": "Preload the one or two files used above the fold.",
+  "why": "It shortens the font swap.",
+  "metric": "LCP, CLS",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "See which fonts the first view uses.",
+  "fix": "Preload with crossorigin.",
+  "verify": "The font is requested early and once.",
+  "code": "<link rel=\"preload\" href=\"/f/site.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "FONT-03",
+  "title": "Use WOFF2",
+  "category": "font",
+  "categoryName": "Font optimisation",
+  "description": "Serve fonts as WOFF2.",
+  "why": "It has the best compression for fonts.",
+  "metric": "LCP, CLS",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check font file extensions.",
+  "fix": "Convert TTF or OTF files.",
+  "verify": "Only WOFF2 is requested.",
+  "code": "",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "FONT-04",
+  "title": "Subset fonts",
+  "category": "font",
+  "categoryName": "Font optimisation",
+  "description": "Include only the scripts and characters you need.",
+  "why": "Full families carry unused glyphs.",
+  "metric": "LCP, CLS",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Check font file sizes.",
+  "fix": "Create subsets with unicode-range while keeping supported languages.",
+  "verify": "Files are smaller and no glyphs are missing.",
+  "code": "",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "FONT-05",
+  "title": "Limit families and weights",
+  "category": "font",
+  "categoryName": "Font optimisation",
+  "description": "Use few fonts and weights, or a variable font when smaller.",
+  "why": "Each file costs a request and bytes.",
+  "metric": "LCP, CLS",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Count font requests.",
+  "fix": "Remove unused weights.",
+  "verify": "Fewer font files load.",
+  "code": "",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "FONT-06",
+  "title": "Consider system font stacks",
+  "category": "font",
+  "categoryName": "Font optimisation",
+  "description": "Use installed fonts where brand allows.",
+  "why": "No font download or swap at all.",
+  "metric": "LCP, CLS",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Ask whether a custom font adds value.",
+  "fix": "Apply a system stack.",
+  "verify": "No font requests for body text.",
+  "code": "body { font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; }",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "FONT-07",
+  "title": "Self-host fonts where licensing allows",
+  "category": "font",
+  "categoryName": "Font optimisation",
+  "description": "Serve fonts from your own origin.",
+  "why": "It removes extra connections.",
+  "metric": "LCP, CLS",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Look for third-party font hosts.",
+  "fix": "Host the files and keep licence terms.",
+  "verify": "No external font origin remains.",
+  "code": "",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "FONT-08",
+  "title": "Avoid icon fonts",
+  "category": "font",
+  "categoryName": "Font optimisation",
+  "description": "Replace icon fonts with inline SVG.",
+  "why": "Icon fonts load many unused glyphs and can flash.",
+  "metric": "LCP, CLS",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Search for icon font files.",
+  "fix": "Use only the SVG icons needed.",
+  "verify": "The icon font request is gone.",
+  "code": "",
+  "reference": "https://web.dev/articles/font-best-practices",
+  "audits": [],
+  "verification": "Manual"
+ }
+]
