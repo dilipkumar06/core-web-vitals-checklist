@@ -1,0 +1,22 @@
+const w = 'https://web.dev/articles/';
+export const REFS = {
+  lcp: w + 'optimize-lcp', inp: w + 'optimize-inp', cls: w + 'optimize-cls', ttfb: w + 'optimize-ttfb',
+  vitals: w + 'vitals', threshold: w + 'defining-core-web-vitals-thresholds',
+  longtasks: w + 'optimize-long-tasks', input: w + 'optimize-input-delay', dom: w + 'dom-size-and-interactivity',
+  preload: w + 'preload-critical-assets', priority: w + 'fetch-priority', lazy: w + 'browser-level-image-lazy-loading',
+  responsive: w + 'serve-responsive-images', formats: w + 'choose-the-right-image-format',
+  fonts: w + 'font-best-practices', defer: w + 'critical-rendering-path', criticalcss: w + 'extract-critical-css',
+  thirdparty: w + 'optimizing-content-efficiency-loading-third-party-javascript',
+  httpcache: w + 'http-cache', cdn: w + 'content-delivery-networks', bfcache: w + 'bfcache',
+  text: w + 'reduce-network-payloads-using-text-compression', split: w + 'reduce-javascript-payloads-with-code-splitting',
+  fieldlab: w + 'lab-and-field-data-differences', rum: 'https://github.com/GoogleChrome/web-vitals',
+  crux: 'https://developer.chrome.com/docs/crux', lighthouse: 'https://developer.chrome.com/docs/lighthouse/overview',
+  lhci: 'https://github.com/GoogleChrome/lighthouse-ci', psi: 'https://developers.google.com/speed/docs/insights/v5/get-started',
+  devtools: 'https://developer.chrome.com/docs/devtools/performance/overview',
+  speculation: 'https://developer.chrome.com/docs/web-platform/prerender-pages',
+  wp: 'https://developer.wordpress.org/advanced-administration/performance/optimization/',
+  wpcache: 'https://developer.wordpress.org/advanced-administration/performance/cache/',
+  wpscripts: 'https://developer.wordpress.org/reference/functions/wp_enqueue_script/',
+  woo: 'https://developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/',
+  search: 'https://developers.google.com/search/docs/appearance/core-web-vitals',
+};
