@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Core Web Vitals Toolkit",
+  "version": "1.0.0",
+  "description": "Check load and layout measurements of the current page and track critical Core Web Vitals checks.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": { "default_popup": "popup.html" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

@@ -1,0 +1,14 @@
+# Copy to .github/workflows/ in your own project and copy lighthouserc.json to its root.
+name: Lighthouse CI
+on: [pull_request]
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npx --yes @lhci/cli@0.18 autorun
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: lighthouse-report, path: lhci-report }

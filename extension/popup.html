@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Core Web Vitals Toolkit</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<h1>Core Web Vitals</h1>
+<p id="page"></p>
+<button id="measure" type="button">Measure this page</button>
+<p id="message" role="status"></p>
+<table id="results" hidden><thead><tr><th scope="col">Metric</th><th scope="col">This load</th><th scope="col">Rating</th></tr></thead><tbody></tbody></table>
+<p class="note">Values describe this one visit in your browser. They are not field data. INP is listed only if you interacted and the browser recorded it.</p>
+<ul class="links">
+<li><a id="psi" target="_blank" rel="noopener">Open in PageSpeed Insights</a></li>
+<li><a id="analyzer" target="_blank" rel="noopener">Open in the toolkit analyzer</a></li>
+<li><a href="https://dilipkumar06.github.io/core-web-vitals-checklist/pages/docs.html#thresholds" target="_blank" rel="noopener">Thresholds reference</a></li>
+</ul>
+<h2>Critical checks</h2>
+<ul id="checks"></ul>
+<button id="export" type="button">Export findings</button>
+<script src="popup.js" type="module"></script>
+</body>
+</html>
