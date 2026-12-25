@@ -1,0 +1,350 @@
+[
+ {
+  "id": "WP-01",
+  "title": "Record a baseline before changing WordPress",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Measure key templates and take a backup.",
+  "why": "Without a baseline you cannot tell whether a change helped.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "No earlier results are saved.",
+  "fix": "Save results for home, post, page and archive.",
+  "verify": "A baseline exists with date and device.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-02",
+  "title": "Use one page caching solution",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Enable host or plugin page caching, not several at once.",
+  "why": "Overlapping caches cause stale or broken pages.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "List active cache plugins and host features.",
+  "fix": "Keep one and configure exclusions.",
+  "verify": "Logged-out requests are cache hits.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/cache/",
+  "audits": [
+   "server-response-time",
+   "document-latency-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WP-03",
+  "title": "Add a persistent object cache when queries repeat",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Store database results in Redis or Memcached if the host offers it.",
+  "why": "It helps uncached and logged-in requests.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Check Site Health for the object cache note.",
+  "fix": "Enable the host supported drop-in.",
+  "verify": "Query time falls on dynamic pages.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/cache/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-04",
+  "title": "Audit plugins by their front-end cost",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Find plugins that add scripts, styles or queries to every page.",
+  "why": "Plugin count matters less than what each one loads.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Use Query Monitor and the network panel.",
+  "fix": "Remove or replace costly plugins and load assets only where used.",
+  "verify": "Fewer assets and queries per page.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-05",
+  "title": "Dequeue unused plugin assets per template",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Stop assets loading on pages that do not use the feature.",
+  "why": "Unused files slow every page.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Look for form or slider files on pages without them.",
+  "fix": "Dequeue conditionally and test.",
+  "verify": "Assets load only where needed.",
+  "code": "add_action('wp_enqueue_scripts', function () {\n  if (!is_page('contact')) { wp_dequeue_style('contact-form-7'); wp_dequeue_script('contact-form-7'); }\n}, 100);",
+  "reference": "https://developer.wordpress.org/reference/functions/wp_enqueue_script/",
+  "audits": [
+   "unused-javascript",
+   "unused-css-rules"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WP-06",
+  "title": "Register scripts with a loading strategy",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Use defer or async arguments available since WordPress 6.3.",
+  "why": "It removes blocking without editing markup.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Find blocking theme scripts in the head.",
+  "fix": "Pass a strategy when enqueuing.",
+  "verify": "Scripts carry defer and features still work.",
+  "code": "wp_enqueue_script('theme', $url, [], '1.0', ['strategy' => 'defer', 'in_footer' => true]);",
+  "reference": "https://developer.wordpress.org/reference/functions/wp_enqueue_script/",
+  "audits": [
+   "render-blocking-insight",
+   "render-blocking-resources"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WP-07",
+  "title": "Use a lightweight theme",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Choose a theme that ships little CSS and script by default.",
+  "why": "The theme sets the floor for every page.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "High",
+  "difficulty": "Hard",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Test a plain page with plugins off.",
+  "fix": "Remove unused features or move to a leaner theme on staging.",
+  "verify": "A blank page loads few assets.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-08",
+  "title": "Control page builder output",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Reduce nested containers, widgets and global assets.",
+  "why": "Builders can create very large DOM trees.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "High",
+  "difficulty": "Hard",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Check DOM size on builder pages.",
+  "fix": "Simplify layouts and enable the builder asset optimisations.",
+  "verify": "DOM size and CSS fall.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [
+   "dom-size-insight",
+   "dom-size"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WP-09",
+  "title": "Check that core lazy loading skips the LCP image",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Make sure the first content image is not lazy loaded.",
+  "why": "Some themes and plugins override core behaviour.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Inspect the hero image attributes.",
+  "fix": "Exclude it and set fetchpriority high.",
+  "verify": "The hero has no loading=\"lazy\".",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [
+   "lcp-lazy-loaded",
+   "lcp-discovery-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WP-10",
+  "title": "Generate correct image sizes",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Register sizes that match theme layouts.",
+  "why": "WordPress can then pick suitable files in srcset.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Compare displayed and file dimensions.",
+  "fix": "Define sizes and regenerate thumbnails.",
+  "verify": "Served files match slots.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [
+   "image-delivery-insight",
+   "uses-responsive-images"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WP-11",
+  "title": "Disable unused front-end extras",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Remove features such as emoji scripts if not needed.",
+  "why": "Small savings on every page add up.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Look for extra inline and external scripts.",
+  "fix": "Disable with a small snippet or plugin and test.",
+  "verify": "The extra requests disappear.",
+  "code": "remove_action('wp_head', 'print_emoji_detection_script', 7);\nremove_action('wp_print_styles', 'print_emoji_styles');",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-12",
+  "title": "Clean up expired data and revisions",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Remove old transients and excess revisions after a backup.",
+  "why": "Very large tables slow queries.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Low",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Check table sizes.",
+  "fix": "Clean on a schedule and limit revisions.",
+  "verify": "Database size falls.",
+  "code": "define('WP_POST_REVISIONS', 10);",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-13",
+  "title": "Run scheduled tasks from the server",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Trigger WP-Cron from system cron on busy sites.",
+  "why": "Visitor requests no longer carry scheduled work.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Look for slow requests that spawn cron.",
+  "fix": "Disable request-based cron only after adding a server job.",
+  "verify": "Scheduled tasks still run on time.",
+  "code": "define('DISABLE_WP_CRON', true);",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-14",
+  "title": "Reduce Heartbeat and admin-ajax load",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Limit frequent background requests.",
+  "why": "They use server capacity needed by visitors.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "Low",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Check logs for admin-ajax volume.",
+  "fix": "Reduce frequency and replace front-end admin-ajax use where possible.",
+  "verify": "Server load from these calls falls.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WP-15",
+  "title": "Keep core, theme and plugins updated",
+  "category": "wp",
+  "categoryName": "WordPress",
+  "description": "Apply updates after testing.",
+  "why": "Releases often include performance and security fixes.",
+  "metric": "LCP, INP, TTFB",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo"
+  ],
+  "identify": "Review the updates screen.",
+  "fix": "Update on staging, then live, with a backup.",
+  "verify": "Versions are current and pages work.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ }
+]

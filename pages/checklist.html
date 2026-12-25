@@ -1,0 +1,1562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://www.googleapis.com; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Core Web Vitals checklist with 145 checks</title>
+<meta name="description" content="Interactive Core Web Vitals checklist covering LCP, INP, CLS, server response, images, CSS, JavaScript, fonts, caching, WordPress and WooCommerce.">
+<link rel="canonical" href="https://dilipkumar06.github.io/core-web-vitals-checklist/pages/checklist.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Core Web Vitals checklist with 145 checks">
+<meta property="og:description" content="Interactive Core Web Vitals checklist covering LCP, INP, CLS, server response, images, CSS, JavaScript, fonts, caching, WordPress and WooCommerce.">
+<meta property="og:url" content="https://dilipkumar06.github.io/core-web-vitals-checklist/pages/checklist.html">
+<meta property="og:image" content="https://dilipkumar06.github.io/core-web-vitals-checklist/assets/images/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="../assets/js/theme.js"></script>
+<script type="module" src="../assets/js/pages/checklist.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="logo" href="../"><img src="../assets/icons/favicon.svg" alt="" width="20" height="20"> Core Web Vitals Toolkit</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="../pages/analyzer.html">Analyzer</a></li><li><a href="../pages/checklist.html" aria-current="page">Checklist</a></li><li><a href="../pages/platforms.html">Platforms</a></li><li><a href="../pages/compare.html">Compare</a></li><li><a href="../pages/budget.html">Budget</a></li><li><a href="../pages/reports.html">Reports</a></li><li><a href="../pages/docs.html">Docs</a></li></ul></nav>
+<button id="theme" type="button">Theme</button>
+</header>
+<main id="main">
+<div id="status" role="status" aria-live="polite"></div>
+<noscript><p class="notice">The interactive tools need JavaScript. The reference content is readable without it.</p></noscript>
+<h1>Checklist</h1>
+<p>145 checks. Progress is saved in this browser. Completion is a record of work done, not a performance score.</p>
+<section class="panel" aria-labelledby="proj-h"><h2 id="proj-h">Project</h2>
+<div class="row"><label>Website<select id="project"></select></label><label>New website name<input id="project-name" maxlength="80"></label>
+<button type="button" id="new-project">Add</button><button type="button" id="delete-project">Delete</button></div>
+<p><progress id="overall" max="100" value="0" aria-label="Checklist completion"></progress> <span id="overall-text">0 completed</span></p>
+<details><summary>Critical checks still open (<span id="critical-count">0</span>)</summary><ul id="critical"></ul></details>
+<div class="row"><button type="button" id="copy">Copy shown</button><button type="button" id="export">Export data</button>
+<label>Import data<input type="file" id="import" accept=".json,application/json"></label>
+<button type="button" data-reset="all">Reset all</button></div></section>
+<form id="filters" class="row filters" aria-label="Filter checks">
+<label>Checklist for<select name="device"><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select></label>
+<label>Search<input type="search" name="q"></label>
+<label>Category<select name="category"><option value="">All</option><option value="lcp">Largest Contentful Paint</option><option value="inp">Interaction to Next Paint</option><option value="cls">Cumulative Layout Shift</option><option value="ttfb">Server response and TTFB</option><option value="img">Image optimisation</option><option value="code">CSS and JavaScript</option><option value="font">Font optimisation</option><option value="cache">Caching and CDN</option><option value="wp">WordPress</option><option value="woo">WooCommerce</option><option value="test">Testing and monitoring</option></select></label>
+<label>Priority<select name="priority"><option value="">All</option><option value="Critical">Critical</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></label>
+<label>Platform<select name="platform"><option value="">All</option><option value="wp">WordPress</option><option value="woo">WooCommerce</option><option value="shopify">Shopify</option><option value="magento">Magento / Adobe Commerce</option><option value="nextjs">Next.js</option><option value="react">React</option><option value="vue">Vue.js</option><option value="angular">Angular</option><option value="webflow">Webflow</option><option value="wix">Wix</option><option value="squarespace">Squarespace</option><option value="html">Custom HTML, CSS and JavaScript</option><option value="php">PHP websites</option></select></label>
+<label>Difficulty<select name="difficulty"><option value="">All</option><option value="Easy">Easy</option><option value="Moderate">Moderate</option><option value="Hard">Hard</option></select></label>
+<label>Status<select name="status"><option value="">All</option><option value="pending">Pending</option><option value="progress">In progress</option><option value="done">Completed</option><option value="na">Not applicable</option></select></label>
+<button type="reset">Clear filters</button></form>
+<p id="count" role="status"></p>
+<p id="empty" class="notice" hidden>No checks match these filters.</p>
+<section class="category" aria-labelledby="cat-lcp">
+<div class="cat-head"><h2 id="cat-lcp">Largest Contentful Paint</h2><span data-progress="lcp"></span><button type="button" data-reset="lcp">Reset category</button></div>
+<article class="check" id="LCP-01">
+<div class="check-head"><h3>LCP-01 Identify the LCP element on each key template</h3><span class="tag p-critical">Critical</span><span class="tag">Easy</span></div>
+<p>Find which element is measured as LCP on home, listing, product and article pages.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-01</span></summary><dl>
+<dt>Why it matters</dt><dd>Every LCP fix depends on knowing which element is slow.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Run PageSpeed Insights or record a load in the DevTools Performance panel and read the LCP marker.</dd><dt>Fix</dt><dd>Note the element per template and aim later fixes at it.<pre tabindex="0"><code>new PerformanceObserver(list =&gt; {
+  for (const e of list.getEntries()) console.log(e.startTime, e.element);
+}).observe({ type: &#39;largest-contentful-paint&#39;, buffered: true });</code></pre></dd>
+<dt>Verify</dt><dd>Each template has a recorded LCP element and value.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-lcp" rel="noopener">web.dev/articles/optimize-lcp</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-02">
+<div class="check-head"><h3>LCP-02 Break LCP into its four subparts</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Split LCP into TTFB, resource load delay, resource load duration and element render delay.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-02</span></summary><dl>
+<dt>Why it matters</dt><dd>The largest subpart shows where time is really lost.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Use the LCP breakdown in PageSpeed Insights or DevTools.</dd><dt>Fix</dt><dd>Work on the largest delay first; the two delay subparts should be near zero.</dd>
+<dt>Verify</dt><dd>The targeted subpart drops in a repeat test.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-lcp" rel="noopener">web.dev/articles/optimize-lcp</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-03">
+<div class="check-head"><h3>LCP-03 Make the LCP resource discoverable in the HTML</h3><span class="tag p-critical">Critical</span><span class="tag">Moderate</span></div>
+<p>The LCP image URL should appear in the initial HTML as src or srcset.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-03</span></summary><dl>
+<dt>Why it matters</dt><dd>Images added by scripts or CSS are found late.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>View page source and search for the LCP image URL.</dd><dt>Fix</dt><dd>Use an img element in server HTML, or preload the image if it must stay in CSS.</dd>
+<dt>Verify</dt><dd>The request starts early in the network waterfall.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-lcp" rel="noopener">web.dev/articles/optimize-lcp</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-04">
+<div class="check-head"><h3>LCP-04 Do not lazy load the LCP image</h3><span class="tag p-critical">Critical</span><span class="tag">Easy</span></div>
+<p>Remove loading=&quot;lazy&quot; and script-based lazy loading from the LCP image.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-04</span></summary><dl>
+<dt>Why it matters</dt><dd>Lazy loading delays the request until layout.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Inspect the LCP element for loading=&quot;lazy&quot; or data-src.</dd><dt>Fix</dt><dd>Remove the attribute and exclude the image from lazy-load plugins.<pre tabindex="0"><code>&lt;img src=&quot;hero.webp&quot; width=&quot;1200&quot; height=&quot;600&quot; alt=&quot;...&quot; fetchpriority=&quot;high&quot;&gt;</code></pre></dd>
+<dt>Verify</dt><dd>The image is requested with the first batch of resources.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/browser-level-image-lazy-loading" rel="noopener">web.dev/articles/browser-level-image-lazy-loading</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-05">
+<div class="check-head"><h3>LCP-05 Set high fetch priority on the LCP image</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Add fetchpriority=&quot;high&quot; to the single most important image.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-05</span></summary><dl>
+<dt>Why it matters</dt><dd>Browsers start images at low priority by default.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Check the Priority column for the image request in DevTools.</dd><dt>Fix</dt><dd>Add fetchpriority=&quot;high&quot; to that image only.<pre tabindex="0"><code>&lt;img src=&quot;hero.webp&quot; alt=&quot;...&quot; fetchpriority=&quot;high&quot;&gt;</code></pre></dd>
+<dt>Verify</dt><dd>The request shows High priority and starts sooner.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/fetch-priority" rel="noopener">web.dev/articles/fetch-priority</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-06">
+<div class="check-head"><h3>LCP-06 Preload late-discovered LCP images</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Preload an LCP image that is referenced from CSS or injected by script.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-06</span></summary><dl>
+<dt>Why it matters</dt><dd>A preload moves discovery to the start of the load.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Look for a long resource load delay with the image referenced outside HTML.</dd><dt>Fix</dt><dd>Add a preload with matching imagesrcset and imagesizes.<pre tabindex="0"><code>&lt;link rel=&quot;preload&quot; as=&quot;image&quot; href=&quot;hero.webp&quot; fetchpriority=&quot;high&quot;&gt;</code></pre></dd>
+<dt>Verify</dt><dd>Load delay falls and the image downloads once only.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/preload-critical-assets" rel="noopener">web.dev/articles/preload-critical-assets</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-07">
+<div class="check-head"><h3>LCP-07 Avoid CSS background images for the hero</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Use an img or picture element rather than background-image for meaningful hero art.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-07</span></summary><dl>
+<dt>Why it matters</dt><dd>CSS images wait for the stylesheet before they can be requested.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Check computed styles of the LCP element for background-image.</dd><dt>Fix</dt><dd>Replace with a positioned img using object-fit: cover.</dd>
+<dt>Verify</dt><dd>The LCP element is an img found by the preload scanner.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-lcp" rel="noopener">web.dev/articles/optimize-lcp</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-08">
+<div class="check-head"><h3>LCP-08 Keep the hero out of carousels and sliders</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Sliders often render the first slide with script and load hidden slides too.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-08</span></summary><dl>
+<dt>Why it matters</dt><dd>Script-built heroes delay rendering.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Watch for the LCP element appearing only after the slider script runs.</dd><dt>Fix</dt><dd>Use a static hero, or render the first slide in HTML and lazy load the rest.</dd>
+<dt>Verify</dt><dd>LCP render delay drops.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-lcp" rel="noopener">web.dev/articles/optimize-lcp</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-09">
+<div class="check-head"><h3>LCP-09 Do not hide the LCP element with entrance animations</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Elements that start at opacity 0 count only once they become visible.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-09</span></summary><dl>
+<dt>Why it matters</dt><dd>Fade-in effects add their delay straight to LCP.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Look for animation classes on headings and hero images.</dd><dt>Fix</dt><dd>Remove entrance animations above the fold.</dd>
+<dt>Verify</dt><dd>LCP time moves close to First Contentful Paint.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-lcp" rel="noopener">web.dev/articles/optimize-lcp</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-10">
+<div class="check-head"><h3>LCP-10 Avoid client-side rendering for main content</h3><span class="tag p-critical">Critical</span><span class="tag">Hard</span></div>
+<p>Server render or statically generate the content that becomes LCP.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-10</span></summary><dl>
+<dt>Why it matters</dt><dd>Waiting for JavaScript to build the page adds download and execution time.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript</dd>
+<dt>Identify</dt><dd>Disable JavaScript and check whether the main content still appears.</dd><dt>Fix</dt><dd>Use server rendering or static generation for landing and content pages.</dd>
+<dt>Verify</dt><dd>Main content is present in the HTML response.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-lcp" rel="noopener">web.dev/articles/optimize-lcp</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-11">
+<div class="check-head"><h3>LCP-11 Remove render-blocking stylesheets above the fold needs</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Trim the CSS that must download before anything can paint.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-11</span></summary><dl>
+<dt>Why it matters</dt><dd>Blocking CSS delays every paint including LCP.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Review the render-blocking audit.</dd><dt>Fix</dt><dd>Inline small critical CSS and load non-critical files without blocking.</dd>
+<dt>Verify</dt><dd>Render-blocking time falls with no flash of unstyled content.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/extract-critical-css" rel="noopener">web.dev/articles/extract-critical-css</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-12">
+<div class="check-head"><h3>LCP-12 Defer parser-blocking scripts in the head</h3><span class="tag p-critical">Critical</span><span class="tag">Easy</span></div>
+<p>Scripts without defer or async stop HTML parsing.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-12</span></summary><dl>
+<dt>Why it matters</dt><dd>Parsing pauses delay discovery and rendering.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Search the head for script tags lacking defer, async or type=&quot;module&quot;.</dd><dt>Fix</dt><dd>Add defer to scripts that are not needed for first paint.<pre tabindex="0"><code>&lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;</code></pre></dd>
+<dt>Verify</dt><dd>The scripts no longer appear as render blocking.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/critical-rendering-path" rel="noopener">web.dev/articles/critical-rendering-path</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-13">
+<div class="check-head"><h3>LCP-13 Avoid CSS @import chains</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>@import makes the browser discover stylesheets one after another.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-13</span></summary><dl>
+<dt>Why it matters</dt><dd>Sequential requests lengthen the critical path.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Search CSS files for @import.</dd><dt>Fix</dt><dd>Use link elements or bundle the files.</dd>
+<dt>Verify</dt><dd>Stylesheets download in parallel.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/critical-rendering-path" rel="noopener">web.dev/articles/critical-rendering-path</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-14">
+<div class="check-head"><h3>LCP-14 Preconnect to the origin serving the LCP resource</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Warm up the connection when the LCP asset comes from another host.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-14</span></summary><dl>
+<dt>Why it matters</dt><dd>DNS, TCP and TLS setup can cost hundreds of milliseconds.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Check the LCP request for a long initial connection.</dd><dt>Fix</dt><dd>Add rel=&quot;preconnect&quot;, or serve the asset from the page origin.<pre tabindex="0"><code>&lt;link rel=&quot;preconnect&quot; href=&quot;https://cdn.example.com&quot;&gt;</code></pre></dd>
+<dt>Verify</dt><dd>Connection time on the request disappears.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-lcp" rel="noopener">web.dev/articles/optimize-lcp</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-15">
+<div class="check-head"><h3>LCP-15 Self-host critical assets where practical</h3><span class="tag p-low">Low</span><span class="tag">Moderate</span></div>
+<p>Serve the hero image and critical CSS from your own origin or CDN.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-15</span></summary><dl>
+<dt>Why it matters</dt><dd>Each extra origin adds connection cost.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>List origins used before LCP.</dd><dt>Fix</dt><dd>Move critical files to the main origin.</dd>
+<dt>Verify</dt><dd>Fewer origins appear before the LCP marker.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-lcp" rel="noopener">web.dev/articles/optimize-lcp</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-16">
+<div class="check-head"><h3>LCP-16 Make sure text LCP is not blocked by web fonts</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>A text LCP element stays invisible while a blocking font loads.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-16</span></summary><dl>
+<dt>Why it matters</dt><dd>Invisible text delays the measured paint.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Check whether the LCP element is text using a web font.</dd><dt>Fix</dt><dd>Set font-display: swap or optional and preload the key font.</dd>
+<dt>Verify</dt><dd>Text paints with the fallback or preloaded font immediately.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/font-best-practices" rel="noopener">web.dev/articles/font-best-practices</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-17">
+<div class="check-head"><h3>LCP-17 Remove client-side A/B test hiding</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Anti-flicker snippets hide the page until a test script loads.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-17</span></summary><dl>
+<dt>Why it matters</dt><dd>The hidden time is added to LCP.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Look for snippets that set body opacity to 0.</dd><dt>Fix</dt><dd>Run experiments server side or remove the hiding snippet.</dd>
+<dt>Verify</dt><dd>First paint and LCP happen without the artificial wait.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-lcp" rel="noopener">web.dev/articles/optimize-lcp</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-18">
+<div class="check-head"><h3>LCP-18 Keep the LCP image out of consent and popup walls</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Large overlays can become the LCP element or block the real one.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-18</span></summary><dl>
+<dt>Why it matters</dt><dd>A late popup can push LCP much later.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Check whether the LCP element is a banner or modal.</dd><dt>Fix</dt><dd>Keep banners compact and load them without covering main content.</dd>
+<dt>Verify</dt><dd>The LCP element is page content.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-lcp" rel="noopener">web.dev/articles/optimize-lcp</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-19">
+<div class="check-head"><h3>LCP-19 Use a poster image for hero video</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Give above-the-fold videos an optimised poster.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-19</span></summary><dl>
+<dt>Why it matters</dt><dd>Without a poster the first frame must download before painting.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Inspect hero video elements for a poster attribute.</dd><dt>Fix</dt><dd>Add a compressed poster and consider preload=&quot;none&quot; for non-autoplay video.<pre tabindex="0"><code>&lt;video poster=&quot;poster.webp&quot; width=&quot;1200&quot; height=&quot;600&quot; preload=&quot;none&quot; controls&gt;&lt;/video&gt;</code></pre></dd>
+<dt>Verify</dt><dd>The poster paints early and LCP improves.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-lcp" rel="noopener">web.dev/articles/optimize-lcp</a></dd></dl></details>
+</article>
+<article class="check" id="LCP-20">
+<div class="check-head"><h3>LCP-20 Prerender likely next pages with care</h3><span class="tag p-low">Low</span><span class="tag">Moderate</span></div>
+<p>Speculation rules can prepare a likely next navigation.</p>
+<details><summary>How to check and fix<span class="sr"> LCP-20</span></summary><dl>
+<dt>Why it matters</dt><dd>A prerendered page can show its LCP almost instantly.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Find high-probability journeys in analytics.</dd><dt>Fix</dt><dd>Add conservative speculation rules and exclude actions such as logout or add to cart.<pre tabindex="0"><code>&lt;script type=&quot;speculationrules&quot;&gt;
+{&quot;prerender&quot;:[{&quot;where&quot;:{&quot;href_matches&quot;:&quot;/guides/*&quot;},&quot;eagerness&quot;:&quot;moderate&quot;}]}
+&lt;/script&gt;</code></pre></dd>
+<dt>Verify</dt><dd>Navigations show activation in DevTools and no side effects.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.chrome.com/docs/web-platform/prerender-pages" rel="noopener">developer.chrome.com/docs/web-platform/prerender-pages</a></dd></dl></details>
+</article>
+</section>
+<section class="category" aria-labelledby="cat-inp">
+<div class="cat-head"><h2 id="cat-inp">Interaction to Next Paint</h2><span data-progress="inp"></span><button type="button" data-reset="inp">Reset category</button></div>
+<article class="check" id="INP-01">
+<div class="check-head"><h3>INP-01 Find slow interactions in field data</h3><span class="tag p-critical">Critical</span><span class="tag">Moderate</span></div>
+<p>Collect which elements and interaction types produce high INP.</p>
+<details><summary>How to check and fix<span class="sr"> INP-01</span></summary><dl>
+<dt>Why it matters</dt><dd>Lab tools cannot guess what real visitors click.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Use the web-vitals attribution build or CrUX for the overall value.</dd><dt>Fix</dt><dd>Record the slowest targets and fix those first.<pre tabindex="0"><code>import { onINP } from &#39;web-vitals/attribution&#39;;
+onINP(({ value, attribution }) =&gt; console.log(value, attribution.interactionTarget));</code></pre></dd>
+<dt>Verify</dt><dd>INP falls for the recorded targets.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-inp" rel="noopener">web.dev/articles/optimize-inp</a></dd></dl></details>
+</article>
+<article class="check" id="INP-02">
+<div class="check-head"><h3>INP-02 Break up long tasks</h3><span class="tag p-critical">Critical</span><span class="tag">Hard</span></div>
+<p>Split JavaScript tasks longer than 50 ms.</p>
+<details><summary>How to check and fix<span class="sr"> INP-02</span></summary><dl>
+<dt>Why it matters</dt><dd>A busy main thread cannot respond to input.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Look for long tasks in the Performance panel.</dd><dt>Fix</dt><dd>Yield between chunks of work.<pre tabindex="0"><code>async function process(items) {
+  for (const item of items) {
+    handle(item);
+    await (globalThis.scheduler?.yield?.() ?? new Promise(r =&gt; setTimeout(r)));
+  }
+}</code></pre></dd>
+<dt>Verify</dt><dd>Long task count and duration fall.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-long-tasks" rel="noopener">web.dev/articles/optimize-long-tasks</a></dd></dl></details>
+</article>
+<article class="check" id="INP-03">
+<div class="check-head"><h3>INP-03 Yield before non-visual work in handlers</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Update the interface first, then run logging or saving.</p>
+<details><summary>How to check and fix<span class="sr"> INP-03</span></summary><dl>
+<dt>Why it matters</dt><dd>Visitors feel the time until the next paint.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Profile the handler and see what runs before paint.</dd><dt>Fix</dt><dd>Do visual updates, then schedule the rest.<pre tabindex="0"><code>button.addEventListener(&quot;click&quot;, () =&gt; {
+  showSpinner();
+  requestAnimationFrame(() =&gt; setTimeout(saveAnalytics));
+});</code></pre></dd>
+<dt>Verify</dt><dd>Processing duration of the interaction drops.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-inp" rel="noopener">web.dev/articles/optimize-inp</a></dd></dl></details>
+</article>
+<article class="check" id="INP-04">
+<div class="check-head"><h3>INP-04 Reduce input delay during page load</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Cut script work competing with early interactions.</p>
+<details><summary>How to check and fix<span class="sr"> INP-04</span></summary><dl>
+<dt>Why it matters</dt><dd>Taps during loading wait for tasks to finish.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Record a load and interact early.</dd><dt>Fix</dt><dd>Defer non-essential script and split startup work.</dd>
+<dt>Verify</dt><dd>Input delay in the interaction breakdown falls.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-input-delay" rel="noopener">web.dev/articles/optimize-input-delay</a></dd></dl></details>
+</article>
+<article class="check" id="INP-05">
+<div class="check-head"><h3>INP-05 Remove unused JavaScript</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Stop shipping code the page does not run.</p>
+<details><summary>How to check and fix<span class="sr"> INP-05</span></summary><dl>
+<dt>Why it matters</dt><dd>Parsing and compiling unused code blocks the main thread.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Use the Coverage tool or the unused JavaScript audit.</dd><dt>Fix</dt><dd>Tree shake, split by route and remove dead libraries.</dd>
+<dt>Verify</dt><dd>Transferred and executed script both fall.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/reduce-javascript-payloads-with-code-splitting" rel="noopener">web.dev/articles/reduce-javascript-payloads-with-code-splitting</a></dd></dl></details>
+</article>
+<article class="check" id="INP-06">
+<div class="check-head"><h3>INP-06 Limit third-party scripts</h3><span class="tag p-critical">Critical</span><span class="tag">Moderate</span></div>
+<p>Audit tags, widgets and pixels and remove those without a clear owner.</p>
+<details><summary>How to check and fix<span class="sr"> INP-06</span></summary><dl>
+<dt>Why it matters</dt><dd>Third parties often cause the longest tasks.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Check the third parties audit and block them one at a time in DevTools.</dd><dt>Fix</dt><dd>Remove, delay or replace heavy vendors.</dd>
+<dt>Verify</dt><dd>Main-thread time from other origins falls.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript" rel="noopener">web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript</a></dd></dl></details>
+</article>
+<article class="check" id="INP-07">
+<div class="check-head"><h3>INP-07 Audit tag manager containers</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Review every tag, trigger and custom HTML in the container.</p>
+<details><summary>How to check and fix<span class="sr"> INP-07</span></summary><dl>
+<dt>Why it matters</dt><dd>Containers accumulate scripts that run on each click.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Preview the container and list tags firing on interactions.</dd><dt>Fix</dt><dd>Delete old tags and limit triggers to needed pages.</dd>
+<dt>Verify</dt><dd>Fewer tags fire per interaction.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript" rel="noopener">web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript</a></dd></dl></details>
+</article>
+<article class="check" id="INP-08">
+<div class="check-head"><h3>INP-08 Load chat and support widgets on demand</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Show a light button and load the widget when clicked.</p>
+<details><summary>How to check and fix<span class="sr"> INP-08</span></summary><dl>
+<dt>Why it matters</dt><dd>Widgets run large bundles for visitors who never use them.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Find chat scripts in the network list.</dd><dt>Fix</dt><dd>Use a facade that loads the vendor script on click.</dd>
+<dt>Verify</dt><dd>No vendor script loads before interaction.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript" rel="noopener">web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript</a></dd></dl></details>
+</article>
+<article class="check" id="INP-09">
+<div class="check-head"><h3>INP-09 Keep the DOM small</h3><span class="tag p-high">High</span><span class="tag">Hard</span></div>
+<p>Reduce deeply nested and repeated markup.</p>
+<details><summary>How to check and fix<span class="sr"> INP-09</span></summary><dl>
+<dt>Why it matters</dt><dd>Style and layout work grows with DOM size.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Check the DOM size audit.</dd><dt>Fix</dt><dd>Simplify templates and paginate long lists.</dd>
+<dt>Verify</dt><dd>Node count and rendering time fall.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/dom-size-and-interactivity" rel="noopener">web.dev/articles/dom-size-and-interactivity</a></dd></dl></details>
+</article>
+<article class="check" id="INP-10">
+<div class="check-head"><h3>INP-10 Use content-visibility for long off-screen sections</h3><span class="tag p-low">Low</span><span class="tag">Moderate</span></div>
+<p>Let the browser skip rendering work for off-screen blocks.</p>
+<details><summary>How to check and fix<span class="sr"> INP-10</span></summary><dl>
+<dt>Why it matters</dt><dd>Less rendering work leaves more time for input.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Find long pages with expensive rendering.</dd><dt>Fix</dt><dd>Apply content-visibility: auto with contain-intrinsic-size.<pre tabindex="0"><code>.section { content-visibility: auto; contain-intrinsic-size: auto 600px; }</code></pre></dd>
+<dt>Verify</dt><dd>Rendering time drops without scroll jumps.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/dom-size-and-interactivity" rel="noopener">web.dev/articles/dom-size-and-interactivity</a></dd></dl></details>
+</article>
+<article class="check" id="INP-11">
+<div class="check-head"><h3>INP-11 Avoid forced synchronous layout</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Do not read layout values after writing styles in the same task.</p>
+<details><summary>How to check and fix<span class="sr"> INP-11</span></summary><dl>
+<dt>Why it matters</dt><dd>It forces the browser to recalculate layout repeatedly.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Look for forced reflow warnings in a performance recording.</dd><dt>Fix</dt><dd>Batch reads before writes.<pre tabindex="0"><code>const widths = items.map(el =&gt; el.offsetWidth); // read
+items.forEach((el, i) =&gt; el.style.height = widths[i] + &quot;px&quot;); // write</code></pre></dd>
+<dt>Verify</dt><dd>Warnings disappear and handler time falls.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-inp" rel="noopener">web.dev/articles/optimize-inp</a></dd></dl></details>
+</article>
+<article class="check" id="INP-12">
+<div class="check-head"><h3>INP-12 Debounce work triggered by typing</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Delay search and validation until typing pauses.</p>
+<details><summary>How to check and fix<span class="sr"> INP-12</span></summary><dl>
+<dt>Why it matters</dt><dd>Running expensive work on every key makes input lag.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Type quickly in search boxes while profiling.</dd><dt>Fix</dt><dd>Debounce requests and keep the field update immediate.<pre tabindex="0"><code>let t;
+input.addEventListener(&quot;input&quot;, () =&gt; { clearTimeout(t); t = setTimeout(search, 200); });</code></pre></dd>
+<dt>Verify</dt><dd>Keystrokes paint promptly.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-inp" rel="noopener">web.dev/articles/optimize-inp</a></dd></dl></details>
+</article>
+<article class="check" id="INP-13">
+<div class="check-head"><h3>INP-13 Mark scroll and touch listeners passive</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Tell the browser a listener will not cancel scrolling.</p>
+<details><summary>How to check and fix<span class="sr"> INP-13</span></summary><dl>
+<dt>Why it matters</dt><dd>Scrolling does not have to wait for the handler.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Run the passive listener audit.</dd><dt>Fix</dt><dd>Add { passive: true } where preventDefault is not used.<pre tabindex="0"><code>el.addEventListener(&quot;touchstart&quot;, onTouch, { passive: true });</code></pre></dd>
+<dt>Verify</dt><dd>The audit passes and scrolling is smooth.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-inp" rel="noopener">web.dev/articles/optimize-inp</a></dd></dl></details>
+</article>
+<article class="check" id="INP-14">
+<div class="check-head"><h3>INP-14 Move heavy computation to a web worker</h3><span class="tag p-medium">Medium</span><span class="tag">Hard</span></div>
+<p>Run parsing, filtering or calculation off the main thread.</p>
+<details><summary>How to check and fix<span class="sr"> INP-14</span></summary><dl>
+<dt>Why it matters</dt><dd>The main thread stays free for input.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Profile for long pure-computation tasks.</dd><dt>Fix</dt><dd>Post data to a worker and render the result.</dd>
+<dt>Verify</dt><dd>Long tasks on the main thread disappear.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-long-tasks" rel="noopener">web.dev/articles/optimize-long-tasks</a></dd></dl></details>
+</article>
+<article class="check" id="INP-15">
+<div class="check-head"><h3>INP-15 Reduce hydration cost</h3><span class="tag p-high">High</span><span class="tag">Hard</span></div>
+<p>Hydrate less of the page and later where possible.</p>
+<details><summary>How to check and fix<span class="sr"> INP-15</span></summary><dl>
+<dt>Why it matters</dt><dd>Hydration creates long tasks that delay early input.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>Next.js, React, Vue.js, Angular</dd>
+<dt>Identify</dt><dd>Profile the load for framework startup tasks.</dd><dt>Fix</dt><dd>Use server components, islands or lazy hydration supported by your framework version.</dd>
+<dt>Verify</dt><dd>Startup task length and input delay fall.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-input-delay" rel="noopener">web.dev/articles/optimize-input-delay</a></dd></dl></details>
+</article>
+<article class="check" id="INP-16">
+<div class="check-head"><h3>INP-16 Prevent unnecessary component re-renders</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Stop one state change from re-rendering large trees.</p>
+<details><summary>How to check and fix<span class="sr"> INP-16</span></summary><dl>
+<dt>Why it matters</dt><dd>Extra rendering lengthens every interaction.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>Next.js, React, Vue.js, Angular</dd>
+<dt>Identify</dt><dd>Use the framework profiler during an interaction.</dd><dt>Fix</dt><dd>Keep state local, memoise where measured, and virtualise lists.</dd>
+<dt>Verify</dt><dd>Render duration in the profiler falls.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-inp" rel="noopener">web.dev/articles/optimize-inp</a></dd></dl></details>
+</article>
+<article class="check" id="INP-17">
+<div class="check-head"><h3>INP-17 Give instant feedback for slow actions</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Show a pressed or loading state before waiting for the network.</p>
+<details><summary>How to check and fix<span class="sr"> INP-17</span></summary><dl>
+<dt>Why it matters</dt><dd>A visible response confirms the action.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Click actions on a throttled connection.</dd><dt>Fix</dt><dd>Update the control immediately and then await the request.</dd>
+<dt>Verify</dt><dd>The next paint follows the click quickly.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-inp" rel="noopener">web.dev/articles/optimize-inp</a></dd></dl></details>
+</article>
+<article class="check" id="INP-18">
+<div class="check-head"><h3>INP-18 Avoid blocking browser dialogs in interaction paths</h3><span class="tag p-low">Low</span><span class="tag">Easy</span></div>
+<p>Replace alert and confirm in frequent flows.</p>
+<details><summary>How to check and fix<span class="sr"> INP-18</span></summary><dl>
+<dt>Why it matters</dt><dd>Synchronous dialogs freeze the page.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Search the code for alert( and confirm(.</dd><dt>Fix</dt><dd>Use the dialog element or inline confirmation.<pre tabindex="0"><code>&lt;dialog id=&quot;confirm&quot;&gt;&lt;form method=&quot;dialog&quot;&gt;&lt;button&gt;OK&lt;/button&gt;&lt;/form&gt;&lt;/dialog&gt;</code></pre></dd>
+<dt>Verify</dt><dd>No synchronous dialog appears in common flows.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-inp" rel="noopener">web.dev/articles/optimize-inp</a></dd></dl></details>
+</article>
+<article class="check" id="INP-19">
+<div class="check-head"><h3>INP-19 Animate with transform and opacity</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Avoid animating properties that trigger layout.</p>
+<details><summary>How to check and fix<span class="sr"> INP-19</span></summary><dl>
+<dt>Why it matters</dt><dd>Layout animation competes with input handling.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Run the non-composited animations audit.</dd><dt>Fix</dt><dd>Animate transform and opacity instead of top, left, width or height.</dd>
+<dt>Verify</dt><dd>The audit passes.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-inp" rel="noopener">web.dev/articles/optimize-inp</a></dd></dl></details>
+</article>
+<article class="check" id="INP-20">
+<div class="check-head"><h3>INP-20 Do not ship duplicate or unnecessary legacy code</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Remove duplicated libraries and transforms for browsers you do not support.</p>
+<details><summary>How to check and fix<span class="sr"> INP-20</span></summary><dl>
+<dt>Why it matters</dt><dd>Extra code adds main-thread time.</dd><dt>Affects</dt><dd>INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Check duplicated and legacy JavaScript audits.</dd><dt>Fix</dt><dd>Update the build targets and dedupe dependencies.</dd>
+<dt>Verify</dt><dd>Bundle size and execution time fall.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/reduce-javascript-payloads-with-code-splitting" rel="noopener">web.dev/articles/reduce-javascript-payloads-with-code-splitting</a></dd></dl></details>
+</article>
+</section>
+<section class="category" aria-labelledby="cat-cls">
+<div class="cat-head"><h2 id="cat-cls">Cumulative Layout Shift</h2><span data-progress="cls"></span><button type="button" data-reset="cls">Reset category</button></div>
+<article class="check" id="CLS-01">
+<div class="check-head"><h3>CLS-01 Find which elements shift</h3><span class="tag p-critical">Critical</span><span class="tag">Easy</span></div>
+<p>Record the elements that move and when.</p>
+<details><summary>How to check and fix<span class="sr"> CLS-01</span></summary><dl>
+<dt>Why it matters</dt><dd>Fixes differ for load-time and later shifts.</dd><dt>Affects</dt><dd>CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Use the Layout Shift track in DevTools or the culprits audit.</dd><dt>Fix</dt><dd>List each shifting element and its cause.<pre tabindex="0"><code>new PerformanceObserver(l =&gt; l.getEntries().filter(e =&gt; !e.hadRecentInput)
+  .forEach(e =&gt; console.log(e.value, e.sources))).observe({ type: &#39;layout-shift&#39;, buffered: true });</code></pre></dd>
+<dt>Verify</dt><dd>Every large shift has a recorded cause.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-cls" rel="noopener">web.dev/articles/optimize-cls</a></dd></dl></details>
+</article>
+<article class="check" id="CLS-02">
+<div class="check-head"><h3>CLS-02 Set width and height on images</h3><span class="tag p-critical">Critical</span><span class="tag">Easy</span></div>
+<p>Give every image intrinsic dimensions.</p>
+<details><summary>How to check and fix<span class="sr"> CLS-02</span></summary><dl>
+<dt>Why it matters</dt><dd>The browser can reserve space before the file arrives.</dd><dt>Affects</dt><dd>CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Run the unsized images audit.</dd><dt>Fix</dt><dd>Add width and height and keep CSS height: auto.<pre tabindex="0"><code>&lt;img src=&quot;a.webp&quot; width=&quot;800&quot; height=&quot;450&quot; alt=&quot;...&quot;&gt;</code></pre></dd>
+<dt>Verify</dt><dd>No shift when images load.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-cls" rel="noopener">web.dev/articles/optimize-cls</a></dd></dl></details>
+</article>
+<article class="check" id="CLS-03">
+<div class="check-head"><h3>CLS-03 Reserve space for video and iframes</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Set dimensions or an aspect ratio for embeds.</p>
+<details><summary>How to check and fix<span class="sr"> CLS-03</span></summary><dl>
+<dt>Why it matters</dt><dd>Late sizing pushes content down.</dd><dt>Affects</dt><dd>CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Watch embeds load on a throttled connection.</dd><dt>Fix</dt><dd>Use aspect-ratio on a wrapper.<pre tabindex="0"><code>iframe { width: 100%; aspect-ratio: 16 / 9; }</code></pre></dd>
+<dt>Verify</dt><dd>Embeds appear without moving text.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-cls" rel="noopener">web.dev/articles/optimize-cls</a></dd></dl></details>
+</article>
+<article class="check" id="CLS-04">
+<div class="check-head"><h3>CLS-04 Reserve space for advertising slots</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Give ad containers a minimum height.</p>
+<details><summary>How to check and fix<span class="sr"> CLS-04</span></summary><dl>
+<dt>Why it matters</dt><dd>Ads that resize are a common cause of large shifts.</dd><dt>Affects</dt><dd>CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Record loads with ads enabled.</dd><dt>Fix</dt><dd>Set min-height for the most common size and avoid collapsing empty slots.<pre tabindex="0"><code>.ad-slot { min-height: 250px; }</code></pre></dd>
+<dt>Verify</dt><dd>Shifts around ad slots stop.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-cls" rel="noopener">web.dev/articles/optimize-cls</a></dd></dl></details>
+</article>
+<article class="check" id="CLS-05">
+<div class="check-head"><h3>CLS-05 Show cookie banners without pushing content</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Overlay consent banners instead of inserting them at the top.</p>
+<details><summary>How to check and fix<span class="sr"> CLS-05</span></summary><dl>
+<dt>Why it matters</dt><dd>Inserted banners move the whole page.</dd><dt>Affects</dt><dd>CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Load in a private window.</dd><dt>Fix</dt><dd>Use a fixed position at the bottom.<pre tabindex="0"><code>.consent { position: fixed; inset: auto 0 0 0; }</code></pre></dd>
+<dt>Verify</dt><dd>No shift when the banner appears.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-cls" rel="noopener">web.dev/articles/optimize-cls</a></dd></dl></details>
+</article>
+<article class="check" id="CLS-06">
+<div class="check-head"><h3>CLS-06 Do not insert content above existing content</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Avoid late notices, promos and related blocks above what is being read.</p>
+<details><summary>How to check and fix<span class="sr"> CLS-06</span></summary><dl>
+<dt>Why it matters</dt><dd>Content moving without input counts against CLS.</dd><dt>Affects</dt><dd>CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Look for elements injected after load.</dd><dt>Fix</dt><dd>Reserve their space or place them below, or insert only after a user action.</dd>
+<dt>Verify</dt><dd>No unexpected movement.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-cls" rel="noopener">web.dev/articles/optimize-cls</a></dd></dl></details>
+</article>
+<article class="check" id="CLS-07">
+<div class="check-head"><h3>CLS-07 Match fallback font metrics</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Adjust the fallback font so the swap barely changes layout.</p>
+<details><summary>How to check and fix<span class="sr"> CLS-07</span></summary><dl>
+<dt>Why it matters</dt><dd>A font swap can reflow whole paragraphs.</dd><dt>Affects</dt><dd>CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Compare text before and after the web font loads.</dd><dt>Fix</dt><dd>Use size-adjust and ascent-override on a fallback face.<pre tabindex="0"><code>@font-face { font-family: &quot;Fallback&quot;; src: local(&quot;Arial&quot;); size-adjust: 104%; ascent-override: 92%; }</code></pre></dd>
+<dt>Verify</dt><dd>Lines do not rewrap on swap.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/font-best-practices" rel="noopener">web.dev/articles/font-best-practices</a></dd></dl></details>
+</article>
+<article class="check" id="CLS-08">
+<div class="check-head"><h3>CLS-08 Animate movement with transform</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Do not animate top, left, margin or height for visual movement.</p>
+<details><summary>How to check and fix<span class="sr"> CLS-08</span></summary><dl>
+<dt>Why it matters</dt><dd>Layout animations register as shifts.</dd><dt>Affects</dt><dd>CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Run the non-composited animations audit.</dd><dt>Fix</dt><dd>Use transform: translate or scale.</dd>
+<dt>Verify</dt><dd>Animations no longer create layout shift entries.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-cls" rel="noopener">web.dev/articles/optimize-cls</a></dd></dl></details>
+</article>
+<article class="check" id="CLS-09">
+<div class="check-head"><h3>CLS-09 Reserve space for client-rendered components</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Give skeletons the same size as the final content.</p>
+<details><summary>How to check and fix<span class="sr"> CLS-09</span></summary><dl>
+<dt>Why it matters</dt><dd>Late data changes the height of the page.</dd><dt>Affects</dt><dd>CLS</dd>
+<dt>Platforms</dt><dd>Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript</dd>
+<dt>Identify</dt><dd>Watch loading states on a slow connection.</dd><dt>Fix</dt><dd>Set stable minimum heights on containers.</dd>
+<dt>Verify</dt><dd>Content replaces the skeleton without movement.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-cls" rel="noopener">web.dev/articles/optimize-cls</a></dd></dl></details>
+</article>
+<article class="check" id="CLS-10">
+<div class="check-head"><h3>CLS-10 Keep sticky headers from resizing the page</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Changing header height on scroll should not move content.</p>
+<details><summary>How to check and fix<span class="sr"> CLS-10</span></summary><dl>
+<dt>Why it matters</dt><dd>Resizing headers shift everything below.</dd><dt>Affects</dt><dd>CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Scroll slowly and watch the content.</dd><dt>Fix</dt><dd>Use transform for the shrink effect or keep a placeholder.</dd>
+<dt>Verify</dt><dd>No shift entries while scrolling.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-cls" rel="noopener">web.dev/articles/optimize-cls</a></dd></dl></details>
+</article>
+<article class="check" id="CLS-11">
+<div class="check-head"><h3>CLS-11 Reserve space for product galleries</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Fix the gallery area before its script runs.</p>
+<details><summary>How to check and fix<span class="sr"> CLS-11</span></summary><dl>
+<dt>Why it matters</dt><dd>Galleries often jump from a stacked list to a slider.</dd><dt>Affects</dt><dd>CLS</dd>
+<dt>Platforms</dt><dd>WooCommerce, Shopify, Magento / Adobe Commerce</dd>
+<dt>Identify</dt><dd>Load a product page on a throttled connection.</dd><dt>Fix</dt><dd>Set an aspect ratio and hide inactive slides in CSS.</dd>
+<dt>Verify</dt><dd>The gallery does not jump.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-cls" rel="noopener">web.dev/articles/optimize-cls</a></dd></dl></details>
+</article>
+<article class="check" id="CLS-12">
+<div class="check-head"><h3>CLS-12 Load critical CSS before content renders</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Layout styles must be present at first paint.</p>
+<details><summary>How to check and fix<span class="sr"> CLS-12</span></summary><dl>
+<dt>Why it matters</dt><dd>Late stylesheets restyle visible content.</dd><dt>Affects</dt><dd>CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Look for a flash of unstyled or re-laid content.</dd><dt>Fix</dt><dd>Include layout rules in critical CSS or a blocking stylesheet.</dd>
+<dt>Verify</dt><dd>No restyle shift on load.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-cls" rel="noopener">web.dev/articles/optimize-cls</a></dd></dl></details>
+</article>
+<article class="check" id="CLS-13">
+<div class="check-head"><h3>CLS-13 Check shifts after the initial load</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Scroll and use the page while measuring.</p>
+<details><summary>How to check and fix<span class="sr"> CLS-13</span></summary><dl>
+<dt>Why it matters</dt><dd>CLS covers the whole visit, not only loading.</dd><dt>Affects</dt><dd>CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Compare field CLS with lab CLS; field is often higher.</dd><dt>Fix</dt><dd>Fix shifts from infinite scroll, lazy blocks and tabs.</dd>
+<dt>Verify</dt><dd>Field CLS moves toward the lab value.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-cls" rel="noopener">web.dev/articles/optimize-cls</a></dd></dl></details>
+</article>
+<article class="check" id="CLS-14">
+<div class="check-head"><h3>CLS-14 Keep single-page route changes stable</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Keep space while the next view loads after a click.</p>
+<details><summary>How to check and fix<span class="sr"> CLS-14</span></summary><dl>
+<dt>Why it matters</dt><dd>Shifts more than 500 ms after input are counted.</dd><dt>Affects</dt><dd>CLS</dd>
+<dt>Platforms</dt><dd>Next.js, React, Vue.js, Angular</dd>
+<dt>Identify</dt><dd>Navigate between views on a slow connection.</dd><dt>Fix</dt><dd>Keep the previous view or a same-size skeleton until ready.</dd>
+<dt>Verify</dt><dd>No shift after navigation.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-cls" rel="noopener">web.dev/articles/optimize-cls</a></dd></dl></details>
+</article>
+<article class="check" id="CLS-15">
+<div class="check-head"><h3>CLS-15 Keep pages eligible for back/forward cache</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Let the browser restore pages instantly on back navigation.</p>
+<details><summary>How to check and fix<span class="sr"> CLS-15</span></summary><dl>
+<dt>Why it matters</dt><dd>A restored page avoids reload shifts and waits.</dd><dt>Affects</dt><dd>CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Use the Back/forward cache test in DevTools.</dd><dt>Fix</dt><dd>Remove unload listeners and close blocking connections.</dd>
+<dt>Verify</dt><dd>The test reports a successful restore.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/bfcache" rel="noopener">web.dev/articles/bfcache</a></dd></dl></details>
+</article>
+</section>
+<section class="category" aria-labelledby="cat-ttfb">
+<div class="cat-head"><h2 id="cat-ttfb">Server response and TTFB</h2><span data-progress="ttfb"></span><button type="button" data-reset="ttfb">Reset category</button></div>
+<article class="check" id="TTFB-01">
+<div class="check-head"><h3>TTFB-01 Measure TTFB from real visitors</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Check field TTFB as well as lab results.</p>
+<details><summary>How to check and fix<span class="sr"> TTFB-01</span></summary><dl>
+<dt>Why it matters</dt><dd>Server delay comes before every other loading step.</dd><dt>Affects</dt><dd>TTFB</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Read TTFB in PageSpeed Insights field data.</dd><dt>Fix</dt><dd>Target about 0.8 s or less at the 75th percentile as a guide.</dd>
+<dt>Verify</dt><dd>Field TTFB trends down.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-ttfb" rel="noopener">web.dev/articles/optimize-ttfb</a></dd></dl></details>
+</article>
+<article class="check" id="TTFB-02">
+<div class="check-head"><h3>TTFB-02 Serve cached HTML for anonymous visitors</h3><span class="tag p-critical">Critical</span><span class="tag">Moderate</span></div>
+<p>Return stored pages instead of rebuilding them on each request.</p>
+<details><summary>How to check and fix<span class="sr"> TTFB-02</span></summary><dl>
+<dt>Why it matters</dt><dd>Page generation is often the largest part of TTFB.</dd><dt>Affects</dt><dd>TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Check cache headers such as x-cache or cf-cache-status.</dd><dt>Fix</dt><dd>Enable full-page caching with correct purge rules.</dd>
+<dt>Verify</dt><dd>Repeat requests report a cache hit.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-ttfb" rel="noopener">web.dev/articles/optimize-ttfb</a></dd></dl></details>
+</article>
+<article class="check" id="TTFB-03">
+<div class="check-head"><h3>TTFB-03 Remove redirect chains</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Link straight to the final URL.</p>
+<details><summary>How to check and fix<span class="sr"> TTFB-03</span></summary><dl>
+<dt>Why it matters</dt><dd>Each redirect adds a round trip before HTML.</dd><dt>Affects</dt><dd>TTFB</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Trace the URL, including http, www and trailing slash forms.</dd><dt>Fix</dt><dd>Collapse to one hop and update internal links.<pre tabindex="0"><code>curl -sIL http://example.com | grep -iE &quot;^(HTTP|location)&quot;</code></pre></dd>
+<dt>Verify</dt><dd>Navigation reaches the page with at most one redirect.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-ttfb" rel="noopener">web.dev/articles/optimize-ttfb</a></dd></dl></details>
+</article>
+<article class="check" id="TTFB-04">
+<div class="check-head"><h3>TTFB-04 Compress HTML responses</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Use Brotli or gzip for documents.</p>
+<details><summary>How to check and fix<span class="sr"> TTFB-04</span></summary><dl>
+<dt>Why it matters</dt><dd>Smaller documents arrive sooner.</dd><dt>Affects</dt><dd>TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Check the content-encoding response header.</dd><dt>Fix</dt><dd>Enable compression on the server or CDN.</dd>
+<dt>Verify</dt><dd>The header shows br or gzip.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/reduce-network-payloads-using-text-compression" rel="noopener">web.dev/articles/reduce-network-payloads-using-text-compression</a></dd></dl></details>
+</article>
+<article class="check" id="TTFB-05">
+<div class="check-head"><h3>TTFB-05 Optimise slow database queries</h3><span class="tag p-high">High</span><span class="tag">Hard</span></div>
+<p>Find queries that dominate page generation.</p>
+<details><summary>How to check and fix<span class="sr"> TTFB-05</span></summary><dl>
+<dt>Why it matters</dt><dd>Uncached pages wait for the database.</dd><dt>Affects</dt><dd>TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, PHP websites</dd>
+<dt>Identify</dt><dd>Use a query monitor or slow query log.</dd><dt>Fix</dt><dd>Add indexes, cache results and remove repeated queries.</dd>
+<dt>Verify</dt><dd>Generation time for the same page falls.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-ttfb" rel="noopener">web.dev/articles/optimize-ttfb</a></dd></dl></details>
+</article>
+<article class="check" id="TTFB-06">
+<div class="check-head"><h3>TTFB-06 Use a supported runtime version</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Run PHP or another runtime that still receives updates.</p>
+<details><summary>How to check and fix<span class="sr"> TTFB-06</span></summary><dl>
+<dt>Why it matters</dt><dd>Newer releases are usually faster and safer.</dd><dt>Affects</dt><dd>TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, PHP websites</dd>
+<dt>Identify</dt><dd>Check the version in hosting settings.</dd><dt>Fix</dt><dd>Test on staging, then upgrade.</dd>
+<dt>Verify</dt><dd>Errors are absent and generation time is measured before and after.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/advanced-administration/performance/optimization/" rel="noopener">developer.wordpress.org/advanced-administration/performance/optimization/</a></dd></dl></details>
+</article>
+<article class="check" id="TTFB-07">
+<div class="check-head"><h3>TTFB-07 Enable opcode caching</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Keep compiled PHP in memory.</p>
+<details><summary>How to check and fix<span class="sr"> TTFB-07</span></summary><dl>
+<dt>Why it matters</dt><dd>Scripts need not be compiled on every request.</dd><dt>Affects</dt><dd>TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, PHP websites</dd>
+<dt>Identify</dt><dd>Check OPcache status in PHP information.</dd><dt>Fix</dt><dd>Enable OPcache with enough memory.</dd>
+<dt>Verify</dt><dd>Cache hit rate is high.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/advanced-administration/performance/optimization/" rel="noopener">developer.wordpress.org/advanced-administration/performance/optimization/</a></dd></dl></details>
+</article>
+<article class="check" id="TTFB-08">
+<div class="check-head"><h3>TTFB-08 Send HTML early where possible</h3><span class="tag p-medium">Medium</span><span class="tag">Hard</span></div>
+<p>Stream the document or use Early Hints.</p>
+<details><summary>How to check and fix<span class="sr"> TTFB-08</span></summary><dl>
+<dt>Why it matters</dt><dd>The browser can start fetching assets while the server still works.</dd><dt>Affects</dt><dd>TTFB</dd>
+<dt>Platforms</dt><dd>Next.js, React, Vue.js, Angular, PHP websites, Custom HTML, CSS and JavaScript</dd>
+<dt>Identify</dt><dd>Look for long waits before any byte arrives.</dd><dt>Fix</dt><dd>Stream the head first or send 103 Early Hints if your host supports it.</dd>
+<dt>Verify</dt><dd>First bytes and asset requests start sooner.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-ttfb" rel="noopener">web.dev/articles/optimize-ttfb</a></dd></dl></details>
+</article>
+<article class="check" id="TTFB-09">
+<div class="check-head"><h3>TTFB-09 Use HTTP/2 or HTTP/3</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Serve over a modern protocol.</p>
+<details><summary>How to check and fix<span class="sr"> TTFB-09</span></summary><dl>
+<dt>Why it matters</dt><dd>Multiplexing reduces request queuing.</dd><dt>Affects</dt><dd>TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Show the Protocol column in DevTools.</dd><dt>Fix</dt><dd>Enable it on the host or CDN.</dd>
+<dt>Verify</dt><dd>Requests report h2 or h3.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/content-delivery-networks" rel="noopener">web.dev/articles/content-delivery-networks</a></dd></dl></details>
+</article>
+<article class="check" id="TTFB-10">
+<div class="check-head"><h3>TTFB-10 Place servers near the audience</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Choose a region or edge close to most visitors.</p>
+<details><summary>How to check and fix<span class="sr"> TTFB-10</span></summary><dl>
+<dt>Why it matters</dt><dd>Distance adds latency to every round trip.</dd><dt>Affects</dt><dd>TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Compare TTFB by country in field data.</dd><dt>Fix</dt><dd>Move the origin or cache at the edge.</dd>
+<dt>Verify</dt><dd>TTFB for main markets falls.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/content-delivery-networks" rel="noopener">web.dev/articles/content-delivery-networks</a></dd></dl></details>
+</article>
+</section>
+<section class="category" aria-labelledby="cat-img">
+<div class="cat-head"><h2 id="cat-img">Image optimisation</h2><span data-progress="img"></span><button type="button" data-reset="img">Reset category</button></div>
+<article class="check" id="IMG-01">
+<div class="check-head"><h3>IMG-01 Resize images to their display size</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Do not send a 3000 px file for a 600 px slot.</p>
+<details><summary>How to check and fix<span class="sr"> IMG-01</span></summary><dl>
+<dt>Why it matters</dt><dd>Excess pixels waste bytes and decode time.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Run the image delivery audit.</dd><dt>Fix</dt><dd>Export sizes that match layouts, allowing for high-density screens.</dd>
+<dt>Verify</dt><dd>Image transfer size falls.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/serve-responsive-images" rel="noopener">web.dev/articles/serve-responsive-images</a></dd></dl></details>
+</article>
+<article class="check" id="IMG-02">
+<div class="check-head"><h3>IMG-02 Serve responsive images with srcset</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Offer several widths and describe the slot with sizes.</p>
+<details><summary>How to check and fix<span class="sr"> IMG-02</span></summary><dl>
+<dt>Why it matters</dt><dd>Small screens then download smaller files.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Check which file a phone viewport requests.</dd><dt>Fix</dt><dd>Add srcset and an accurate sizes value.<pre tabindex="0"><code>&lt;img src=&quot;a-800.webp&quot; srcset=&quot;a-400.webp 400w, a-800.webp 800w&quot; sizes=&quot;(max-width:600px) 100vw, 800px&quot; width=&quot;800&quot; height=&quot;450&quot; alt=&quot;...&quot;&gt;</code></pre></dd>
+<dt>Verify</dt><dd>Narrow screens request the small file.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/serve-responsive-images" rel="noopener">web.dev/articles/serve-responsive-images</a></dd></dl></details>
+</article>
+<article class="check" id="IMG-03">
+<div class="check-head"><h3>IMG-03 Use WebP or AVIF</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Serve modern formats for photos and graphics.</p>
+<details><summary>How to check and fix<span class="sr"> IMG-03</span></summary><dl>
+<dt>Why it matters</dt><dd>They are usually much smaller than JPEG or PNG at similar quality.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Check image types in the network list.</dd><dt>Fix</dt><dd>Convert files or let the CDN negotiate format.<pre tabindex="0"><code>&lt;picture&gt;&lt;source srcset=&quot;a.avif&quot; type=&quot;image/avif&quot;&gt;&lt;img src=&quot;a.jpg&quot; alt=&quot;...&quot; width=&quot;800&quot; height=&quot;450&quot;&gt;&lt;/picture&gt;</code></pre></dd>
+<dt>Verify</dt><dd>Responses use image/webp or image/avif and look correct.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/choose-the-right-image-format" rel="noopener">web.dev/articles/choose-the-right-image-format</a></dd></dl></details>
+</article>
+<article class="check" id="IMG-04">
+<div class="check-head"><h3>IMG-04 Compress images to a sensible quality</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Lower quality until just before visible loss.</p>
+<details><summary>How to check and fix<span class="sr"> IMG-04</span></summary><dl>
+<dt>Why it matters</dt><dd>Default exports are often far larger than needed.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Compare file size with dimensions.</dd><dt>Fix</dt><dd>Compress in the build or on upload.</dd>
+<dt>Verify</dt><dd>Files shrink with no visible damage.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/choose-the-right-image-format" rel="noopener">web.dev/articles/choose-the-right-image-format</a></dd></dl></details>
+</article>
+<article class="check" id="IMG-05">
+<div class="check-head"><h3>IMG-05 Lazy load below-the-fold images</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Delay off-screen images with native lazy loading.</p>
+<details><summary>How to check and fix<span class="sr"> IMG-05</span></summary><dl>
+<dt>Why it matters</dt><dd>Early bandwidth goes to visible content.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>List images requested before scrolling.</dd><dt>Fix</dt><dd>Add loading=&quot;lazy&quot; below the fold only.<pre tabindex="0"><code>&lt;img src=&quot;b.webp&quot; loading=&quot;lazy&quot; width=&quot;400&quot; height=&quot;300&quot; alt=&quot;...&quot;&gt;</code></pre></dd>
+<dt>Verify</dt><dd>Off-screen images load on scroll.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/browser-level-image-lazy-loading" rel="noopener">web.dev/articles/browser-level-image-lazy-loading</a></dd></dl></details>
+</article>
+<article class="check" id="IMG-06">
+<div class="check-head"><h3>IMG-06 Replace animated GIFs with video</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Use muted looping video for animation.</p>
+<details><summary>How to check and fix<span class="sr"> IMG-06</span></summary><dl>
+<dt>Why it matters</dt><dd>GIF files are very large.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Search for .gif requests.</dd><dt>Fix</dt><dd>Convert to MP4 or WebM.<pre tabindex="0"><code>&lt;video autoplay muted loop playsinline width=&quot;480&quot; height=&quot;270&quot; src=&quot;demo.webm&quot;&gt;&lt;/video&gt;</code></pre></dd>
+<dt>Verify</dt><dd>Animation transfer size falls sharply.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/choose-the-right-image-format" rel="noopener">web.dev/articles/choose-the-right-image-format</a></dd></dl></details>
+</article>
+<article class="check" id="IMG-07">
+<div class="check-head"><h3>IMG-07 Use SVG or CSS for simple graphics</h3><span class="tag p-low">Low</span><span class="tag">Easy</span></div>
+<p>Draw logos and shapes with vectors.</p>
+<details><summary>How to check and fix<span class="sr"> IMG-07</span></summary><dl>
+<dt>Why it matters</dt><dd>Vectors stay sharp at small sizes.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Find raster logos and icons.</dd><dt>Fix</dt><dd>Replace with optimised SVG.</dd>
+<dt>Verify</dt><dd>Requests are smaller and crisp.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/choose-the-right-image-format" rel="noopener">web.dev/articles/choose-the-right-image-format</a></dd></dl></details>
+</article>
+<article class="check" id="IMG-08">
+<div class="check-head"><h3>IMG-08 Strip unneeded image metadata</h3><span class="tag p-low">Low</span><span class="tag">Easy</span></div>
+<p>Remove camera data and embedded previews.</p>
+<details><summary>How to check and fix<span class="sr"> IMG-08</span></summary><dl>
+<dt>Why it matters</dt><dd>Metadata adds bytes and may expose location.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Inspect file properties.</dd><dt>Fix</dt><dd>Strip metadata during export or upload.</dd>
+<dt>Verify</dt><dd>Files contain only required data.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/choose-the-right-image-format" rel="noopener">web.dev/articles/choose-the-right-image-format</a></dd></dl></details>
+</article>
+<article class="check" id="IMG-09">
+<div class="check-head"><h3>IMG-09 Use an image CDN or build pipeline</h3><span class="tag p-low">Low</span><span class="tag">Moderate</span></div>
+<p>Automate resizing and format choice.</p>
+<details><summary>How to check and fix<span class="sr"> IMG-09</span></summary><dl>
+<dt>Why it matters</dt><dd>Manual processing is easily skipped.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Check whether new uploads are optimised.</dd><dt>Fix</dt><dd>Add build-time processing or an image service.</dd>
+<dt>Verify</dt><dd>New images pass the delivery audit.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/content-delivery-networks" rel="noopener">web.dev/articles/content-delivery-networks</a></dd></dl></details>
+</article>
+<article class="check" id="IMG-10">
+<div class="check-head"><h3>IMG-10 Add decoding and dimension hints to galleries</h3><span class="tag p-low">Low</span><span class="tag">Easy</span></div>
+<p>Keep large off-screen galleries from blocking rendering.</p>
+<details><summary>How to check and fix<span class="sr"> IMG-10</span></summary><dl>
+<dt>Why it matters</dt><dd>Decoding many images at once costs main-thread time.</dd><dt>Affects</dt><dd>LCP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Profile gallery pages.</dd><dt>Fix</dt><dd>Lazy load, paginate and use decoding=&quot;async&quot;.<pre tabindex="0"><code>&lt;img src=&quot;g.webp&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; width=&quot;300&quot; height=&quot;200&quot; alt=&quot;...&quot;&gt;</code></pre></dd>
+<dt>Verify</dt><dd>Fewer long tasks on gallery pages.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/serve-responsive-images" rel="noopener">web.dev/articles/serve-responsive-images</a></dd></dl></details>
+</article>
+</section>
+<section class="category" aria-labelledby="cat-code">
+<div class="cat-head"><h2 id="cat-code">CSS and JavaScript</h2><span data-progress="code"></span><button type="button" data-reset="code">Reset category</button></div>
+<article class="check" id="CODE-01">
+<div class="check-head"><h3>CODE-01 Minify CSS</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Remove whitespace and comments from production CSS.</p>
+<details><summary>How to check and fix<span class="sr"> CODE-01</span></summary><dl>
+<dt>Why it matters</dt><dd>Smaller files download and parse faster.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Run the minify CSS audit.</dd><dt>Fix</dt><dd>Minify in the build or with the CDN.</dd>
+<dt>Verify</dt><dd>Audit passes.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/reduce-network-payloads-using-text-compression" rel="noopener">web.dev/articles/reduce-network-payloads-using-text-compression</a></dd></dl></details>
+</article>
+<article class="check" id="CODE-02">
+<div class="check-head"><h3>CODE-02 Minify JavaScript</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Ship minified scripts in production.</p>
+<details><summary>How to check and fix<span class="sr"> CODE-02</span></summary><dl>
+<dt>Why it matters</dt><dd>It reduces bytes and parse time.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Run the minify JavaScript audit.</dd><dt>Fix</dt><dd>Use your bundler production mode.</dd>
+<dt>Verify</dt><dd>Audit passes.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/reduce-network-payloads-using-text-compression" rel="noopener">web.dev/articles/reduce-network-payloads-using-text-compression</a></dd></dl></details>
+</article>
+<article class="check" id="CODE-03">
+<div class="check-head"><h3>CODE-03 Compress text assets</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Compress CSS, JavaScript, SVG and JSON.</p>
+<details><summary>How to check and fix<span class="sr"> CODE-03</span></summary><dl>
+<dt>Why it matters</dt><dd>Text compresses very well.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Check content-encoding per asset.</dd><dt>Fix</dt><dd>Enable Brotli or gzip.</dd>
+<dt>Verify</dt><dd>Transfer size is far below resource size.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/reduce-network-payloads-using-text-compression" rel="noopener">web.dev/articles/reduce-network-payloads-using-text-compression</a></dd></dl></details>
+</article>
+<article class="check" id="CODE-04">
+<div class="check-head"><h3>CODE-04 Remove unused CSS</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Cut rules that pages never use.</p>
+<details><summary>How to check and fix<span class="sr"> CODE-04</span></summary><dl>
+<dt>Why it matters</dt><dd>Unused rules delay rendering.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Use the Coverage tool.</dd><dt>Fix</dt><dd>Split CSS by template and remove dead frameworks, testing all states.</dd>
+<dt>Verify</dt><dd>Unused bytes fall with no visual change.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/extract-critical-css" rel="noopener">web.dev/articles/extract-critical-css</a></dd></dl></details>
+</article>
+<article class="check" id="CODE-05">
+<div class="check-head"><h3>CODE-05 Inline critical CSS</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Put the few rules needed for the first view in the head.</p>
+<details><summary>How to check and fix<span class="sr"> CODE-05</span></summary><dl>
+<dt>Why it matters</dt><dd>First paint no longer waits for a large file.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Check render-blocking CSS size.</dd><dt>Fix</dt><dd>Generate critical CSS per template and load the rest later.</dd>
+<dt>Verify</dt><dd>First Contentful Paint improves without flashes.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/extract-critical-css" rel="noopener">web.dev/articles/extract-critical-css</a></dd></dl></details>
+</article>
+<article class="check" id="CODE-06">
+<div class="check-head"><h3>CODE-06 Split bundles by route</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Load only the code the current page needs.</p>
+<details><summary>How to check and fix<span class="sr"> CODE-06</span></summary><dl>
+<dt>Why it matters</dt><dd>One large bundle delays loading and input.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript</dd>
+<dt>Identify</dt><dd>Analyse the bundle.</dd><dt>Fix</dt><dd>Use dynamic import for routes and heavy widgets.<pre tabindex="0"><code>button.onclick = async () =&gt; (await import(&quot;./editor.js&quot;)).open();</code></pre></dd>
+<dt>Verify</dt><dd>Initial script size falls.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/reduce-javascript-payloads-with-code-splitting" rel="noopener">web.dev/articles/reduce-javascript-payloads-with-code-splitting</a></dd></dl></details>
+</article>
+<article class="check" id="CODE-07">
+<div class="check-head"><h3>CODE-07 Tree shake and replace heavy libraries</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Import only what you use and prefer platform features.</p>
+<details><summary>How to check and fix<span class="sr"> CODE-07</span></summary><dl>
+<dt>Why it matters</dt><dd>Large libraries cost more than the feature is worth.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Inspect the bundle report.</dd><dt>Fix</dt><dd>Use ES module imports or native APIs.</dd>
+<dt>Verify</dt><dd>Bundle size decreases.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/reduce-javascript-payloads-with-code-splitting" rel="noopener">web.dev/articles/reduce-javascript-payloads-with-code-splitting</a></dd></dl></details>
+</article>
+<article class="check" id="CODE-08">
+<div class="check-head"><h3>CODE-08 Defer non-critical stylesheets</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Load print and below-the-fold styles without blocking.</p>
+<details><summary>How to check and fix<span class="sr"> CODE-08</span></summary><dl>
+<dt>Why it matters</dt><dd>Only needed CSS should block rendering.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>List stylesheets in the head.</dd><dt>Fix</dt><dd>Use media attributes or load later.<pre tabindex="0"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;print.css&quot; media=&quot;print&quot;&gt;</code></pre></dd>
+<dt>Verify</dt><dd>Fewer render-blocking requests.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/critical-rendering-path" rel="noopener">web.dev/articles/critical-rendering-path</a></dd></dl></details>
+</article>
+<article class="check" id="CODE-09">
+<div class="check-head"><h3>CODE-09 Use async for independent scripts</h3><span class="tag p-low">Low</span><span class="tag">Easy</span></div>
+<p>Load analytics and similar scripts without ordering guarantees.</p>
+<details><summary>How to check and fix<span class="sr"> CODE-09</span></summary><dl>
+<dt>Why it matters</dt><dd>They then do not hold up parsing.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Find independent scripts loaded synchronously.</dd><dt>Fix</dt><dd>Add async; keep defer for dependent code.</dd>
+<dt>Verify</dt><dd>No ordering errors and no blocking.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/critical-rendering-path" rel="noopener">web.dev/articles/critical-rendering-path</a></dd></dl></details>
+</article>
+<article class="check" id="CODE-10">
+<div class="check-head"><h3>CODE-10 Avoid document.write</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Replace scripts injected with document.write.</p>
+<details><summary>How to check and fix<span class="sr"> CODE-10</span></summary><dl>
+<dt>Why it matters</dt><dd>It blocks parsing, especially on slow networks.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Check the console and audit.</dd><dt>Fix</dt><dd>Insert script elements or update the vendor snippet.</dd>
+<dt>Verify</dt><dd>No document.write calls remain.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript" rel="noopener">web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript</a></dd></dl></details>
+</article>
+<article class="check" id="CODE-11">
+<div class="check-head"><h3>CODE-11 Reduce critical request chains</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Avoid resources that are only found after other resources.</p>
+<details><summary>How to check and fix<span class="sr"> CODE-11</span></summary><dl>
+<dt>Why it matters</dt><dd>Deep chains multiply latency.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Read the network dependency tree.</dd><dt>Fix</dt><dd>Flatten, inline or preload the key items.</dd>
+<dt>Verify</dt><dd>Chain depth and duration fall.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/preload-critical-assets" rel="noopener">web.dev/articles/preload-critical-assets</a></dd></dl></details>
+</article>
+<article class="check" id="CODE-12">
+<div class="check-head"><h3>CODE-12 Limit preloads to what is critical</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Too many preloads compete with each other.</p>
+<details><summary>How to check and fix<span class="sr"> CODE-12</span></summary><dl>
+<dt>Why it matters</dt><dd>Bandwidth is taken from the LCP resource.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Count preload links and check console warnings.</dd><dt>Fix</dt><dd>Keep only the few late-found critical files.</dd>
+<dt>Verify</dt><dd>No unused preload warnings.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/preload-critical-assets" rel="noopener">web.dev/articles/preload-critical-assets</a></dd></dl></details>
+</article>
+<article class="check" id="CODE-13">
+<div class="check-head"><h3>CODE-13 Set performance budgets in the build</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Fail or warn when bundles grow past a limit.</p>
+<details><summary>How to check and fix<span class="sr"> CODE-13</span></summary><dl>
+<dt>Why it matters</dt><dd>Regressions are caught before release.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Check whether any size limit exists.</dd><dt>Fix</dt><dd>Add bundler limits or Lighthouse CI assertions.</dd>
+<dt>Verify</dt><dd>An oversized build fails the check.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://github.com/GoogleChrome/lighthouse-ci" rel="noopener">github.com/GoogleChrome/lighthouse-ci</a></dd></dl></details>
+</article>
+<article class="check" id="CODE-14">
+<div class="check-head"><h3>CODE-14 Remove source maps and debug code from delivery paths</h3><span class="tag p-low">Low</span><span class="tag">Easy</span></div>
+<p>Ship production builds without development helpers.</p>
+<details><summary>How to check and fix<span class="sr"> CODE-14</span></summary><dl>
+<dt>Why it matters</dt><dd>Development builds are much larger and slower.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Search bundles for development warnings or inline maps.</dd><dt>Fix</dt><dd>Build in production mode with external maps.</dd>
+<dt>Verify</dt><dd>Production mode is confirmed.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/reduce-javascript-payloads-with-code-splitting" rel="noopener">web.dev/articles/reduce-javascript-payloads-with-code-splitting</a></dd></dl></details>
+</article>
+<article class="check" id="CODE-15">
+<div class="check-head"><h3>CODE-15 Review consent and personalisation scripts</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Keep scripts that must run early as small as possible.</p>
+<details><summary>How to check and fix<span class="sr"> CODE-15</span></summary><dl>
+<dt>Why it matters</dt><dd>Early blocking code delays the whole page.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Look for synchronous consent or testing tags.</dd><dt>Fix</dt><dd>Use the vendor async option or a lighter approach that stays compliant.</dd>
+<dt>Verify</dt><dd>Blocking time drops and consent still works.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript" rel="noopener">web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript</a></dd></dl></details>
+</article>
+</section>
+<section class="category" aria-labelledby="cat-font">
+<div class="cat-head"><h2 id="cat-font">Font optimisation</h2><span data-progress="font"></span><button type="button" data-reset="font">Reset category</button></div>
+<article class="check" id="FONT-01">
+<div class="check-head"><h3>FONT-01 Set font-display on every web font</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Choose swap or optional so text is not invisible.</p>
+<details><summary>How to check and fix<span class="sr"> FONT-01</span></summary><dl>
+<dt>Why it matters</dt><dd>Hidden text delays reading and LCP.</dd><dt>Affects</dt><dd>LCP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Run the font display audit.</dd><dt>Fix</dt><dd>Add font-display to each @font-face.<pre tabindex="0"><code>@font-face { font-family: Site; src: url(site.woff2) format(&quot;woff2&quot;); font-display: swap; }</code></pre></dd>
+<dt>Verify</dt><dd>Text is visible during font loading.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/font-best-practices" rel="noopener">web.dev/articles/font-best-practices</a></dd></dl></details>
+</article>
+<article class="check" id="FONT-02">
+<div class="check-head"><h3>FONT-02 Preload only the critical font</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Preload the one or two files used above the fold.</p>
+<details><summary>How to check and fix<span class="sr"> FONT-02</span></summary><dl>
+<dt>Why it matters</dt><dd>It shortens the font swap.</dd><dt>Affects</dt><dd>LCP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>See which fonts the first view uses.</dd><dt>Fix</dt><dd>Preload with crossorigin.<pre tabindex="0"><code>&lt;link rel=&quot;preload&quot; href=&quot;/f/site.woff2&quot; as=&quot;font&quot; type=&quot;font/woff2&quot; crossorigin&gt;</code></pre></dd>
+<dt>Verify</dt><dd>The font is requested early and once.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/font-best-practices" rel="noopener">web.dev/articles/font-best-practices</a></dd></dl></details>
+</article>
+<article class="check" id="FONT-03">
+<div class="check-head"><h3>FONT-03 Use WOFF2</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Serve fonts as WOFF2.</p>
+<details><summary>How to check and fix<span class="sr"> FONT-03</span></summary><dl>
+<dt>Why it matters</dt><dd>It has the best compression for fonts.</dd><dt>Affects</dt><dd>LCP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Check font file extensions.</dd><dt>Fix</dt><dd>Convert TTF or OTF files.</dd>
+<dt>Verify</dt><dd>Only WOFF2 is requested.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/font-best-practices" rel="noopener">web.dev/articles/font-best-practices</a></dd></dl></details>
+</article>
+<article class="check" id="FONT-04">
+<div class="check-head"><h3>FONT-04 Subset fonts</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Include only the scripts and characters you need.</p>
+<details><summary>How to check and fix<span class="sr"> FONT-04</span></summary><dl>
+<dt>Why it matters</dt><dd>Full families carry unused glyphs.</dd><dt>Affects</dt><dd>LCP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Check font file sizes.</dd><dt>Fix</dt><dd>Create subsets with unicode-range while keeping supported languages.</dd>
+<dt>Verify</dt><dd>Files are smaller and no glyphs are missing.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/font-best-practices" rel="noopener">web.dev/articles/font-best-practices</a></dd></dl></details>
+</article>
+<article class="check" id="FONT-05">
+<div class="check-head"><h3>FONT-05 Limit families and weights</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Use few fonts and weights, or a variable font when smaller.</p>
+<details><summary>How to check and fix<span class="sr"> FONT-05</span></summary><dl>
+<dt>Why it matters</dt><dd>Each file costs a request and bytes.</dd><dt>Affects</dt><dd>LCP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Count font requests.</dd><dt>Fix</dt><dd>Remove unused weights.</dd>
+<dt>Verify</dt><dd>Fewer font files load.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/font-best-practices" rel="noopener">web.dev/articles/font-best-practices</a></dd></dl></details>
+</article>
+<article class="check" id="FONT-06">
+<div class="check-head"><h3>FONT-06 Consider system font stacks</h3><span class="tag p-low">Low</span><span class="tag">Easy</span></div>
+<p>Use installed fonts where brand allows.</p>
+<details><summary>How to check and fix<span class="sr"> FONT-06</span></summary><dl>
+<dt>Why it matters</dt><dd>No font download or swap at all.</dd><dt>Affects</dt><dd>LCP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Ask whether a custom font adds value.</dd><dt>Fix</dt><dd>Apply a system stack.<pre tabindex="0"><code>body { font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif; }</code></pre></dd>
+<dt>Verify</dt><dd>No font requests for body text.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/font-best-practices" rel="noopener">web.dev/articles/font-best-practices</a></dd></dl></details>
+</article>
+<article class="check" id="FONT-07">
+<div class="check-head"><h3>FONT-07 Self-host fonts where licensing allows</h3><span class="tag p-low">Low</span><span class="tag">Moderate</span></div>
+<p>Serve fonts from your own origin.</p>
+<details><summary>How to check and fix<span class="sr"> FONT-07</span></summary><dl>
+<dt>Why it matters</dt><dd>It removes extra connections.</dd><dt>Affects</dt><dd>LCP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Look for third-party font hosts.</dd><dt>Fix</dt><dd>Host the files and keep licence terms.</dd>
+<dt>Verify</dt><dd>No external font origin remains.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/font-best-practices" rel="noopener">web.dev/articles/font-best-practices</a></dd></dl></details>
+</article>
+<article class="check" id="FONT-08">
+<div class="check-head"><h3>FONT-08 Avoid icon fonts</h3><span class="tag p-low">Low</span><span class="tag">Moderate</span></div>
+<p>Replace icon fonts with inline SVG.</p>
+<details><summary>How to check and fix<span class="sr"> FONT-08</span></summary><dl>
+<dt>Why it matters</dt><dd>Icon fonts load many unused glyphs and can flash.</dd><dt>Affects</dt><dd>LCP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Search for icon font files.</dd><dt>Fix</dt><dd>Use only the SVG icons needed.</dd>
+<dt>Verify</dt><dd>The icon font request is gone.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/font-best-practices" rel="noopener">web.dev/articles/font-best-practices</a></dd></dl></details>
+</article>
+</section>
+<section class="category" aria-labelledby="cat-cache">
+<div class="cat-head"><h2 id="cat-cache">Caching and CDN</h2><span data-progress="cache"></span><button type="button" data-reset="cache">Reset category</button></div>
+<article class="check" id="CACHE-01">
+<div class="check-head"><h3>CACHE-01 Cache versioned assets for a long time</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Give hashed files a long max-age and immutable.</p>
+<details><summary>How to check and fix<span class="sr"> CACHE-01</span></summary><dl>
+<dt>Why it matters</dt><dd>Returning visitors reuse local copies.</dd><dt>Affects</dt><dd>TTFB, LCP</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Run the cache lifetime audit.</dd><dt>Fix</dt><dd>Set Cache-Control on fingerprinted files only.<pre tabindex="0"><code>Cache-Control: public, max-age=31536000, immutable</code></pre></dd>
+<dt>Verify</dt><dd>Repeat visits load assets from cache.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/http-cache" rel="noopener">web.dev/articles/http-cache</a></dd></dl></details>
+</article>
+<article class="check" id="CACHE-02">
+<div class="check-head"><h3>CACHE-02 Revalidate HTML</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Do not cache documents in browsers for long periods.</p>
+<details><summary>How to check and fix<span class="sr"> CACHE-02</span></summary><dl>
+<dt>Why it matters</dt><dd>Stale pages can point to missing assets.</dd><dt>Affects</dt><dd>TTFB, LCP</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Inspect the HTML Cache-Control header.</dd><dt>Fix</dt><dd>Use no-cache with ETag, or a short lifetime with edge caching.<pre tabindex="0"><code>Cache-Control: no-cache</code></pre></dd>
+<dt>Verify</dt><dd>Updates appear after deployment.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/http-cache" rel="noopener">web.dev/articles/http-cache</a></dd></dl></details>
+</article>
+<article class="check" id="CACHE-03">
+<div class="check-head"><h3>CACHE-03 Use a CDN for static assets</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Deliver files from locations near visitors.</p>
+<details><summary>How to check and fix<span class="sr"> CACHE-03</span></summary><dl>
+<dt>Why it matters</dt><dd>Shorter distance lowers latency.</dd><dt>Affects</dt><dd>TTFB, LCP</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Check asset response headers for edge hits.</dd><dt>Fix</dt><dd>Put a CDN in front of static files.</dd>
+<dt>Verify</dt><dd>Assets report edge cache hits.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/content-delivery-networks" rel="noopener">web.dev/articles/content-delivery-networks</a></dd></dl></details>
+</article>
+<article class="check" id="CACHE-04">
+<div class="check-head"><h3>CACHE-04 Configure cache keys and query strings</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Ignore tracking parameters in the cache key.</p>
+<details><summary>How to check and fix<span class="sr"> CACHE-04</span></summary><dl>
+<dt>Why it matters</dt><dd>Campaign parameters otherwise cause misses.</dd><dt>Affects</dt><dd>TTFB, LCP</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Request a page with utm parameters and check the header.</dd><dt>Fix</dt><dd>Exclude tracking parameters from the key.</dd>
+<dt>Verify</dt><dd>Campaign URLs report a hit.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/content-delivery-networks" rel="noopener">web.dev/articles/content-delivery-networks</a></dd></dl></details>
+</article>
+<article class="check" id="CACHE-05">
+<div class="check-head"><h3>CACHE-05 Exclude private pages from shared caches</h3><span class="tag p-critical">Critical</span><span class="tag">Moderate</span></div>
+<p>Never cache carts, checkouts or accounts publicly.</p>
+<details><summary>How to check and fix<span class="sr"> CACHE-05</span></summary><dl>
+<dt>Why it matters</dt><dd>Shared caching can expose one user data to another.</dd><dt>Affects</dt><dd>TTFB, LCP</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Request private pages and inspect cache headers.</dd><dt>Fix</dt><dd>Send private or no-store and add bypass rules for session cookies.<pre tabindex="0"><code>Cache-Control: private, no-store</code></pre></dd>
+<dt>Verify</dt><dd>Private pages always miss the shared cache.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/http-cache" rel="noopener">web.dev/articles/http-cache</a></dd></dl></details>
+</article>
+<article class="check" id="CACHE-06">
+<div class="check-head"><h3>CACHE-06 Purge caches on content change</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Refresh cached pages when content updates.</p>
+<details><summary>How to check and fix<span class="sr"> CACHE-06</span></summary><dl>
+<dt>Why it matters</dt><dd>It allows longer lifetimes safely.</dd><dt>Affects</dt><dd>TTFB, LCP</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Edit a page and check how long the old copy stays.</dd><dt>Fix</dt><dd>Connect publishing to cache purge.</dd>
+<dt>Verify</dt><dd>Updates appear promptly.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/content-delivery-networks" rel="noopener">web.dev/articles/content-delivery-networks</a></dd></dl></details>
+</article>
+<article class="check" id="CACHE-07">
+<div class="check-head"><h3>CACHE-07 Use stale-while-revalidate where suitable</h3><span class="tag p-low">Low</span><span class="tag">Moderate</span></div>
+<p>Serve a slightly old copy while refreshing in the background.</p>
+<details><summary>How to check and fix<span class="sr"> CACHE-07</span></summary><dl>
+<dt>Why it matters</dt><dd>Visitors avoid waiting for regeneration.</dd><dt>Affects</dt><dd>TTFB, LCP</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Find pages with periodic slow responses.</dd><dt>Fix</dt><dd>Add the directive if your cache supports it.<pre tabindex="0"><code>Cache-Control: max-age=60, stale-while-revalidate=600</code></pre></dd>
+<dt>Verify</dt><dd>Slow misses become rare.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/http-cache" rel="noopener">web.dev/articles/http-cache</a></dd></dl></details>
+</article>
+<article class="check" id="CACHE-08">
+<div class="check-head"><h3>CACHE-08 Cache third-party data server side</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Store API results rather than calling on each page view.</p>
+<details><summary>How to check and fix<span class="sr"> CACHE-08</span></summary><dl>
+<dt>Why it matters</dt><dd>Slow services otherwise block page generation.</dd><dt>Affects</dt><dd>TTFB, LCP</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Trace outbound calls during rendering.</dd><dt>Fix</dt><dd>Cache with a timeout and fallback.</dd>
+<dt>Verify</dt><dd>Generation time is steady when the service is slow.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-ttfb" rel="noopener">web.dev/articles/optimize-ttfb</a></dd></dl></details>
+</article>
+<article class="check" id="CACHE-09">
+<div class="check-head"><h3>CACHE-09 Use a service worker carefully</h3><span class="tag p-low">Low</span><span class="tag">Hard</span></div>
+<p>Cache the shell and assets for repeat visits.</p>
+<details><summary>How to check and fix<span class="sr"> CACHE-09</span></summary><dl>
+<dt>Why it matters</dt><dd>It can help repeat loads but can also add startup cost.</dd><dt>Affects</dt><dd>TTFB, LCP</dd>
+<dt>Platforms</dt><dd>Custom HTML, CSS and JavaScript, Next.js, React, Vue.js, Angular</dd>
+<dt>Identify</dt><dd>Measure repeat visits with and without it.</dd><dt>Fix</dt><dd>Use a maintained library and navigation preload.</dd>
+<dt>Verify</dt><dd>Repeat visits are faster and updates still arrive.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/http-cache" rel="noopener">web.dev/articles/http-cache</a></dd></dl></details>
+</article>
+<article class="check" id="CACHE-10">
+<div class="check-head"><h3>CACHE-10 Monitor cache hit ratio</h3><span class="tag p-low">Low</span><span class="tag">Easy</span></div>
+<p>Track how often requests are served from cache.</p>
+<details><summary>How to check and fix<span class="sr"> CACHE-10</span></summary><dl>
+<dt>Why it matters</dt><dd>A low ratio explains slow field results.</dd><dt>Affects</dt><dd>TTFB, LCP</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce, Magento / Adobe Commerce, Next.js, React, Vue.js, Angular, Custom HTML, CSS and JavaScript, PHP websites</dd>
+<dt>Identify</dt><dd>Read CDN analytics.</dd><dt>Fix</dt><dd>Fix bypass rules causing misses.</dd>
+<dt>Verify</dt><dd>Hit ratio improves over time.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/content-delivery-networks" rel="noopener">web.dev/articles/content-delivery-networks</a></dd></dl></details>
+</article>
+</section>
+<section class="category" aria-labelledby="cat-wp">
+<div class="cat-head"><h2 id="cat-wp">WordPress</h2><span data-progress="wp"></span><button type="button" data-reset="wp">Reset category</button></div>
+<article class="check" id="WP-01">
+<div class="check-head"><h3>WP-01 Record a baseline before changing WordPress</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Measure key templates and take a backup.</p>
+<details><summary>How to check and fix<span class="sr"> WP-01</span></summary><dl>
+<dt>Why it matters</dt><dd>Without a baseline you cannot tell whether a change helped.</dd><dt>Affects</dt><dd>LCP, INP, TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce</dd>
+<dt>Identify</dt><dd>No earlier results are saved.</dd><dt>Fix</dt><dd>Save results for home, post, page and archive.</dd>
+<dt>Verify</dt><dd>A baseline exists with date and device.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/advanced-administration/performance/optimization/" rel="noopener">developer.wordpress.org/advanced-administration/performance/optimization/</a></dd></dl></details>
+</article>
+<article class="check" id="WP-02">
+<div class="check-head"><h3>WP-02 Use one page caching solution</h3><span class="tag p-critical">Critical</span><span class="tag">Easy</span></div>
+<p>Enable host or plugin page caching, not several at once.</p>
+<details><summary>How to check and fix<span class="sr"> WP-02</span></summary><dl>
+<dt>Why it matters</dt><dd>Overlapping caches cause stale or broken pages.</dd><dt>Affects</dt><dd>LCP, INP, TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce</dd>
+<dt>Identify</dt><dd>List active cache plugins and host features.</dd><dt>Fix</dt><dd>Keep one and configure exclusions.</dd>
+<dt>Verify</dt><dd>Logged-out requests are cache hits.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/advanced-administration/performance/cache/" rel="noopener">developer.wordpress.org/advanced-administration/performance/cache/</a></dd></dl></details>
+</article>
+<article class="check" id="WP-03">
+<div class="check-head"><h3>WP-03 Add a persistent object cache when queries repeat</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Store database results in Redis or Memcached if the host offers it.</p>
+<details><summary>How to check and fix<span class="sr"> WP-03</span></summary><dl>
+<dt>Why it matters</dt><dd>It helps uncached and logged-in requests.</dd><dt>Affects</dt><dd>LCP, INP, TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce</dd>
+<dt>Identify</dt><dd>Check Site Health for the object cache note.</dd><dt>Fix</dt><dd>Enable the host supported drop-in.</dd>
+<dt>Verify</dt><dd>Query time falls on dynamic pages.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/advanced-administration/performance/cache/" rel="noopener">developer.wordpress.org/advanced-administration/performance/cache/</a></dd></dl></details>
+</article>
+<article class="check" id="WP-04">
+<div class="check-head"><h3>WP-04 Audit plugins by their front-end cost</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Find plugins that add scripts, styles or queries to every page.</p>
+<details><summary>How to check and fix<span class="sr"> WP-04</span></summary><dl>
+<dt>Why it matters</dt><dd>Plugin count matters less than what each one loads.</dd><dt>Affects</dt><dd>LCP, INP, TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce</dd>
+<dt>Identify</dt><dd>Use Query Monitor and the network panel.</dd><dt>Fix</dt><dd>Remove or replace costly plugins and load assets only where used.</dd>
+<dt>Verify</dt><dd>Fewer assets and queries per page.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/advanced-administration/performance/optimization/" rel="noopener">developer.wordpress.org/advanced-administration/performance/optimization/</a></dd></dl></details>
+</article>
+<article class="check" id="WP-05">
+<div class="check-head"><h3>WP-05 Dequeue unused plugin assets per template</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Stop assets loading on pages that do not use the feature.</p>
+<details><summary>How to check and fix<span class="sr"> WP-05</span></summary><dl>
+<dt>Why it matters</dt><dd>Unused files slow every page.</dd><dt>Affects</dt><dd>LCP, INP, TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce</dd>
+<dt>Identify</dt><dd>Look for form or slider files on pages without them.</dd><dt>Fix</dt><dd>Dequeue conditionally and test.<pre tabindex="0"><code>add_action(&#39;wp_enqueue_scripts&#39;, function () {
+  if (!is_page(&#39;contact&#39;)) { wp_dequeue_style(&#39;contact-form-7&#39;); wp_dequeue_script(&#39;contact-form-7&#39;); }
+}, 100);</code></pre></dd>
+<dt>Verify</dt><dd>Assets load only where needed.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/reference/functions/wp_enqueue_script/" rel="noopener">developer.wordpress.org/reference/functions/wp_enqueue_script/</a></dd></dl></details>
+</article>
+<article class="check" id="WP-06">
+<div class="check-head"><h3>WP-06 Register scripts with a loading strategy</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Use defer or async arguments available since WordPress 6.3.</p>
+<details><summary>How to check and fix<span class="sr"> WP-06</span></summary><dl>
+<dt>Why it matters</dt><dd>It removes blocking without editing markup.</dd><dt>Affects</dt><dd>LCP, INP, TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce</dd>
+<dt>Identify</dt><dd>Find blocking theme scripts in the head.</dd><dt>Fix</dt><dd>Pass a strategy when enqueuing.<pre tabindex="0"><code>wp_enqueue_script(&#39;theme&#39;, $url, [], &#39;1.0&#39;, [&#39;strategy&#39; =&gt; &#39;defer&#39;, &#39;in_footer&#39; =&gt; true]);</code></pre></dd>
+<dt>Verify</dt><dd>Scripts carry defer and features still work.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/reference/functions/wp_enqueue_script/" rel="noopener">developer.wordpress.org/reference/functions/wp_enqueue_script/</a></dd></dl></details>
+</article>
+<article class="check" id="WP-07">
+<div class="check-head"><h3>WP-07 Use a lightweight theme</h3><span class="tag p-high">High</span><span class="tag">Hard</span></div>
+<p>Choose a theme that ships little CSS and script by default.</p>
+<details><summary>How to check and fix<span class="sr"> WP-07</span></summary><dl>
+<dt>Why it matters</dt><dd>The theme sets the floor for every page.</dd><dt>Affects</dt><dd>LCP, INP, TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce</dd>
+<dt>Identify</dt><dd>Test a plain page with plugins off.</dd><dt>Fix</dt><dd>Remove unused features or move to a leaner theme on staging.</dd>
+<dt>Verify</dt><dd>A blank page loads few assets.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/advanced-administration/performance/optimization/" rel="noopener">developer.wordpress.org/advanced-administration/performance/optimization/</a></dd></dl></details>
+</article>
+<article class="check" id="WP-08">
+<div class="check-head"><h3>WP-08 Control page builder output</h3><span class="tag p-high">High</span><span class="tag">Hard</span></div>
+<p>Reduce nested containers, widgets and global assets.</p>
+<details><summary>How to check and fix<span class="sr"> WP-08</span></summary><dl>
+<dt>Why it matters</dt><dd>Builders can create very large DOM trees.</dd><dt>Affects</dt><dd>LCP, INP, TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce</dd>
+<dt>Identify</dt><dd>Check DOM size on builder pages.</dd><dt>Fix</dt><dd>Simplify layouts and enable the builder asset optimisations.</dd>
+<dt>Verify</dt><dd>DOM size and CSS fall.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/advanced-administration/performance/optimization/" rel="noopener">developer.wordpress.org/advanced-administration/performance/optimization/</a></dd></dl></details>
+</article>
+<article class="check" id="WP-09">
+<div class="check-head"><h3>WP-09 Check that core lazy loading skips the LCP image</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Make sure the first content image is not lazy loaded.</p>
+<details><summary>How to check and fix<span class="sr"> WP-09</span></summary><dl>
+<dt>Why it matters</dt><dd>Some themes and plugins override core behaviour.</dd><dt>Affects</dt><dd>LCP, INP, TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce</dd>
+<dt>Identify</dt><dd>Inspect the hero image attributes.</dd><dt>Fix</dt><dd>Exclude it and set fetchpriority high.</dd>
+<dt>Verify</dt><dd>The hero has no loading=&quot;lazy&quot;.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/advanced-administration/performance/optimization/" rel="noopener">developer.wordpress.org/advanced-administration/performance/optimization/</a></dd></dl></details>
+</article>
+<article class="check" id="WP-10">
+<div class="check-head"><h3>WP-10 Generate correct image sizes</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Register sizes that match theme layouts.</p>
+<details><summary>How to check and fix<span class="sr"> WP-10</span></summary><dl>
+<dt>Why it matters</dt><dd>WordPress can then pick suitable files in srcset.</dd><dt>Affects</dt><dd>LCP, INP, TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce</dd>
+<dt>Identify</dt><dd>Compare displayed and file dimensions.</dd><dt>Fix</dt><dd>Define sizes and regenerate thumbnails.</dd>
+<dt>Verify</dt><dd>Served files match slots.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/advanced-administration/performance/optimization/" rel="noopener">developer.wordpress.org/advanced-administration/performance/optimization/</a></dd></dl></details>
+</article>
+<article class="check" id="WP-11">
+<div class="check-head"><h3>WP-11 Disable unused front-end extras</h3><span class="tag p-low">Low</span><span class="tag">Easy</span></div>
+<p>Remove features such as emoji scripts if not needed.</p>
+<details><summary>How to check and fix<span class="sr"> WP-11</span></summary><dl>
+<dt>Why it matters</dt><dd>Small savings on every page add up.</dd><dt>Affects</dt><dd>LCP, INP, TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce</dd>
+<dt>Identify</dt><dd>Look for extra inline and external scripts.</dd><dt>Fix</dt><dd>Disable with a small snippet or plugin and test.<pre tabindex="0"><code>remove_action(&#39;wp_head&#39;, &#39;print_emoji_detection_script&#39;, 7);
+remove_action(&#39;wp_print_styles&#39;, &#39;print_emoji_styles&#39;);</code></pre></dd>
+<dt>Verify</dt><dd>The extra requests disappear.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/advanced-administration/performance/optimization/" rel="noopener">developer.wordpress.org/advanced-administration/performance/optimization/</a></dd></dl></details>
+</article>
+<article class="check" id="WP-12">
+<div class="check-head"><h3>WP-12 Clean up expired data and revisions</h3><span class="tag p-low">Low</span><span class="tag">Easy</span></div>
+<p>Remove old transients and excess revisions after a backup.</p>
+<details><summary>How to check and fix<span class="sr"> WP-12</span></summary><dl>
+<dt>Why it matters</dt><dd>Very large tables slow queries.</dd><dt>Affects</dt><dd>LCP, INP, TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce</dd>
+<dt>Identify</dt><dd>Check table sizes.</dd><dt>Fix</dt><dd>Clean on a schedule and limit revisions.<pre tabindex="0"><code>define(&#39;WP_POST_REVISIONS&#39;, 10);</code></pre></dd>
+<dt>Verify</dt><dd>Database size falls.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/advanced-administration/performance/optimization/" rel="noopener">developer.wordpress.org/advanced-administration/performance/optimization/</a></dd></dl></details>
+</article>
+<article class="check" id="WP-13">
+<div class="check-head"><h3>WP-13 Run scheduled tasks from the server</h3><span class="tag p-low">Low</span><span class="tag">Moderate</span></div>
+<p>Trigger WP-Cron from system cron on busy sites.</p>
+<details><summary>How to check and fix<span class="sr"> WP-13</span></summary><dl>
+<dt>Why it matters</dt><dd>Visitor requests no longer carry scheduled work.</dd><dt>Affects</dt><dd>LCP, INP, TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce</dd>
+<dt>Identify</dt><dd>Look for slow requests that spawn cron.</dd><dt>Fix</dt><dd>Disable request-based cron only after adding a server job.<pre tabindex="0"><code>define(&#39;DISABLE_WP_CRON&#39;, true);</code></pre></dd>
+<dt>Verify</dt><dd>Scheduled tasks still run on time.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/advanced-administration/performance/optimization/" rel="noopener">developer.wordpress.org/advanced-administration/performance/optimization/</a></dd></dl></details>
+</article>
+<article class="check" id="WP-14">
+<div class="check-head"><h3>WP-14 Reduce Heartbeat and admin-ajax load</h3><span class="tag p-low">Low</span><span class="tag">Moderate</span></div>
+<p>Limit frequent background requests.</p>
+<details><summary>How to check and fix<span class="sr"> WP-14</span></summary><dl>
+<dt>Why it matters</dt><dd>They use server capacity needed by visitors.</dd><dt>Affects</dt><dd>LCP, INP, TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce</dd>
+<dt>Identify</dt><dd>Check logs for admin-ajax volume.</dd><dt>Fix</dt><dd>Reduce frequency and replace front-end admin-ajax use where possible.</dd>
+<dt>Verify</dt><dd>Server load from these calls falls.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/advanced-administration/performance/optimization/" rel="noopener">developer.wordpress.org/advanced-administration/performance/optimization/</a></dd></dl></details>
+</article>
+<article class="check" id="WP-15">
+<div class="check-head"><h3>WP-15 Keep core, theme and plugins updated</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Apply updates after testing.</p>
+<details><summary>How to check and fix<span class="sr"> WP-15</span></summary><dl>
+<dt>Why it matters</dt><dd>Releases often include performance and security fixes.</dd><dt>Affects</dt><dd>LCP, INP, TTFB</dd>
+<dt>Platforms</dt><dd>WordPress, WooCommerce</dd>
+<dt>Identify</dt><dd>Review the updates screen.</dd><dt>Fix</dt><dd>Update on staging, then live, with a backup.</dd>
+<dt>Verify</dt><dd>Versions are current and pages work.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/advanced-administration/performance/optimization/" rel="noopener">developer.wordpress.org/advanced-administration/performance/optimization/</a></dd></dl></details>
+</article>
+</section>
+<section class="category" aria-labelledby="cat-woo">
+<div class="cat-head"><h2 id="cat-woo">WooCommerce</h2><span data-progress="woo"></span><button type="button" data-reset="woo">Reset category</button></div>
+<article class="check" id="WOO-01">
+<div class="check-head"><h3>WOO-01 Exclude cart, checkout and account pages from caching</h3><span class="tag p-critical">Critical</span><span class="tag">Easy</span></div>
+<p>Keep personal store pages out of page caches.</p>
+<details><summary>How to check and fix<span class="sr"> WOO-01</span></summary><dl>
+<dt>Why it matters</dt><dd>Cached carts can show another shopper their data.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WooCommerce</dd>
+<dt>Identify</dt><dd>Check cache headers on those pages with items in the cart.</dd><dt>Fix</dt><dd>Add exclusions for the pages and WooCommerce cookies.</dd>
+<dt>Verify</dt><dd>They never return a cache hit.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/" rel="noopener">developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/</a></dd></dl></details>
+</article>
+<article class="check" id="WOO-02">
+<div class="check-head"><h3>WOO-02 Control cart fragment requests</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Stop cart update requests on pages that do not need them.</p>
+<details><summary>How to check and fix<span class="sr"> WOO-02</span></summary><dl>
+<dt>Why it matters</dt><dd>They bypass the page cache and add script work.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WooCommerce</dd>
+<dt>Identify</dt><dd>Look for wc-ajax=get_refreshed_fragments.</dd><dt>Fix</dt><dd>Disable where no live mini cart is shown and test the cart.</dd>
+<dt>Verify</dt><dd>The request no longer fires on content pages.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/" rel="noopener">developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/</a></dd></dl></details>
+</article>
+<article class="check" id="WOO-03">
+<div class="check-head"><h3>WOO-03 Load store assets only on store pages</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Keep WooCommerce scripts off unrelated pages.</p>
+<details><summary>How to check and fix<span class="sr"> WOO-03</span></summary><dl>
+<dt>Why it matters</dt><dd>Blog and landing pages carry needless code.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WooCommerce</dd>
+<dt>Identify</dt><dd>Check the network list on a blog post.</dd><dt>Fix</dt><dd>Dequeue conditionally with is_woocommerce, is_cart and is_checkout.</dd>
+<dt>Verify</dt><dd>Content pages load no store assets and the store still works.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://developer.wordpress.org/reference/functions/wp_enqueue_script/" rel="noopener">developer.wordpress.org/reference/functions/wp_enqueue_script/</a></dd></dl></details>
+</article>
+<article class="check" id="WOO-04">
+<div class="check-head"><h3>WOO-04 Optimise the product main image</h3><span class="tag p-critical">Critical</span><span class="tag">Easy</span></div>
+<p>Treat the first product image as the LCP element.</p>
+<details><summary>How to check and fix<span class="sr"> WOO-04</span></summary><dl>
+<dt>Why it matters</dt><dd>It decides LCP on product pages.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WooCommerce, Shopify, Magento / Adobe Commerce</dd>
+<dt>Identify</dt><dd>Identify the LCP element on a product page.</dd><dt>Fix</dt><dd>Size it correctly, do not lazy load it and give it high priority.</dd>
+<dt>Verify</dt><dd>Product page LCP falls.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-lcp" rel="noopener">web.dev/articles/optimize-lcp</a></dd></dl></details>
+</article>
+<article class="check" id="WOO-05">
+<div class="check-head"><h3>WOO-05 Limit products per archive page</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Show a sensible number of items with pagination.</p>
+<details><summary>How to check and fix<span class="sr"> WOO-05</span></summary><dl>
+<dt>Why it matters</dt><dd>Huge grids inflate DOM and image requests.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WooCommerce, Shopify, Magento / Adobe Commerce</dd>
+<dt>Identify</dt><dd>Count items and requests on category pages.</dd><dt>Fix</dt><dd>Reduce the page size and lazy load later rows.</dd>
+<dt>Verify</dt><dd>Fewer requests and nodes.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/dom-size-and-interactivity" rel="noopener">web.dev/articles/dom-size-and-interactivity</a></dd></dl></details>
+</article>
+<article class="check" id="WOO-06">
+<div class="check-head"><h3>WOO-06 Make variation selection responsive</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Keep attribute changes quick on products with many variations.</p>
+<details><summary>How to check and fix<span class="sr"> WOO-06</span></summary><dl>
+<dt>Why it matters</dt><dd>Heavy handlers hurt INP at the moment of buying.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WooCommerce</dd>
+<dt>Identify</dt><dd>Profile a variation click.</dd><dt>Fix</dt><dd>Trim extensions hooked to variation events and large variation data.</dd>
+<dt>Verify</dt><dd>Interaction time falls.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-inp" rel="noopener">web.dev/articles/optimize-inp</a></dd></dl></details>
+</article>
+<article class="check" id="WOO-07">
+<div class="check-head"><h3>WOO-07 Make add to cart respond at once</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Show feedback before the request completes.</p>
+<details><summary>How to check and fix<span class="sr"> WOO-07</span></summary><dl>
+<dt>Why it matters</dt><dd>A frozen button invites repeat clicks.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WooCommerce, Shopify, Magento / Adobe Commerce</dd>
+<dt>Identify</dt><dd>Add to cart on a slow connection.</dd><dt>Fix</dt><dd>Update button state immediately and defer tracking.</dd>
+<dt>Verify</dt><dd>Paint follows the click quickly.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-inp" rel="noopener">web.dev/articles/optimize-inp</a></dd></dl></details>
+</article>
+<article class="check" id="WOO-08">
+<div class="check-head"><h3>WOO-08 Simplify layered navigation filters</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Keep filtering queries and rendering light.</p>
+<details><summary>How to check and fix<span class="sr"> WOO-08</span></summary><dl>
+<dt>Why it matters</dt><dd>Filters can be slow and uncached.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WooCommerce, Magento / Adobe Commerce</dd>
+<dt>Identify</dt><dd>Measure filtered URLs.</dd><dt>Fix</dt><dd>Use indexed lookups and limit options.</dd>
+<dt>Verify</dt><dd>Filtered pages respond faster.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-ttfb" rel="noopener">web.dev/articles/optimize-ttfb</a></dd></dl></details>
+</article>
+<article class="check" id="WOO-09">
+<div class="check-head"><h3>WOO-09 Use high-performance order storage</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Use the dedicated order tables available in current WooCommerce.</p>
+<details><summary>How to check and fix<span class="sr"> WOO-09</span></summary><dl>
+<dt>Why it matters</dt><dd>It improves order queries and checkout under load.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WooCommerce</dd>
+<dt>Identify</dt><dd>Check the order data storage setting.</dd><dt>Fix</dt><dd>Migrate after confirming extension compatibility on staging.</dd>
+<dt>Verify</dt><dd>Orders work and admin queries are quicker.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/" rel="noopener">developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/</a></dd></dl></details>
+</article>
+<article class="check" id="WOO-10">
+<div class="check-head"><h3>WOO-10 Audit payment and marketing scripts on checkout</h3><span class="tag p-high">High</span><span class="tag">Moderate</span></div>
+<p>Load gateway and tracking code only where required.</p>
+<details><summary>How to check and fix<span class="sr"> WOO-10</span></summary><dl>
+<dt>Why it matters</dt><dd>Checkout interactions compete with third parties.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WooCommerce, Shopify, Magento / Adobe Commerce</dd>
+<dt>Identify</dt><dd>List third parties on checkout.</dd><dt>Fix</dt><dd>Remove unneeded tags and limit payment scripts to payment steps.</dd>
+<dt>Verify</dt><dd>Fewer long tasks at checkout and payments still work.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript" rel="noopener">web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript</a></dd></dl></details>
+</article>
+<article class="check" id="WOO-11">
+<div class="check-head"><h3>WOO-11 Prevent layout shift from store notices</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Reserve room or overlay sale and cart notices.</p>
+<details><summary>How to check and fix<span class="sr"> WOO-11</span></summary><dl>
+<dt>Why it matters</dt><dd>Notices inserted on load push products down.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WooCommerce</dd>
+<dt>Identify</dt><dd>Load archive and product pages in a new session.</dd><dt>Fix</dt><dd>Position notices so content does not move.</dd>
+<dt>Verify</dt><dd>No shift from notices.</dd><dt>Verification</dt><dd>Automated hint available</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/optimize-cls" rel="noopener">web.dev/articles/optimize-cls</a></dd></dl></details>
+</article>
+<article class="check" id="WOO-12">
+<div class="check-head"><h3>WOO-12 Test the whole purchase path after optimisation</h3><span class="tag p-critical">Critical</span><span class="tag">Easy</span></div>
+<p>Verify cart, coupons, shipping, payment and emails.</p>
+<details><summary>How to check and fix<span class="sr"> WOO-12</span></summary><dl>
+<dt>Why it matters</dt><dd>Aggressive deferring and caching often break checkout.</dd><dt>Affects</dt><dd>LCP, INP</dd>
+<dt>Platforms</dt><dd>WooCommerce, Shopify, Magento / Adobe Commerce</dd>
+<dt>Identify</dt><dd>No test order is made after changes.</dd><dt>Fix</dt><dd>Run test orders with gateway sandbox mode.</dd>
+<dt>Verify</dt><dd>All steps succeed on mobile and desktop.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/" rel="noopener">developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/</a></dd></dl></details>
+</article>
+</section>
+<section class="category" aria-labelledby="cat-test">
+<div class="cat-head"><h2 id="cat-test">Testing and monitoring</h2><span data-progress="test"></span><button type="button" data-reset="test">Reset category</button></div>
+<article class="check" id="TEST-01">
+<div class="check-head"><h3>TEST-01 Review field data before lab data</h3><span class="tag p-critical">Critical</span><span class="tag">Easy</span></div>
+<p>Start from what real visitors experienced.</p>
+<details><summary>How to check and fix<span class="sr"> TEST-01</span></summary><dl>
+<dt>Why it matters</dt><dd>Core Web Vitals are assessed on field data.</dd><dt>Affects</dt><dd>LCP, INP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Open PageSpeed Insights and read the field section.</dd><dt>Fix</dt><dd>Prioritise metrics that fail at the 75th percentile.</dd>
+<dt>Verify</dt><dd>Priorities match field results.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/lab-and-field-data-differences" rel="noopener">web.dev/articles/lab-and-field-data-differences</a></dd></dl></details>
+</article>
+<article class="check" id="TEST-02">
+<div class="check-head"><h3>TEST-02 Check both mobile and desktop</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Assess each form factor separately.</p>
+<details><summary>How to check and fix<span class="sr"> TEST-02</span></summary><dl>
+<dt>Why it matters</dt><dd>Passing on desktop does not mean passing on phones.</dd><dt>Affects</dt><dd>LCP, INP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Only one device type has been tested.</dd><dt>Fix</dt><dd>Test and record both.</dd>
+<dt>Verify</dt><dd>Both have dated results.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/vitals" rel="noopener">web.dev/articles/vitals</a></dd></dl></details>
+</article>
+<article class="check" id="TEST-03">
+<div class="check-head"><h3>TEST-03 Note whether data is URL or origin level</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Origin data covers the whole site when a page lacks enough traffic.</p>
+<details><summary>How to check and fix<span class="sr"> TEST-03</span></summary><dl>
+<dt>Why it matters</dt><dd>Origin values can hide a slow template.</dd><dt>Affects</dt><dd>LCP, INP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Read the label above the field data.</dd><dt>Fix</dt><dd>Record the scope and use lab tests for low-traffic pages.</dd>
+<dt>Verify</dt><dd>Reports state the scope.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.chrome.com/docs/crux" rel="noopener">developer.chrome.com/docs/crux</a></dd></dl></details>
+</article>
+<article class="check" id="TEST-04">
+<div class="check-head"><h3>TEST-04 Watch Search Console Core Web Vitals</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Monitor URL groups reported as poor or needing improvement.</p>
+<details><summary>How to check and fix<span class="sr"> TEST-04</span></summary><dl>
+<dt>Why it matters</dt><dd>It shows which templates affect the site.</dd><dt>Affects</dt><dd>LCP, INP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Open the Core Web Vitals report.</dd><dt>Fix</dt><dd>Fix by group and start validation afterwards.</dd>
+<dt>Verify</dt><dd>Groups move to good over following weeks.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developers.google.com/search/docs/appearance/core-web-vitals" rel="noopener">developers.google.com/search/docs/appearance/core-web-vitals</a></dd></dl></details>
+</article>
+<article class="check" id="TEST-05">
+<div class="check-head"><h3>TEST-05 Collect your own real user monitoring</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Send web-vitals values with page type to your analytics.</p>
+<details><summary>How to check and fix<span class="sr"> TEST-05</span></summary><dl>
+<dt>Why it matters</dt><dd>You get faster and more detailed feedback than CrUX.</dd><dt>Affects</dt><dd>LCP, INP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Only aggregated public data is available.</dd><dt>Fix</dt><dd>Add the web-vitals library with consent where required.</dd>
+<dt>Verify</dt><dd>Values arrive with page and device context.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://github.com/GoogleChrome/web-vitals" rel="noopener">github.com/GoogleChrome/web-vitals</a></dd></dl></details>
+</article>
+<article class="check" id="TEST-06">
+<div class="check-head"><h3>TEST-06 Allow for the 28-day window</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Expect field values to change gradually after a fix.</p>
+<details><summary>How to check and fix<span class="sr"> TEST-06</span></summary><dl>
+<dt>Why it matters</dt><dd>CrUX in PageSpeed Insights covers a rolling 28 days.</dd><dt>Affects</dt><dd>LCP, INP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>A fix looks ineffective right away.</dd><dt>Fix</dt><dd>Compare lab results now and field results after several weeks.</dd>
+<dt>Verify</dt><dd>Field trend reflects the change.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.chrome.com/docs/crux" rel="noopener">developer.chrome.com/docs/crux</a></dd></dl></details>
+</article>
+<article class="check" id="TEST-07">
+<div class="check-head"><h3>TEST-07 Run lab tests several times</h3><span class="tag p-medium">Medium</span><span class="tag">Easy</span></div>
+<p>Use the median of repeated runs.</p>
+<details><summary>How to check and fix<span class="sr"> TEST-07</span></summary><dl>
+<dt>Why it matters</dt><dd>Single runs vary with network and server.</dd><dt>Affects</dt><dd>LCP, INP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Scores differ between identical tests.</dd><dt>Fix</dt><dd>Run at least three times under the same settings.</dd>
+<dt>Verify</dt><dd>The median is recorded.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.chrome.com/docs/lighthouse/overview" rel="noopener">developer.chrome.com/docs/lighthouse/overview</a></dd></dl></details>
+</article>
+<article class="check" id="TEST-08">
+<div class="check-head"><h3>TEST-08 Do not treat TBT as INP</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Use Total Blocking Time only as a lab hint for responsiveness.</p>
+<details><summary>How to check and fix<span class="sr"> TEST-08</span></summary><dl>
+<dt>Why it matters</dt><dd>INP needs real interactions and can differ from TBT.</dd><dt>Affects</dt><dd>LCP, INP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>Reports show TBT where INP is expected.</dd><dt>Fix</dt><dd>Label both correctly and measure INP from users.</dd>
+<dt>Verify</dt><dd>Reports keep the two separate.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://web.dev/articles/lab-and-field-data-differences" rel="noopener">web.dev/articles/lab-and-field-data-differences</a></dd></dl></details>
+</article>
+<article class="check" id="TEST-09">
+<div class="check-head"><h3>TEST-09 Automate regression checks</h3><span class="tag p-medium">Medium</span><span class="tag">Moderate</span></div>
+<p>Run Lighthouse CI on your own builds.</p>
+<details><summary>How to check and fix<span class="sr"> TEST-09</span></summary><dl>
+<dt>Why it matters</dt><dd>Problems are caught before release.</dd><dt>Affects</dt><dd>LCP, INP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>No automated performance check runs.</dd><dt>Fix</dt><dd>Add assertions for key pages.</dd>
+<dt>Verify</dt><dd>A regression fails the pipeline.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://github.com/GoogleChrome/lighthouse-ci" rel="noopener">github.com/GoogleChrome/lighthouse-ci</a></dd></dl></details>
+</article>
+<article class="check" id="TEST-10">
+<div class="check-head"><h3>TEST-10 Re-test after every release</h3><span class="tag p-high">High</span><span class="tag">Easy</span></div>
+<p>Measure key templates after deployments, plugin updates and new tags.</p>
+<details><summary>How to check and fix<span class="sr"> TEST-10</span></summary><dl>
+<dt>Why it matters</dt><dd>Performance regresses silently.</dd><dt>Affects</dt><dd>LCP, INP, CLS</dd>
+<dt>Platforms</dt><dd>All</dd>
+<dt>Identify</dt><dd>No post-release check is recorded.</dd><dt>Fix</dt><dd>Add a check to the release routine.</dd>
+<dt>Verify</dt><dd>Each release has saved results.</dd><dt>Verification</dt><dd>Manual</dd>
+<dt>Documentation</dt><dd><a href="https://developer.chrome.com/docs/devtools/performance/overview" rel="noopener">developer.chrome.com/docs/devtools/performance/overview</a></dd></dl></details>
+</article>
+</section>
+</main>
+<footer>
+<nav aria-label="Footer"><ul><li><a href="../pages/faq.html">FAQ</a></li><li><a href="../pages/changelog.html">Changelog</a></li><li><a href="../pages/about.html">About</a></li><li><a href="../pages/contribute.html">Contribute</a></li><li><a href="../pages/privacy.html">Privacy</a></li><li><a href="https://github.com/dilipkumar06/core-web-vitals-checklist">Source on GitHub</a></li></ul></nav>
+<p>Free and open source under the MIT licence. Not affiliated with Google.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,279 @@
+[
+ {
+  "id": "WOO-01",
+  "title": "Exclude cart, checkout and account pages from caching",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Keep personal store pages out of page caches.",
+  "why": "Cached carts can show another shopper their data.",
+  "metric": "LCP, INP",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "woo"
+  ],
+  "identify": "Check cache headers on those pages with items in the cart.",
+  "fix": "Add exclusions for the pages and WooCommerce cookies.",
+  "verify": "They never return a cache hit.",
+  "code": "",
+  "reference": "https://developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WOO-02",
+  "title": "Control cart fragment requests",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Stop cart update requests on pages that do not need them.",
+  "why": "They bypass the page cache and add script work.",
+  "metric": "LCP, INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "woo"
+  ],
+  "identify": "Look for wc-ajax=get_refreshed_fragments.",
+  "fix": "Disable where no live mini cart is shown and test the cart.",
+  "verify": "The request no longer fires on content pages.",
+  "code": "",
+  "reference": "https://developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WOO-03",
+  "title": "Load store assets only on store pages",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Keep WooCommerce scripts off unrelated pages.",
+  "why": "Blog and landing pages carry needless code.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "woo"
+  ],
+  "identify": "Check the network list on a blog post.",
+  "fix": "Dequeue conditionally with is_woocommerce, is_cart and is_checkout.",
+  "verify": "Content pages load no store assets and the store still works.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/reference/functions/wp_enqueue_script/",
+  "audits": [
+   "unused-javascript",
+   "unused-css-rules"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WOO-04",
+  "title": "Optimise the product main image",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Treat the first product image as the LCP element.",
+  "why": "It decides LCP on product pages.",
+  "metric": "LCP, INP",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "woo",
+   "shopify",
+   "magento"
+  ],
+  "identify": "Identify the LCP element on a product page.",
+  "fix": "Size it correctly, do not lazy load it and give it high priority.",
+  "verify": "Product page LCP falls.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-lcp",
+  "audits": [
+   "lcp-discovery-insight",
+   "image-delivery-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WOO-05",
+  "title": "Limit products per archive page",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Show a sensible number of items with pagination.",
+  "why": "Huge grids inflate DOM and image requests.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "woo",
+   "shopify",
+   "magento"
+  ],
+  "identify": "Count items and requests on category pages.",
+  "fix": "Reduce the page size and lazy load later rows.",
+  "verify": "Fewer requests and nodes.",
+  "code": "",
+  "reference": "https://web.dev/articles/dom-size-and-interactivity",
+  "audits": [
+   "dom-size-insight",
+   "dom-size"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WOO-06",
+  "title": "Make variation selection responsive",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Keep attribute changes quick on products with many variations.",
+  "why": "Heavy handlers hurt INP at the moment of buying.",
+  "metric": "LCP, INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "woo"
+  ],
+  "identify": "Profile a variation click.",
+  "fix": "Trim extensions hooked to variation events and large variation data.",
+  "verify": "Interaction time falls.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WOO-07",
+  "title": "Make add to cart respond at once",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Show feedback before the request completes.",
+  "why": "A frozen button invites repeat clicks.",
+  "metric": "LCP, INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "woo",
+   "shopify",
+   "magento"
+  ],
+  "identify": "Add to cart on a slow connection.",
+  "fix": "Update button state immediately and defer tracking.",
+  "verify": "Paint follows the click quickly.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-inp",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WOO-08",
+  "title": "Simplify layered navigation filters",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Keep filtering queries and rendering light.",
+  "why": "Filters can be slow and uncached.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "woo",
+   "magento"
+  ],
+  "identify": "Measure filtered URLs.",
+  "fix": "Use indexed lookups and limit options.",
+  "verify": "Filtered pages respond faster.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-ttfb",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WOO-09",
+  "title": "Use high-performance order storage",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Use the dedicated order tables available in current WooCommerce.",
+  "why": "It improves order queries and checkout under load.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "woo"
+  ],
+  "identify": "Check the order data storage setting.",
+  "fix": "Migrate after confirming extension compatibility on staging.",
+  "verify": "Orders work and admin queries are quicker.",
+  "code": "",
+  "reference": "https://developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "WOO-10",
+  "title": "Audit payment and marketing scripts on checkout",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Load gateway and tracking code only where required.",
+  "why": "Checkout interactions compete with third parties.",
+  "metric": "LCP, INP",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "woo",
+   "shopify",
+   "magento"
+  ],
+  "identify": "List third parties on checkout.",
+  "fix": "Remove unneeded tags and limit payment scripts to payment steps.",
+  "verify": "Fewer long tasks at checkout and payments still work.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimizing-content-efficiency-loading-third-party-javascript",
+  "audits": [
+   "third-parties-insight",
+   "third-party-summary"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WOO-11",
+  "title": "Prevent layout shift from store notices",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Reserve room or overlay sale and cart notices.",
+  "why": "Notices inserted on load push products down.",
+  "metric": "LCP, INP",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "woo"
+  ],
+  "identify": "Load archive and product pages in a new session.",
+  "fix": "Position notices so content does not move.",
+  "verify": "No shift from notices.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-cls",
+  "audits": [
+   "cls-culprits-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "WOO-12",
+  "title": "Test the whole purchase path after optimisation",
+  "category": "woo",
+  "categoryName": "WooCommerce",
+  "description": "Verify cart, coupons, shipping, payment and emails.",
+  "why": "Aggressive deferring and caching often break checkout.",
+  "metric": "LCP, INP",
+  "priority": "Critical",
+  "difficulty": "Easy",
+  "platforms": [
+   "woo",
+   "shopify",
+   "magento"
+  ],
+  "identify": "No test order is made after changes.",
+  "fix": "Run test orders with gateway sandbox mode.",
+  "verify": "All steps succeed on mobile and desktop.",
+  "code": "",
+  "reference": "https://developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/",
+  "audits": [],
+  "verification": "Manual"
+ }
+]

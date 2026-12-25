@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://www.googleapis.com; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>WooCommerce: Core Web Vitals guide</title>
+<meta name="description" content="WooCommerce performance optimisation: methods, limitations and a filtered Core Web Vitals checklist.">
+<link rel="canonical" href="https://dilipkumar06.github.io/core-web-vitals-checklist/pages/platforms/woo.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WooCommerce: Core Web Vitals guide">
+<meta property="og:description" content="WooCommerce performance optimisation: methods, limitations and a filtered Core Web Vitals checklist.">
+<meta property="og:url" content="https://dilipkumar06.github.io/core-web-vitals-checklist/pages/platforms/woo.html">
+<meta property="og:image" content="https://dilipkumar06.github.io/core-web-vitals-checklist/assets/images/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/app.css">
+<script src="../../assets/js/theme.js"></script>
+<script type="module" src="../../assets/js/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="logo" href="../../"><img src="../../assets/icons/favicon.svg" alt="" width="20" height="20"> Core Web Vitals Toolkit</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="../../pages/analyzer.html">Analyzer</a></li><li><a href="../../pages/checklist.html">Checklist</a></li><li><a href="../../pages/platforms.html">Platforms</a></li><li><a href="../../pages/compare.html">Compare</a></li><li><a href="../../pages/budget.html">Budget</a></li><li><a href="../../pages/reports.html">Reports</a></li><li><a href="../../pages/docs.html">Docs</a></li></ul></nav>
+<button id="theme" type="button">Theme</button>
+</header>
+<main id="main">
+<div id="status" role="status" aria-live="polite"></div>
+<noscript><p class="notice">The interactive tools need JavaScript. The reference content is readable without it.</p></noscript>
+<p><a href="../platforms.html">Platform guides</a></p><h1>WooCommerce</h1><p class="lead">Cache the catalogue, never cache personal pages, and keep product pages and checkout light.</p>
+<h2>What to do</h2><ul><li>Exclude cart, checkout and account pages from page caching.</li><li>Stop cart fragment requests where no live mini cart is shown.</li><li>Treat the main product image as the LCP element.</li><li>Use High-Performance Order Storage after checking extension compatibility.</li></ul><h2>Example</h2><pre tabindex="0"><code>add_action(&#39;wp_enqueue_scripts&#39;, function () {
+  if (function_exists(&#39;is_cart&#39;) &amp;&amp; !is_cart() &amp;&amp; !is_checkout()) {
+    wp_dequeue_script(&#39;wc-cart-fragments&#39;); // only if your theme has no live mini cart
+  }
+}, 99);</code></pre>
+<h2>Limitations</h2><ul><li>Payment gateway scripts are needed on payment steps and cannot simply be delayed.</li><li>Every optimisation needs a test order.</li></ul>
+<h2>Checks specific to this platform</h2><ul><li><a href="../checklist.html#CLS-11">CLS-11 Reserve space for product galleries</a></li><li><a href="../checklist.html#WP-01">WP-01 Record a baseline before changing WordPress</a></li><li><a href="../checklist.html#WP-02">WP-02 Use one page caching solution</a></li><li><a href="../checklist.html#WP-03">WP-03 Add a persistent object cache when queries repeat</a></li><li><a href="../checklist.html#WP-04">WP-04 Audit plugins by their front-end cost</a></li><li><a href="../checklist.html#WP-05">WP-05 Dequeue unused plugin assets per template</a></li><li><a href="../checklist.html#WP-06">WP-06 Register scripts with a loading strategy</a></li><li><a href="../checklist.html#WP-07">WP-07 Use a lightweight theme</a></li><li><a href="../checklist.html#WP-08">WP-08 Control page builder output</a></li><li><a href="../checklist.html#WP-09">WP-09 Check that core lazy loading skips the LCP image</a></li><li><a href="../checklist.html#WP-10">WP-10 Generate correct image sizes</a></li><li><a href="../checklist.html#WP-11">WP-11 Disable unused front-end extras</a></li><li><a href="../checklist.html#WP-12">WP-12 Clean up expired data and revisions</a></li><li><a href="../checklist.html#WP-13">WP-13 Run scheduled tasks from the server</a></li><li><a href="../checklist.html#WP-14">WP-14 Reduce Heartbeat and admin-ajax load</a></li><li><a href="../checklist.html#WP-15">WP-15 Keep core, theme and plugins updated</a></li><li><a href="../checklist.html#WOO-01">WOO-01 Exclude cart, checkout and account pages from caching</a></li><li><a href="../checklist.html#WOO-02">WOO-02 Control cart fragment requests</a></li><li><a href="../checklist.html#WOO-03">WOO-03 Load store assets only on store pages</a></li><li><a href="../checklist.html#WOO-04">WOO-04 Optimise the product main image</a></li><li><a href="../checklist.html#WOO-05">WOO-05 Limit products per archive page</a></li><li><a href="../checklist.html#WOO-06">WOO-06 Make variation selection responsive</a></li><li><a href="../checklist.html#WOO-07">WOO-07 Make add to cart respond at once</a></li><li><a href="../checklist.html#WOO-08">WOO-08 Simplify layered navigation filters</a></li><li><a href="../checklist.html#WOO-09">WOO-09 Use high-performance order storage</a></li><li><a href="../checklist.html#WOO-10">WOO-10 Audit payment and marketing scripts on checkout</a></li><li><a href="../checklist.html#WOO-11">WOO-11 Prevent layout shift from store notices</a></li><li><a href="../checklist.html#WOO-12">WOO-12 Test the whole purchase path after optimisation</a></li></ul>
+<p><a class="button" href="../checklist.html?platform=woo">Open the checklist filtered for WooCommerce</a></p>
+<p>Documentation: <a href="https://developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/" rel="noopener">developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/</a></p>
+</main>
+<footer>
+<nav aria-label="Footer"><ul><li><a href="../../pages/faq.html">FAQ</a></li><li><a href="../../pages/changelog.html">Changelog</a></li><li><a href="../../pages/about.html">About</a></li><li><a href="../../pages/contribute.html">Contribute</a></li><li><a href="../../pages/privacy.html">Privacy</a></li><li><a href="https://github.com/dilipkumar06/core-web-vitals-checklist">Source on GitHub</a></li></ul></nav>
+<p>Free and open source under the MIT licence. Not affiliated with Google.</p>
+</footer>
+</body>
+</html>

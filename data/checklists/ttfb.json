@@ -1,0 +1,273 @@
+[
+ {
+  "id": "TTFB-01",
+  "title": "Measure TTFB from real visitors",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Check field TTFB as well as lab results.",
+  "why": "Server delay comes before every other loading step.",
+  "metric": "TTFB",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Read TTFB in PageSpeed Insights field data.",
+  "fix": "Target about 0.8 s or less at the 75th percentile as a guide.",
+  "verify": "Field TTFB trends down.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-ttfb",
+  "audits": [
+   "document-latency-insight",
+   "server-response-time"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "TTFB-02",
+  "title": "Serve cached HTML for anonymous visitors",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Return stored pages instead of rebuilding them on each request.",
+  "why": "Page generation is often the largest part of TTFB.",
+  "metric": "TTFB",
+  "priority": "Critical",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Check cache headers such as x-cache or cf-cache-status.",
+  "fix": "Enable full-page caching with correct purge rules.",
+  "verify": "Repeat requests report a cache hit.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-ttfb",
+  "audits": [
+   "document-latency-insight",
+   "server-response-time"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "TTFB-03",
+  "title": "Remove redirect chains",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Link straight to the final URL.",
+  "why": "Each redirect adds a round trip before HTML.",
+  "metric": "TTFB",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "all"
+  ],
+  "identify": "Trace the URL, including http, www and trailing slash forms.",
+  "fix": "Collapse to one hop and update internal links.",
+  "verify": "Navigation reaches the page with at most one redirect.",
+  "code": "curl -sIL http://example.com | grep -iE \"^(HTTP|location)\"",
+  "reference": "https://web.dev/articles/optimize-ttfb",
+  "audits": [
+   "redirects",
+   "document-latency-insight"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "TTFB-04",
+  "title": "Compress HTML responses",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Use Brotli or gzip for documents.",
+  "why": "Smaller documents arrive sooner.",
+  "metric": "TTFB",
+  "priority": "High",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Check the content-encoding response header.",
+  "fix": "Enable compression on the server or CDN.",
+  "verify": "The header shows br or gzip.",
+  "code": "",
+  "reference": "https://web.dev/articles/reduce-network-payloads-using-text-compression",
+  "audits": [
+   "document-latency-insight",
+   "uses-text-compression"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "TTFB-05",
+  "title": "Optimise slow database queries",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Find queries that dominate page generation.",
+  "why": "Uncached pages wait for the database.",
+  "metric": "TTFB",
+  "priority": "High",
+  "difficulty": "Hard",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "php"
+  ],
+  "identify": "Use a query monitor or slow query log.",
+  "fix": "Add indexes, cache results and remove repeated queries.",
+  "verify": "Generation time for the same page falls.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-ttfb",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TTFB-06",
+  "title": "Use a supported runtime version",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Run PHP or another runtime that still receives updates.",
+  "why": "Newer releases are usually faster and safer.",
+  "metric": "TTFB",
+  "priority": "High",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "php"
+  ],
+  "identify": "Check the version in hosting settings.",
+  "fix": "Test on staging, then upgrade.",
+  "verify": "Errors are absent and generation time is measured before and after.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TTFB-07",
+  "title": "Enable opcode caching",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Keep compiled PHP in memory.",
+  "why": "Scripts need not be compiled on every request.",
+  "metric": "TTFB",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "php"
+  ],
+  "identify": "Check OPcache status in PHP information.",
+  "fix": "Enable OPcache with enough memory.",
+  "verify": "Cache hit rate is high.",
+  "code": "",
+  "reference": "https://developer.wordpress.org/advanced-administration/performance/optimization/",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TTFB-08",
+  "title": "Send HTML early where possible",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Stream the document or use Early Hints.",
+  "why": "The browser can start fetching assets while the server still works.",
+  "metric": "TTFB",
+  "priority": "Medium",
+  "difficulty": "Hard",
+  "platforms": [
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "php",
+   "html"
+  ],
+  "identify": "Look for long waits before any byte arrives.",
+  "fix": "Stream the head first or send 103 Early Hints if your host supports it.",
+  "verify": "First bytes and asset requests start sooner.",
+  "code": "",
+  "reference": "https://web.dev/articles/optimize-ttfb",
+  "audits": [],
+  "verification": "Manual"
+ },
+ {
+  "id": "TTFB-09",
+  "title": "Use HTTP/2 or HTTP/3",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Serve over a modern protocol.",
+  "why": "Multiplexing reduces request queuing.",
+  "metric": "TTFB",
+  "priority": "Medium",
+  "difficulty": "Easy",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Show the Protocol column in DevTools.",
+  "fix": "Enable it on the host or CDN.",
+  "verify": "Requests report h2 or h3.",
+  "code": "",
+  "reference": "https://web.dev/articles/content-delivery-networks",
+  "audits": [
+   "modern-http-insight",
+   "uses-http2"
+  ],
+  "verification": "Automated hint available"
+ },
+ {
+  "id": "TTFB-10",
+  "title": "Place servers near the audience",
+  "category": "ttfb",
+  "categoryName": "Server response and TTFB",
+  "description": "Choose a region or edge close to most visitors.",
+  "why": "Distance adds latency to every round trip.",
+  "metric": "TTFB",
+  "priority": "Medium",
+  "difficulty": "Moderate",
+  "platforms": [
+   "wp",
+   "woo",
+   "magento",
+   "nextjs",
+   "react",
+   "vue",
+   "angular",
+   "html",
+   "php"
+  ],
+  "identify": "Compare TTFB by country in field data.",
+  "fix": "Move the origin or cache at the edge.",
+  "verify": "TTFB for main markets falls.",
+  "code": "",
+  "reference": "https://web.dev/articles/content-delivery-networks",
+  "audits": [],
+  "verification": "Manual"
+ }
+]

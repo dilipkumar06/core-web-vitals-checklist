@@ -1,0 +1,221 @@
+[
+  {
+    "id": "wp",
+    "name": "WordPress",
+    "summary": "Most gains come from page caching, a lean theme, fewer front-end assets and a correctly prioritised hero image.",
+    "methods": [
+      "Enable one full-page cache from your host or a free plugin and exclude logged-in and dynamic pages.",
+      "Use Query Monitor to find slow queries and plugins that load assets everywhere.",
+      "Dequeue assets on templates that do not use them.",
+      "Leave core image lazy loading on, and check that the hero is not lazy loaded."
+    ],
+    "limitations": [
+      "Shared hosting can limit object caching and server settings.",
+      "Deferring every script can break themes and plugins; test each change."
+    ],
+    "example": "add_filter('wp_get_attachment_image_attributes', function ($attr, $image) {\n  if ($image->ID === get_post_thumbnail_id() && is_singular()) {\n    $attr['fetchpriority'] = 'high';\n    unset($attr['loading']);\n  }\n  return $attr;\n}, 10, 2);",
+    "docs": "https://developer.wordpress.org/advanced-administration/performance/optimization/"
+  },
+  {
+    "id": "woo",
+    "name": "WooCommerce",
+    "summary": "Cache the catalogue, never cache personal pages, and keep product pages and checkout light.",
+    "methods": [
+      "Exclude cart, checkout and account pages from page caching.",
+      "Stop cart fragment requests where no live mini cart is shown.",
+      "Treat the main product image as the LCP element.",
+      "Use High-Performance Order Storage after checking extension compatibility."
+    ],
+    "limitations": [
+      "Payment gateway scripts are needed on payment steps and cannot simply be delayed.",
+      "Every optimisation needs a test order."
+    ],
+    "example": "add_action('wp_enqueue_scripts', function () {\n  if (function_exists('is_cart') && !is_cart() && !is_checkout()) {\n    wp_dequeue_script('wc-cart-fragments'); // only if your theme has no live mini cart\n  }\n}, 99);",
+    "docs": "https://developer.woocommerce.com/docs/best-practices/performance/optimizing-store-performance/"
+  },
+  {
+    "id": "shopify",
+    "name": "Shopify",
+    "summary": "Hosting and CDN are handled for you, so work on theme code, apps and images.",
+    "methods": [
+      "Remove unused apps and leftover app code.",
+      "Use the image_url and image_tag Liquid filters to produce responsive images.",
+      "Do not lazy load the first section image.",
+      "Keep a copy of the theme and test changes on the copy."
+    ],
+    "limitations": [
+      "You cannot change server or CDN settings.",
+      "App scripts are controlled by their vendors."
+    ],
+    "example": "{{ section.settings.image | image_url: width: 1600 | image_tag:\n   widths: '400,800,1200,1600', sizes: '100vw',\n   loading: 'eager', fetchpriority: 'high' }}",
+    "docs": "https://shopify.dev/docs/storefronts/themes/best-practices/performance"
+  },
+  {
+    "id": "magento",
+    "name": "Magento / Adobe Commerce",
+    "summary": "Full-page cache, production mode and control of front-end JavaScript matter most.",
+    "methods": [
+      "Run production mode with compiled and deployed static content.",
+      "Use Varnish for full-page caching.",
+      "Keep indexers scheduled and healthy.",
+      "Review third-party extensions that add scripts."
+    ],
+    "limitations": [
+      "The default Luma front end ships a lot of JavaScript; large INP gains can need front-end work.",
+      "JavaScript bundling settings need testing before use."
+    ],
+    "example": "bin/magento deploy:mode:set production\nbin/magento cache:status",
+    "docs": "https://experienceleague.adobe.com/en/docs/commerce-operations/performance-best-practices/overview"
+  },
+  {
+    "id": "nextjs",
+    "name": "Next.js",
+    "summary": "Keep content server rendered, ship less client JavaScript and use the built-in image and font tools.",
+    "methods": [
+      "Default to Server Components and add \"use client\" only where interaction needs it.",
+      "Use next/image with accurate sizes and prioritise the LCP image.",
+      "Use next/font to self-host fonts.",
+      "Load heavy client widgets with next/dynamic."
+    ],
+    "limitations": [
+      "Image priority props differ between Next.js versions; check the docs for yours.",
+      "Server rendering still needs caching to keep TTFB low."
+    ],
+    "example": "import dynamic from 'next/dynamic';\nconst Chart = dynamic(() => import('./Chart'), { loading: () => <div style={{ height: 320 }} /> });",
+    "docs": "https://nextjs.org/docs/app/guides/production-checklist"
+  },
+  {
+    "id": "react",
+    "name": "React",
+    "summary": "Reduce startup JavaScript and unnecessary rendering.",
+    "methods": [
+      "Split routes and heavy components with lazy and Suspense.",
+      "Mark non-urgent updates with startTransition or useDeferredValue.",
+      "Virtualise long lists.",
+      "Server render or pre-render content pages."
+    ],
+    "limitations": [
+      "A client-only app has a weak LCP on first visit however small its components are.",
+      "Memoisation helps only where the profiler shows repeated work."
+    ],
+    "example": "const [isPending, startTransition] = useTransition();\nfunction onType(value) {\n  setText(value);\n  startTransition(() => setFilter(value));\n}",
+    "docs": "https://react.dev/reference/react/lazy"
+  },
+  {
+    "id": "vue",
+    "name": "Vue.js",
+    "summary": "Use production builds, route-level splitting and stable props.",
+    "methods": [
+      "Lazy load routes in Vue Router.",
+      "Use defineAsyncComponent for heavy widgets.",
+      "Use v-once, v-memo or shallowRef where profiling shows waste.",
+      "Use server rendering or static generation for content."
+    ],
+    "limitations": [
+      "Client-only rendering delays LCP.",
+      "Very large reactive objects have a cost."
+    ],
+    "example": "const routes = [{ path: '/reports', component: () => import('./Reports.vue') }];",
+    "docs": "https://vuejs.org/guide/best-practices/performance"
+  },
+  {
+    "id": "angular",
+    "name": "Angular",
+    "summary": "Use deferrable views, the image directive and hydration.",
+    "methods": [
+      "Split with lazy routes and @defer blocks.",
+      "Use NgOptimizedImage and mark the LCP image as priority.",
+      "Enable server rendering or pre-rendering with hydration.",
+      "Set size budgets in angular.json."
+    ],
+    "limitations": [
+      "Features such as @defer need a recent Angular version.",
+      "Older change detection patterns can cause slow interactions."
+    ],
+    "example": "@defer (on viewport) {\n  <app-reviews />\n} @placeholder {\n  <div style=\"height: 400px\"></div>\n}",
+    "docs": "https://angular.dev/best-practices/performance"
+  },
+  {
+    "id": "webflow",
+    "name": "Webflow",
+    "summary": "Control images, fonts, interactions and embedded scripts.",
+    "methods": [
+      "Set image dimensions and use the built-in responsive images.",
+      "Set the hero image to load eagerly.",
+      "Remove unused interactions and custom code.",
+      "Limit font families and weights."
+    ],
+    "limitations": [
+      "No control of server or cache headers.",
+      "Generated CSS and scripts can only be changed through designer settings."
+    ],
+    "example": "<!-- Project settings, custom code: load third-party scripts with defer -->\n<script src=\"https://example.com/widget.js\" defer></script>",
+    "docs": "https://help.webflow.com/"
+  },
+  {
+    "id": "wix",
+    "name": "Wix",
+    "summary": "Keep pages simple and remove apps and effects you do not need.",
+    "methods": [
+      "Keep the first screen light: one image, no slider or autoplay video.",
+      "Remove unused apps and marketing tags.",
+      "Use fixed, sized elements to avoid movement.",
+      "Check field data for the whole site."
+    ],
+    "limitations": [
+      "No access to server, caching or most markup.",
+      "Platform scripts cannot be removed."
+    ],
+    "example": "",
+    "docs": "https://support.wix.com/en/article/site-performance-best-practices"
+  },
+  {
+    "id": "squarespace",
+    "name": "Squarespace",
+    "summary": "Focus on image size, page length and injected code.",
+    "methods": [
+      "Upload images at a sensible size.",
+      "Avoid large galleries and sliders at the top of pages.",
+      "Remove unused code injection and extensions.",
+      "Limit custom fonts."
+    ],
+    "limitations": [
+      "No access to server or cache settings.",
+      "Template scripts are fixed; some plans do not allow code injection."
+    ],
+    "example": "",
+    "docs": "https://support.squarespace.com/"
+  },
+  {
+    "id": "html",
+    "name": "Custom HTML, CSS and JavaScript",
+    "summary": "You control everything, so set good defaults once.",
+    "methods": [
+      "Put content in the HTML and defer scripts.",
+      "Give images dimensions, srcset and lazy loading below the fold.",
+      "Set cache headers for hashed assets.",
+      "Add a performance budget to the build."
+    ],
+    "limitations": [
+      "Static hosts such as GitHub Pages set their own cache headers."
+    ],
+    "example": "<link rel=\"preload\" as=\"image\" href=\"hero.webp\">\n<script src=\"app.js\" defer></script>",
+    "docs": "https://web.dev/learn/performance"
+  },
+  {
+    "id": "php",
+    "name": "PHP websites",
+    "summary": "Lower server time first, then handle the front end.",
+    "methods": [
+      "Enable OPcache and use a supported PHP version.",
+      "Cache rendered pages or fragments.",
+      "Index slow queries.",
+      "Send compression and cache headers."
+    ],
+    "limitations": [
+      "Shared hosting may not allow all settings."
+    ],
+    "example": "header('Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=60'); // public pages only",
+    "docs": "https://www.php.net/manual/en/book.opcache.php"
+  }
+]

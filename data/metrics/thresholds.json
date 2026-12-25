@@ -1,0 +1,54 @@
+{
+  "lcp": {
+    "label": "LCP",
+    "name": "Largest Contentful Paint",
+    "unit": "ms",
+    "good": 2500,
+    "poor": 4000,
+    "core": true
+  },
+  "inp": {
+    "label": "INP",
+    "name": "Interaction to Next Paint",
+    "unit": "ms",
+    "good": 200,
+    "poor": 500,
+    "core": true
+  },
+  "cls": {
+    "label": "CLS",
+    "name": "Cumulative Layout Shift",
+    "unit": "",
+    "good": 0.1,
+    "poor": 0.25,
+    "core": true
+  },
+  "fcp": {
+    "label": "FCP",
+    "name": "First Contentful Paint",
+    "unit": "ms",
+    "good": 1800,
+    "poor": 3000
+  },
+  "ttfb": {
+    "label": "TTFB",
+    "name": "Time to First Byte",
+    "unit": "ms",
+    "good": 800,
+    "poor": 1800
+  },
+  "si": {
+    "label": "Speed Index",
+    "name": "Speed Index",
+    "unit": "ms",
+    "good": 3400,
+    "poor": 5800
+  },
+  "tbt": {
+    "label": "TBT",
+    "name": "Total Blocking Time",
+    "unit": "ms",
+    "good": 200,
+    "poor": 600
+  }
+}

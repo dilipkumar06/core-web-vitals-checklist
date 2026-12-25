@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://www.googleapis.com; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Core Web Vitals reference and documentation</title>
+<meta name="description" content="Thresholds, field and lab data, CrUX, API key setup, budgets, monitoring and Lighthouse CI for the toolkit.">
+<link rel="canonical" href="https://dilipkumar06.github.io/core-web-vitals-checklist/pages/docs.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Core Web Vitals reference and documentation">
+<meta property="og:description" content="Thresholds, field and lab data, CrUX, API key setup, budgets, monitoring and Lighthouse CI for the toolkit.">
+<meta property="og:url" content="https://dilipkumar06.github.io/core-web-vitals-checklist/pages/docs.html">
+<meta property="og:image" content="https://dilipkumar06.github.io/core-web-vitals-checklist/assets/images/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/app.css">
+<script src="../assets/js/theme.js"></script>
+<script type="module" src="../assets/js/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="logo" href="../"><img src="../assets/icons/favicon.svg" alt="" width="20" height="20"> Core Web Vitals Toolkit</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="../pages/analyzer.html">Analyzer</a></li><li><a href="../pages/checklist.html">Checklist</a></li><li><a href="../pages/platforms.html">Platforms</a></li><li><a href="../pages/compare.html">Compare</a></li><li><a href="../pages/budget.html">Budget</a></li><li><a href="../pages/reports.html">Reports</a></li><li><a href="../pages/docs.html" aria-current="page">Docs</a></li></ul></nav>
+<button id="theme" type="button">Theme</button>
+</header>
+<main id="main">
+<div id="status" role="status" aria-live="polite"></div>
+<noscript><p class="notice">The interactive tools need JavaScript. The reference content is readable without it.</p></noscript>
+<h1>Documentation</h1>
+<nav aria-label="On this page"><ul><li><a href="docs.html#thresholds">Thresholds</a></li><li><a href="docs.html#data">Field and lab data</a></li><li><a href="docs.html#use">Using the toolkit</a></li><li><a href="docs.html#api">API key setup</a></li><li><a href="docs.html#more">Monitoring, CI and extension</a></li></ul></nav>
+<h2 id="thresholds">Thresholds</h2><div class="scroll" tabindex="0"><table><caption>Core Web Vitals thresholds, judged at the 75th percentile of page visits</caption><thead><tr><th scope="col">Metric</th><th scope="col">Measures</th><th scope="col">Good</th><th scope="col">Needs improvement</th><th scope="col">Poor</th></tr></thead><tbody><tr><td><abbr title="Largest Contentful Paint">LCP</abbr></td><td>Loading</td><td>2.5 s or less</td><td>over 2.5 s up to 4 s</td><td>over 4 s</td></tr><tr><td><abbr title="Interaction to Next Paint">INP</abbr></td><td>Responsiveness</td><td>200 ms or less</td><td>over 200 ms up to 500 ms</td><td>over 500 ms</td></tr><tr><td><abbr title="Cumulative Layout Shift">CLS</abbr></td><td>Visual stability</td><td>0.1 or less</td><td>over 0.1 up to 0.25</td><td>over 0.25</td></tr></tbody></table></div>
+<p>A page passes when LCP, INP and CLS are all good at the 75th percentile. When there is not enough INP data, LCP and CLS decide.</p>
+<h2 id="data">Field and lab data</h2>
+<dl>
+<dt>Field data</dt><dd>Measured from real visits. Google's source is the Chrome UX Report (CrUX), from eligible Chrome users.</dd>
+<dt>Lab data</dt><dd>One simulated load, for example Lighthouse. Good for debugging, not for the assessment.</dd>
+<dt>75th percentile</dt><dd>Three quarters of visits were at least this good.</dd>
+<dt>28-day window</dt><dd>PageSpeed Insights and the CrUX API report a rolling 28 days, so fixes show gradually.</dd>
+<dt>URL or origin</dt><dd>URL data is for one page. Origin data covers the whole site and is shown when a page has too little traffic.</dd>
+<dt>Mobile and desktop</dt><dd>Assessed separately.</dd>
+<dt>Not enough data</dt><dd>Low-traffic pages may have no field data. That is not a pass or a fail.</dd>
+<dt>Lighthouse score</dt><dd>A weighted lab score out of 100. It is not the Core Web Vitals assessment.</dd>
+<dt>Total Blocking Time</dt><dd>A lab measure of main-thread blocking during load. It is related to responsiveness but it is not INP, which is measured from real interactions.</dd>
+</dl>
+<p>References: <a href="https://web.dev/articles/vitals">web.dev: Web Vitals</a>, <a href="https://web.dev/articles/lab-and-field-data-differences">lab and field differences</a>, <a href="https://developer.chrome.com/docs/crux">CrUX</a>, <a href="https://developers.google.com/search/docs/appearance/core-web-vitals">Google Search</a>.</p>
+<h2 id="use">Using the toolkit</h2>
+<ol><li>Analyze your key templates on mobile and desktop. Results are saved automatically.</li><li>Start with the findings listed under "Detected by the audit".</li><li>Track the work on the checklist, one project per website.</li><li>Test again after each change and compare.</li><li>Export a report.</li></ol>
+<p>Everything is stored in this browser's local storage. Clearing site data removes it, so export now and then.</p>
+<h2 id="api">API key setup</h2>
+<ol><li>Create a project in Google Cloud Console.</li><li>Enable the PageSpeed Insights API.</li><li>Create an API key.</li><li>Restrict it to that API, and to HTTP referrers for this site.</li><li>Paste it in the analyzer. It is only sent to Google.</li></ol>
+<p>Never commit a key to a public repository. <a href="https://developers.google.com/speed/docs/insights/v5/get-started">Official instructions</a>.</p>
+<p>Budget transfer times are estimates: total bytes divided by bandwidth plus four round trips.</p>
+<h2 id="more">Monitoring, CI and extension</h2>
+<ul><li><a href="https://github.com/dilipkumar06/core-web-vitals-checklist/tree/main/integrations/real-user-monitoring">Real user monitoring with web-vitals</a></li><li><a href="https://github.com/dilipkumar06/core-web-vitals-checklist/tree/main/integrations/lighthouse-ci">Lighthouse CI</a></li><li><a href="https://github.com/dilipkumar06/core-web-vitals-checklist/tree/main/extension">Browser extension</a></li></ul>
+</main>
+<footer>
+<nav aria-label="Footer"><ul><li><a href="../pages/faq.html">FAQ</a></li><li><a href="../pages/changelog.html">Changelog</a></li><li><a href="../pages/about.html">About</a></li><li><a href="../pages/contribute.html">Contribute</a></li><li><a href="../pages/privacy.html">Privacy</a></li><li><a href="https://github.com/dilipkumar06/core-web-vitals-checklist">Source on GitHub</a></li></ul></nav>
+<p>Free and open source under the MIT licence. Not affiliated with Google.</p>
+</footer>
+</body>
+</html>

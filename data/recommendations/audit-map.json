@@ -1,0 +1,214 @@
+{
+  "lcp-breakdown-insight": [
+    "LCP-01",
+    "LCP-02"
+  ],
+  "largest-contentful-paint-element": [
+    "LCP-01"
+  ],
+  "lcp-discovery-insight": [
+    "LCP-03",
+    "LCP-04",
+    "LCP-05",
+    "LCP-06",
+    "LCP-07",
+    "WP-09",
+    "WOO-04"
+  ],
+  "prioritize-lcp-image": [
+    "LCP-03",
+    "LCP-06"
+  ],
+  "lcp-lazy-loaded": [
+    "LCP-04",
+    "WP-09"
+  ],
+  "render-blocking-insight": [
+    "LCP-11",
+    "LCP-12",
+    "CODE-05",
+    "CODE-08",
+    "CODE-09",
+    "CODE-15",
+    "WP-06"
+  ],
+  "render-blocking-resources": [
+    "LCP-11",
+    "LCP-12",
+    "CODE-05",
+    "CODE-08",
+    "WP-06"
+  ],
+  "network-dependency-tree-insight": [
+    "LCP-13",
+    "LCP-14",
+    "CODE-11"
+  ],
+  "critical-request-chains": [
+    "LCP-13",
+    "CODE-11"
+  ],
+  "uses-rel-preconnect": [
+    "LCP-14"
+  ],
+  "font-display-insight": [
+    "LCP-16",
+    "CLS-07",
+    "FONT-01"
+  ],
+  "font-display": [
+    "LCP-16",
+    "FONT-01"
+  ],
+  "long-tasks": [
+    "INP-02"
+  ],
+  "forced-reflow-insight": [
+    "INP-02",
+    "INP-11"
+  ],
+  "bootup-time": [
+    "INP-04",
+    "INP-15"
+  ],
+  "mainthread-work-breakdown": [
+    "INP-04",
+    "INP-15"
+  ],
+  "unused-javascript": [
+    "INP-05",
+    "CODE-06",
+    "CODE-07",
+    "WP-05",
+    "WOO-03"
+  ],
+  "third-parties-insight": [
+    "INP-06",
+    "INP-07",
+    "INP-08",
+    "CODE-15",
+    "WOO-10"
+  ],
+  "third-party-summary": [
+    "INP-06",
+    "WOO-10"
+  ],
+  "dom-size-insight": [
+    "INP-09",
+    "WP-08",
+    "WOO-05"
+  ],
+  "dom-size": [
+    "INP-09",
+    "WP-08",
+    "WOO-05"
+  ],
+  "uses-passive-event-listeners": [
+    "INP-13"
+  ],
+  "non-composited-animations": [
+    "INP-19",
+    "CLS-08"
+  ],
+  "duplicated-javascript-insight": [
+    "INP-20"
+  ],
+  "legacy-javascript-insight": [
+    "INP-20"
+  ],
+  "duplicated-javascript": [
+    "INP-20"
+  ],
+  "legacy-javascript": [
+    "INP-20"
+  ],
+  "cls-culprits-insight": [
+    "CLS-01",
+    "CLS-02",
+    "CLS-03",
+    "CLS-06",
+    "CLS-07",
+    "WOO-11"
+  ],
+  "layout-shifts": [
+    "CLS-01"
+  ],
+  "unsized-images": [
+    "CLS-02"
+  ],
+  "bf-cache": [
+    "CLS-15"
+  ],
+  "document-latency-insight": [
+    "TTFB-01",
+    "TTFB-02",
+    "TTFB-03",
+    "TTFB-04",
+    "CODE-03",
+    "WP-02"
+  ],
+  "server-response-time": [
+    "TTFB-01",
+    "TTFB-02",
+    "WP-02"
+  ],
+  "redirects": [
+    "TTFB-03"
+  ],
+  "uses-text-compression": [
+    "TTFB-04",
+    "CODE-03"
+  ],
+  "modern-http-insight": [
+    "TTFB-09"
+  ],
+  "uses-http2": [
+    "TTFB-09"
+  ],
+  "image-delivery-insight": [
+    "IMG-01",
+    "IMG-02",
+    "IMG-03",
+    "IMG-04",
+    "IMG-06",
+    "WP-10",
+    "WOO-04"
+  ],
+  "uses-responsive-images": [
+    "IMG-01",
+    "IMG-02",
+    "WP-10"
+  ],
+  "modern-image-formats": [
+    "IMG-03"
+  ],
+  "uses-optimized-images": [
+    "IMG-04"
+  ],
+  "offscreen-images": [
+    "IMG-05"
+  ],
+  "efficient-animated-content": [
+    "IMG-06"
+  ],
+  "unminified-css": [
+    "CODE-01"
+  ],
+  "unminified-javascript": [
+    "CODE-02"
+  ],
+  "unused-css-rules": [
+    "CODE-04",
+    "WP-05",
+    "WOO-03"
+  ],
+  "no-document-write": [
+    "CODE-10"
+  ],
+  "cache-insight": [
+    "CACHE-01"
+  ],
+  "uses-long-cache-ttl": [
+    "CACHE-01"
+  ]
+}
