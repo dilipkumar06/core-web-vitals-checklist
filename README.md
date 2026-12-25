@@ -126,4 +126,4 @@ Need help improving your Core Web Vitals? I take on website performance optimiza
 ## Related open-source projects
 
 - [Schema Markup Toolkit](https://github.com/dilipkumar06/schema-markup-templates) ([live app](https://dilipkumar06.github.io/schema-markup-templates/))
-- [WordPress SEO Toolkit](https://github.com/dilipkumar06/wordpress-seo-checklist)
+- [WordPress SEO Toolkit](https://github.com/dilipkumar06/wordpress-seo-checklist) ([live app](https://dilipkumar06.github.io/wordpress-seo-checklist/))

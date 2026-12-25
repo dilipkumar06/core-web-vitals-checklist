@@ -42,5 +42,5 @@ export const TOOLS = [
   { id: 'schema', name: 'Schema Markup Toolkit', text: 'Generate and validate JSON-LD structured data.',
     repo: 'https://github.com/dilipkumar06/schema-markup-templates', live: 'https://dilipkumar06.github.io/schema-markup-templates/' },
   { id: 'wp', name: 'WordPress SEO Toolkit', text: 'WordPress and WooCommerce checklist, page, sitemap and robots.txt analyzers.',
-    repo: 'https://github.com/dilipkumar06/wordpress-seo-checklist', live: '' },
+    repo: 'https://github.com/dilipkumar06/wordpress-seo-checklist', live: 'https://dilipkumar06.github.io/wordpress-seo-checklist/' },
 ];

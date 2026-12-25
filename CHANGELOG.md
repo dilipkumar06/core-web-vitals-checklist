@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (unreleased)
+## 1.1.0
 
 - Footer and cross-links name the Dilip Kumar SEO Tools family.
 - Optional business name, website, email and social links in `assets/js/lib/author.js`; empty ones are hidden.
