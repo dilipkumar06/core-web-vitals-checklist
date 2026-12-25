@@ -1,4 +1,4 @@
-import { $, $$, el, table, metricCards, state, persist, download, readFile, announce } from '../common.js';
+import { $, $$, el, table, metricCards, state, persist, download, readFile, announce, loadChecks } from '../common.js';
 import { analyze, parse } from '../lib/psi.js';
 import { normalizeUrl, parseList, runQueue } from '../lib/urls.js';
 import { recommend } from '../lib/recommend.js';
@@ -6,7 +6,7 @@ import { addHistory } from '../lib/store.js';
 import { ASSESSMENT, classify, format, METRICS } from '../lib/metrics.js';
 import { csv } from '../lib/report.js';
 
-const checks = await (await fetch('../data/checklists/all.json')).json();
+const checks = await loadChecks();
 const KEY = 'cwv-psi-key';
 const keyInput = $('#key'), remember = $('#remember');
 try { keyInput.value = localStorage.getItem(KEY) ?? ''; remember.checked = Boolean(keyInput.value); } catch { /* no storage */ }

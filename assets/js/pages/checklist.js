@@ -1,7 +1,7 @@
-import { $, $$, el, state, persist, replaceState, download, readFile, announce } from '../common.js';
+import { $, $$, el, state, persist, replaceState, download, readFile, announce, loadChecks } from '../common.js';
 import * as store from '../lib/store.js';
 
-const checks = await (await fetch('../data/checklists/all.json')).json();
+const checks = await loadChecks();
 const cards = new Map($$('.check').map((n) => [n.id, n]));
 const filters = $('#filters');
 const device = () => filters.elements.device.value;

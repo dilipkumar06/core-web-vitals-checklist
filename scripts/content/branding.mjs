@@ -92,7 +92,7 @@ ${field('Project description', '<textarea name="description" rows="6" maxlength=
 ${field('Estimated budget (optional)', '<input name="budget" maxlength="60">')}
 ${field('Preferred contact method', select('contact', ['LinkedIn', 'Email']))}
 <p class="muted">Privacy: what you type stays on this page. It is not stored or transmitted by this site. If you send the message on LinkedIn, LinkedIn's privacy policy applies, and I use your details only to reply about your project.</p>
-<p><button type="submit">Prepare my message</button></p>
+<p><button type="submit" disabled>Prepare my message</button></p>
 </form>
 <section id="prepared" hidden aria-labelledby="prepared-h">
 <h2 id="prepared-h">Your message is ready, not sent</h2>

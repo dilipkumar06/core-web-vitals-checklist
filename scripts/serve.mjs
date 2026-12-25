@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { join, dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = '/core-web-vitals-checklist/';
@@ -18,8 +19,10 @@ createServer(async (req, res) => {
   try {
     if (!file?.startsWith(ROOT + sep)) throw new Error('outside');
     const body = await readFile(file);
-    res.writeHead(200, { 'content-type': `${TYPES[extname(file)] ?? 'application/octet-stream'}; charset=utf-8` });
-    res.end(body);
+    // GitHub Pages compresses text too, so local speed tests stay comparable.
+    const gzip = /gzip/.test(req.headers['accept-encoding']) && extname(file) !== '.png';
+    res.writeHead(200, { 'content-type': `${TYPES[extname(file)] ?? 'application/octet-stream'}; charset=utf-8`, ...(gzip && { 'content-encoding': 'gzip' }) });
+    res.end(gzip ? gzipSync(body) : body);
   } catch {
     res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' });
     res.end(await readFile(join(ROOT, '404.html')).catch(() => 'Not found'));

@@ -105,3 +105,4 @@ header nav li.hire a { border:1px solid var(--accent); color:var(--accent); bord
 footer nav ul { margin:6px 0; }
 @media print { .cta, .assist, #more-tools { display:none !important; } }
 @media (max-width: 420px) { header { gap:6px; padding:10px; } .logo { font-size:.88rem; gap:6px; } header > button { padding:7px 8px; } }
+main li { padding-block:1px; }

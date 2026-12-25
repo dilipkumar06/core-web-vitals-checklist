@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1
+
+- Enquiry form: the button stays off until the page is ready. Before, pressing it on a slow connection could put the details you typed in the page address.
+- Buttons that need page data stay off until it has loaded, instead of ignoring the first press.
+- New link preview images that name the tool.
+- More space between links in lists, so they are easier to tap.
+
 ## 1.1.0
 
 - Footer and cross-links name the Dilip Kumar SEO Tools family.

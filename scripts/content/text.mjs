@@ -9,7 +9,8 @@ export const FAQ = [
   ['Can I test a local or password-protected site?', 'Not with PageSpeed Insights, which needs a public address. Run Lighthouse in DevTools and enter or import the results.'],
 ];
 
-export const changelogHTML = `<h2>1.0.0</h2>
+export const changelogHTML = `<h2>1.1.1</h2><ul><li>Enquiry form: the button stays off until the page is ready. Before, pressing it on a slow connection could put the details you typed in the page address.</li><li>Buttons that need page data stay off until it has loaded, instead of ignoring the first press.</li><li>New link preview images that name the tool.</li><li>More space between links in lists, so they are easier to tap.</li></ul><h2>1.1.0</h2><ul><li>Footer and cross-links name the Dilip Kumar SEO Tools family.</li><li>Result pages link to the enquiry page and LinkedIn.</li><li>Services page lists common problems and what you receive.</li></ul>
+<h2>1.0.0</h2>
 <p>First toolkit release. The original checklist became a set of tools:</p>
 <ul>
 <li>145 checks with filters, notes, several projects, import and export</li>

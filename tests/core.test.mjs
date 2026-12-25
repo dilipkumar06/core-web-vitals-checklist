@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { classify, assess, format } from '../assets/js/lib/metrics.js';
 import { parse, analyze, requestUrl, explainError } from '../assets/js/lib/psi.js';
 import { normalizeUrl, parseList, runQueue } from '../assets/js/lib/urls.js';
@@ -139,4 +140,10 @@ test('every check is complete and unique', () => {
   assert.ok(checks.length >= 145);
   assert.equal(new Set(checks.map((c) => c.id)).size, checks.length);
   for (const c of checks) for (const k of ['title', 'description', 'why', 'identify', 'fix', 'verify', 'priority', 'difficulty', 'metric', 'reference']) assert.ok(c[k], `${c.id} ${k}`);
+});
+
+test('the enquiry form cannot be submitted before its script runs', () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  assert.match(read('pages/enquiry.html'), /<button type="submit" disabled>/);
+  assert.match(read('assets/js/pages/enquiry.js'), /disabled = false/);
 });

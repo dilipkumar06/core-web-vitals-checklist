@@ -5,6 +5,14 @@ import { METRICS, RATING, classify, format } from './lib/metrics.js';
 export const $ = (s, root = document) => root.querySelector(s);
 export const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
+// Buttons have nothing to act on until the page data is here, so they stay off while it loads.
+let pending = 0, held = [];
+export async function whileLoading(load) {
+  if (!pending++) { held = $$('main :is(button, select, input[type="file"]):not(:disabled)'); for (const n of held) n.disabled = true; }
+  try { return await load; } finally { if (!--pending) for (const n of held) n.disabled = false; }
+}
+export const loadChecks = () => whileLoading(fetch(new URL('../../data/checklists/all.json', import.meta.url)).then((r) => r.json()));
+
 // Text is always set as text nodes, never parsed as HTML.
 export function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);

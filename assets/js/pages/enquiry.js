@@ -20,3 +20,6 @@ $('#copy').addEventListener('click', async () => {
     announce('Copy was blocked. The message is selected, so copy it with your keyboard.', true);
   }
 });
+
+// The button starts disabled: submitting before this script runs would put the visitor's details in the address.
+$('button[type=submit]', form).disabled = false;

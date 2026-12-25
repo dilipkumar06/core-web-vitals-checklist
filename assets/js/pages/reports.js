@@ -1,18 +1,18 @@
 import { CREDIT } from '../lib/author.js';
-import { $, el, state, persist, download, announce } from '../common.js';
+import { $, el, state, persist, download, announce, loadChecks } from '../common.js';
 import * as report from '../lib/report.js';
 import { toPDF } from '../lib/pdf.js';
 import { recommend } from '../lib/recommend.js';
 import { progress } from '../lib/store.js';
 
-const checks = await (await fetch('../data/checklists/all.json')).json();
+const checks = await loadChecks();
 const form = $('#report-form');
 const history = state().history;
 form.elements.result.append(...history.map((h, i) => el('option', { value: i }, `${h.url} | ${h.strategy} | ${new Date(h.date).toLocaleString()}`)).reverse());
 if (history.length) form.elements.result.value = history.length - 1;
-form.elements.brand.value = state().brand.name ?? '';
+form.elements.brand.value ||= state().brand.name ?? '';
 form.elements.credit.checked = state().brand.credit !== false;
-form.elements.note.value = state().brand.note ?? '';
+form.elements.note.value ||= state().brand.note ?? '';
 
 function current() {
   const i = form.elements.result.value;
