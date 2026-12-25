@@ -8,7 +8,7 @@ export const REFS = {
   fonts: w + 'font-best-practices', defer: w + 'critical-rendering-path', criticalcss: w + 'extract-critical-css',
   thirdparty: w + 'optimizing-content-efficiency-loading-third-party-javascript',
   httpcache: w + 'http-cache', cdn: w + 'content-delivery-networks', bfcache: w + 'bfcache',
-  text: w + 'reduce-network-payloads-using-text-compression', split: w + 'reduce-javascript-payloads-with-code-splitting',
+  text: w + 'optimizing-content-efficiency-optimize-encoding-and-transfer', split: w + 'reduce-javascript-payloads-with-code-splitting',
   fieldlab: w + 'lab-and-field-data-differences', rum: 'https://github.com/GoogleChrome/web-vitals',
   crux: 'https://developer.chrome.com/docs/crux', lighthouse: 'https://developer.chrome.com/docs/lighthouse/overview',
   lhci: 'https://github.com/GoogleChrome/lighthouse-ci', psi: 'https://developers.google.com/speed/docs/insights/v5/get-started',

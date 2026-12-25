@@ -24,7 +24,7 @@
   "fix": "Minify in the build or with the CDN.",
   "verify": "Audit passes.",
   "code": "",
-  "reference": "https://web.dev/articles/reduce-network-payloads-using-text-compression",
+  "reference": "https://web.dev/articles/optimizing-content-efficiency-optimize-encoding-and-transfer",
   "audits": [
    "unminified-css"
   ],
@@ -55,7 +55,7 @@
   "fix": "Use your bundler production mode.",
   "verify": "Audit passes.",
   "code": "",
-  "reference": "https://web.dev/articles/reduce-network-payloads-using-text-compression",
+  "reference": "https://web.dev/articles/optimizing-content-efficiency-optimize-encoding-and-transfer",
   "audits": [
    "unminified-javascript"
   ],
@@ -86,7 +86,7 @@
   "fix": "Enable Brotli or gzip.",
   "verify": "Transfer size is far below resource size.",
   "code": "",
-  "reference": "https://web.dev/articles/reduce-network-payloads-using-text-compression",
+  "reference": "https://web.dev/articles/optimizing-content-efficiency-optimize-encoding-and-transfer",
   "audits": [
    "uses-text-compression",
    "document-latency-insight"

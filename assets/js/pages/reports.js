@@ -28,7 +28,7 @@ function current() {
 
 function preview() {
   // bodyHTML escapes every value it receives.
-  $('#preview').innerHTML = report.bodyHTML(current());
+  $('#preview').innerHTML = report.bodyHTML(current()).replace('<h1>', '<h2>').replace('</h1>', '</h2>');
   state().brand = { name: form.elements.brand.value, note: form.elements.note.value };
   persist();
 }

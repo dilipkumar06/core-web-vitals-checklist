@@ -104,7 +104,7 @@
   "fix": "Enable compression on the server or CDN.",
   "verify": "The header shows br or gzip.",
   "code": "",
-  "reference": "https://web.dev/articles/reduce-network-payloads-using-text-compression",
+  "reference": "https://web.dev/articles/optimizing-content-efficiency-optimize-encoding-and-transfer",
   "audits": [
    "document-latency-insight",
    "uses-text-compression"

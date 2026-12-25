@@ -4,7 +4,7 @@ Free, open-source Core Web Vitals checklist and website performance optimization
 
 Need this done for you? [Message me on LinkedIn](https://www.linkedin.com/in/dilipkumar01/).
 
-Site: https://dilipkumar06.github.io/core-web-vitals-checklist/ (live once GitHub Pages is turned on, see Deployment)
+Site: https://dilipkumar06.github.io/core-web-vitals-checklist/
 
 ![Home page](assets/images/screenshot-home.png)
 
@@ -81,8 +81,7 @@ HTML, `data/` and `sitemap.xml` are generated. Edit `scripts/` and `assets/`, bu
 
 ## Deployment
 
-1. Repository Settings, Pages, set Source to "GitHub Actions".
-2. Merge to `main`, or run the "Deploy to GitHub Pages" workflow.
+Every push to `main` deploys the site with the "Deploy to GitHub Pages" workflow. In a fork, first open Settings, Pages and set Source to "GitHub Actions".
 
 ## Limitations
 

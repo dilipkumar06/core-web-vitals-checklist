@@ -87,7 +87,7 @@ const thresholds = () => grid(['Metric', 'Measures', 'Good', 'Needs improvement'
     const m = METRICS[k];
     const f = (v) => (k === 'cls' ? String(v) : k === 'lcp' ? `${v / 1000} s` : `${v} ms`);
     return [`<abbr title="${m.name}">${m.label}</abbr>`, what, `${f(m.good)} or less`, `over ${f(m.good)} up to ${f(m.poor)}`, `over ${f(m.poor)}`];
-  }), 'Core Web Vitals thresholds, judged at the 75th percentile of page visits');
+  }), 'Core Web Vitals thresholds, judged at the 75th percentile of page visits').replace('class="scroll"', 'class="scroll fit"');
 
 // Data files
 out('data/checklists/all.json', JSON.stringify(checks, null, 1));
